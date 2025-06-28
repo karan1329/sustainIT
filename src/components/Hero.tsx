@@ -108,7 +108,7 @@ const Hero: React.FC = () => {
                     duration: 0.3,
                     delay: showDecarbonize ? index * 0.05 : (index * 0.1) + 0.5
                   }}
-                  className="text-5xl md:text-6xl font-medium text-white tracking-wide"
+                  className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-medium text-white tracking-wide"
                   style={{ 
                     fontFamily: 'Clash Grotesk, sans-serif'
                   }}
@@ -144,7 +144,7 @@ const Hero: React.FC = () => {
                     duration: 0.3,
                     delay: showDecarbonize ? (index * 0.08) + 0.8 : 0
                   }}
-                  className={`text-5xl md:text-6xl font-medium tracking-wide ${item.color}`}
+                  className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-medium tracking-wide ${item.color}`}
                   style={{ 
                     fontFamily: 'Clash Grotesk, sans-serif'
                   }}
@@ -169,7 +169,7 @@ const Hero: React.FC = () => {
             <motion.div 
               className="flex items-center space-x-3"
             >
-              <img src={sustainit_logo} alt="SustainIT Logo" className="w-60" />
+              <img src={sustainit_logo} alt="SustainIT Logo" className="w-32 sm:w-40 md:w-48 lg:w-60" />
             </motion.div>
 
             {/* Desktop Navigation - Center */}
@@ -258,7 +258,7 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      <div className="relative z-10 max-w-full mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 pt-24">
+      <div className="relative z-10 max-w-full mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 pt-12">
         <div className="flex flex-col lg:flex-row items-center justify-center min-h-[80vh] w-full">
           {/* Main Content - Vertical Stack with Horizontal Positioning */}
           <div className="w-full flex flex-col justify-center items-stretch px-4 lg:px-8 space-y-8">
@@ -267,9 +267,9 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 50 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex justify-start ml-16 mt-16"
+              className="flex justify-start ml-4 sm:ml-8 md:ml-12 lg:ml-16 mt-8 sm:mt-12 md:mt-16"
             >
-              <h1 className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl 2xl:text-[6rem] font-normal leading-[0.5] tracking-normal text-white" style={{ fontFamily: 'Clash Grotesk, sans-serif', fontWeight: 400, lineHeight: '50%', letterSpacing: '0%' }}>
+              <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-normal leading-[0.5] tracking-normal text-white" style={{ fontFamily: 'Clash Grotesk, sans-serif', fontWeight: 400, lineHeight: '50%', letterSpacing: '0%' }}>
                 Built to
               </h1>
             </motion.div>
@@ -279,9 +279,9 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, x: -50 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="flex justify-center ml-16"
+              className="flex justify-center ml-4 sm:ml-8 md:ml-12 lg:ml-16"
             >
-              <h1 className="text-7xl md:text-8xl lg:text-9xl xl:text-[8rem] 2xl:text-[15rem] leading-tight text-center">
+              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl 2xl:text-[15rem] leading-tight text-center">
                 <span className="text-white">Decarbonize</span>
               </h1>
             </motion.div>
@@ -291,9 +291,9 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, x: 50 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: 1.0 }}
-              className="flex justify-end mr-16"
+              className="flex justify-end mr-4 sm:mr-8 md:mr-12 lg:mr-16"
             >
-              <h1 className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl 2xl:text-[6rem] font-semibold leading-[0.5] tracking-normal text-white">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-semibold leading-[0.5] tracking-normal text-white">
                 <span style={{ fontFamily: 'Cormorant, serif', fontWeight: 600, lineHeight: '50%', letterSpacing: '0%' }}>Enterprise</span> <span className="text-white">IT.</span>
               </h1>
             </motion.div>
@@ -308,27 +308,27 @@ const Hero: React.FC = () => {
               {/* Features and CTA Row */}
               <div className="w-full flex items-start justify-between">
                 {/* Features List */}
-                <div className="ml-20">
+                <div className="ml-4 sm:ml-8 md:ml-12 lg:ml-20">
                   <div className="space-y-2">
-                    <h2 className="text-[26px] font-bold text-white">
+                    <h2 className="text-lg sm:text-xl md:text-2xl lg:text-[26px] font-bold text-white">
                       Features
                     </h2>
-                    <div className="space-y-3">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-2 h-2 bg-white rounded-full flex-shrink-0"></div>
-                        <p className="text-[16px] font-medium text-gray-300">
+                    <div className="space-y-2 sm:space-y-3">
+                      <div className="flex items-center space-x-2 sm:space-x-3">
+                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rounded-full flex-shrink-0"></div>
+                        <p className="text-sm sm:text-base md:text-[16px] font-medium text-gray-300">
                           Real Time Monitoring
                         </p>
                       </div>
-                      <div className="flex items-center space-x-3">
-                        <div className="w-2 h-2 bg-white rounded-full flex-shrink-0"></div>
-                        <p className="text-[16px] font-medium text-gray-300">
+                      <div className="flex items-center space-x-2 sm:space-x-3">
+                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rounded-full flex-shrink-0"></div>
+                        <p className="text-sm sm:text-base md:text-[16px] font-medium text-gray-300">
                           Data Analysis
                         </p>
                       </div>
-                      <div className="flex items-center space-x-3">
-                        <div className="w-2 h-2 bg-white rounded-full flex-shrink-0"></div>
-                        <p className="text-[16px] font-medium text-gray-300">
+                      <div className="flex items-center space-x-2 sm:space-x-3">
+                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rounded-full flex-shrink-0"></div>
+                        <p className="text-sm sm:text-base md:text-[16px] font-medium text-gray-300">
                           Reporting
                         </p>
                       </div>

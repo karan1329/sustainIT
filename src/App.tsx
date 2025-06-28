@@ -6,6 +6,7 @@ import FouthCard from './components/FouthCard';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import FifthCard from './components/FifthCard';
+import SixthCard from './components/SixthCard';
 
 function App() {
   return (
@@ -15,7 +16,8 @@ function App() {
       <SecondCard />
       <ThirdCard />
       <FouthCard />
-      {/* <FifthCard /> */}
+      <FifthCard />
+      <SixthCard />
       <Footer />
     </div>
   );

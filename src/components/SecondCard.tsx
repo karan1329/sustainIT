@@ -48,38 +48,65 @@ const SecondCard: React.FC = () => {
 
   return (
     <section
-      className="section_layout484 py-40 md:py-48 lg:py-56 bg-gray-50"
+      className="section_layout484 py-20 md:py-32 lg:py-40 bg-gray-50"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <div
-            className="layout484_text text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-gray-900 space-y-2 text-center"
+            className="layout484_text text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl text-gray-900 text-center leading-tight"
             style={{ 
               fontFamily: 'Clash Grotesk, sans-serif', 
               fontWeight: 500, 
-              lineHeight: '140%', 
+              lineHeight: '100%', 
               letterSpacing: '0%' 
             }}
           >
-            <div className="mb-4">
-              <span className="text-green-600">Unused licenses, outdated assets,</span>
+            {/* Main Headline */}
+            <div className="mb-8 sm:mb-12 lg:mb-16">
+              <span className="text-gray-900 bold">Enterprise IT is the new carbon frontier</span>
             </div>
-            <div className="mb-4">
-              <span className="text-gray-900">and excess infrastructure waste</span>
+
+            {/* First Section */}
+            <div className="sm:mb-6">
+              <span className="text-gray-600">If the IT sector were a country, it would rank as the third-largest consumer of electricity globally,</span>
             </div>
-            <div className="mb-4">
-              <span className="text-gray-900">money and harm the planet.</span>
+
+            <div className="mb-4 sm:mb-6">
+              <span className="text-gray-600">and it's growing faster than almost any other sector.</span>
             </div>
-            <div className="mb-4 mt-8">
-              <span className="text-gray-900">Sustain IT helps you </span>
-              <span className="text-green-600">track</span>
-              <span className="text-gray-900">, cut, and</span>
+
+            <div className="mb-4 sm:mb-6">
+              <span className="text-gray-600">Boards, investors, and regulators have noticed.</span>
             </div>
-            <div className="mb-4">
-              <span className="text-green-600">report</span>
-              <span className="text-gray-900"> IT costs and </span>
-              <span className="text-green-600">carbon impact</span>
-              <span className="text-gray-900">.</span>
+
+            <div className="mb-12 sm:mb-16 lg:mb-20">
+              <span className="text-gray-900">Decarbonising IT isn't optional anymore, it's critical.</span>
+            </div>
+
+            {/* Second Section */}
+            <div className="mb-8 sm:mb-12 lg:mb-16">
+              <span className="text-gray-900">Carbon goals are easy to set but hard to deliver.</span>
+            </div>
+
+            <div className="mb-4 sm:mb-6">
+              <span className="text-gray-600">Most teams still operate blindfolded, with fragmented or incomplete</span>
+            </div>
+
+            <div className="mb-4 sm:mb-6">
+              <span className="text-gray-600">emissions data. Priorities conflict. Guidance is missing.</span>
+            </div>
+
+            <div className="mb-12 sm:mb-16 lg:mb-20">
+              <span className="text-gray-600">Teams don't have clear, credible paths to reduce emissions without disrupting operations.</span>
+            </div>
+
+            {/* Solution Section */}
+            <div className="mb-8 sm:mb-12 lg:mb-16">
+              <span className="text-[#28A462]">We believe IT can do better.</span>
+            </div>
+
+            <div>
+              <span className="text-gray-900">No guesswork, no disruption, just measurable results.</span>
             </div>
           </div>
         </div>
