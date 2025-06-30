@@ -5,24 +5,26 @@ import Image1 from '../assets/image1.svg';
 import Image2 from '../assets/image2.svg';
 import Image3 from '../assets/image3.svg';
 import Image4 from '../assets/image4.svg';
+import Image5 from '../assets/image5.svg';
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
 const ThirdCard: React.FC = () => {
   useEffect(() => {
-    // Select all sections within the ThirdCard component
+    // Select only the animated sections (exclude the first section)
     const sections = gsap.utils.toArray('.animated-section') as Element[];
     
-    sections.forEach(section => {
+    sections.forEach((section, index) => {
       gsap.to(section, {
         opacity: 0,
-        scale: 0.9,
+        scale: 0.95,
         y: 50,
         scrollTrigger: {
           trigger: section,
-          scrub: true,
+          scrub: 1,
           start: "bottom bottom",
+          end: "top top",
           pin: true,
           pinSpacing: false,
         }
@@ -37,6 +39,7 @@ const ThirdCard: React.FC = () => {
 
   return (
     <>
+        {/* First section - NO animated-section class, so it won't fade */}
         <section className="">
          <div className="flex h-[400px] items-center justify-between bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
            <div className="mx-auto w-full p-24">
@@ -72,14 +75,54 @@ const ThirdCard: React.FC = () => {
             <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
               {/* Left Side - Image */}
               <div className="flex-1 flex justify-center lg:justify-end">
-                <img src={Image2} alt="Cost-efficient" className="w-40 lg:w-full max-w-2xl" />
+                <img src={Image2} alt="Unified IT Emissions Dashboard" className="w-40 lg:w-full max-w-2xl" />
               </div>
               
               {/* Right Side - Content */}
               <div className="flex-1 flex flex-col justify-center lg:pl-8">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center lg:text-left mb-4">Cost-efficient</h1>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center lg:text-left mb-4">Unified IT Emissions Dashboard</h1>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed">
-                  We are a team of innovators who are passionate about creating solutions that are not only functional but also beautiful.
+                Gain instant visibility into carbon, cost, and compliance across cloud and endpoint infrastructure—eliminating data silos and uncertainty.                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="animated-section">
+        <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
+          <div className="max-w-6xl mx-auto w-full">
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
+              {/* Left Side - Image */}
+              <div className="flex-1 flex justify-center lg:justify-end">
+                <img src={Image1} alt="Data-Driven Baselines" className="w-40 lg:w-full max-w-2xl" />
+              </div>
+              
+              {/* Right Side - Content */}
+              <div className="flex-1 flex flex-col justify-center lg:pl-8">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center lg:text-left mb-4">Data-Driven Baselines</h1>
+                <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed">
+                Establish a clear carbon footprint baseline using real operational data, enabling accurate benchmarking and progress tracking.                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="animated-section">
+        <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
+          <div className="max-w-6xl mx-auto w-full">
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
+              {/* Left Side - Image */}
+              <div className="flex-1 flex justify-center lg:justify-end">
+                <img src={Image3} alt="Automated Compliance Insights" className="w-40 lg:w-full max-w-2xl" />
+              </div>
+              
+              {/* Right Side - Content */}
+              <div className="flex-1 flex flex-col justify-center lg:pl-8">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center lg:text-left mb-4">Automated Compliance Insights</h1>
+                <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed">
+                  Identify relevant ESRS disclosures and generate audit-ready reports—turning visibility into regulatory action with zero manual effort.
                 </p>
               </div>
             </div>
@@ -93,35 +136,14 @@ const ThirdCard: React.FC = () => {
             <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
               {/* Left Side - Image */}
               <div className="flex-1 flex justify-center lg:justify-end">
-                <img src={Image1} alt="Cost-efficient" className="w-40 lg:w-full max-w-2xl" />
+                <img src={Image4} alt="Track Progress Toward Net-Zero" className="w-40 lg:w-full max-w-2xl" />
               </div>
               
               {/* Right Side - Content */}
               <div className="flex-1 flex flex-col justify-center lg:pl-8">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center lg:text-left mb-4">Cost-efficient</h1>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center lg:text-left mb-4">Track Progress Toward Net-Zero</h1>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed">
-                  We are a team of innovators who are passionate about creating solutions that are not only functional but also beautiful.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="animated-section">
-        <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
-          <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
-              {/* Left Side - Image */}
-              <div className="flex-1 flex justify-center lg:justify-end">
-                <img src={Image3} alt="Cost-efficient" className="w-40 lg:w-full max-w-2xl" />
-              </div>
-              
-              {/* Right Side - Content */}
-              <div className="flex-1 flex flex-col justify-center lg:pl-8">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center lg:text-left mb-4">Cost-efficient</h1>
-                <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed">
-                  We are a team of innovators who are passionate about creating solutions that are not only functional but also beautiful.
+                  Convert visibility into measurable action plans with milestone-based tracking, helping you move confidently toward sustainability goals.
                 </p>
               </div>
             </div>
@@ -135,15 +157,14 @@ const ThirdCard: React.FC = () => {
             <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
               {/* Left Side - Image */}
               <div className="flex-1 flex justify-center lg:justify-end">
-                <img src={Image4} alt="Cost-efficient" className="w-40 lg:w-full max-w-2xl" />
+                <img src={Image5} alt="Compliance That Writes Itself" className="w-40 lg:w-full max-w-2xl" />
               </div>
               
               {/* Right Side - Content */}
               <div className="flex-1 flex flex-col justify-center lg:pl-8">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center lg:text-left mb-4">Cost-efficient</h1>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center lg:text-left mb-4">Compliance That Writes Itself</h1>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed">
-                  We are a team of innovators who are passionate about creating solutions that are not only functional but also beautiful.
-                </p>
+                Using our Double Materiality engine, the platform decoded complex ESRS requirements and translated them into relevant, pre-tagged IT disclosures.                </p>
               </div>
             </div>
           </div>
@@ -159,8 +180,8 @@ const ThirdCard: React.FC = () => {
                    lineHeight: '140%', 
                    letterSpacing: '0%' 
                  }}>
-                   <span className="text-white">“ No fluff. </span>
-                   <span className="text-[#28A462] bold">No greenwashing”</span>
+                   <span className="text-white">" No fluff. </span>
+                   <span className="text-[#28A462] bold">No greenwashing"</span>
                 </h1>
                 <p className="text-white text-center text-base sm:text-lg lg:text-xl leading-relaxed">
                   Just real decisions backed by real data.

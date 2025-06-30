@@ -7,14 +7,14 @@ import logo from '../assets/sustainit-logo.svg';
 export default function Footer() {
   const footerLinks = {
     explore: [
+      { name: 'Case Study', href: '#' },
       { name: 'Resources', href: '#' },
-      { name: 'Lessons', href: '#' },
-      { name: 'Blog', href: '#' },
+      { name: 'Blogs', href: '#' },
     ],
     social: [
-      { name: 'Twitter', href: '#', handle: '@learnframer' },
-      { name: 'Youtube', href: '#', handle: '@framer.university' },
-      { name: 'Instagram', href: '#', handle: '@framer.university' },
+      { name: 'Twitter', href: '#', handle: '@birchlogic' },
+      { name: 'Youtube', href: '#', handle: '@birchlogic' },
+      { name: 'Instagram', href: '#', handle: '@birchlogic' },
     ],
   };
 
@@ -34,7 +34,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Learn how to design & publish pro sites with Framer.
+              Pioneering Sustainable IT Solutions for a Greener Future. We help organizations reduce their carbon footprint through innovative cybersecurity solutions.
             </p>
           </motion.div>
 
