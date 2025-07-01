@@ -12,21 +12,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 const ThirdCard: React.FC = () => {
   useEffect(() => {
-    // Select only the animated sections (exclude the first section)
+    // Select only the animated sections (starting from third section)
     const sections = gsap.utils.toArray('.animated-section') as Element[];
     
     sections.forEach((section, index) => {
       gsap.to(section, {
-        opacity: 0,
-        scale: 0.95,
-        y: 50,
         scrollTrigger: {
           trigger: section,
           scrub: 1,
-          start: "bottom bottom",
-          end: "top top",
+          start: "top top",
+          end: "bottom top",
           pin: true,
-          pinSpacing: false,
+          pinSpacing: false
         }
       });
     });
@@ -39,7 +36,7 @@ const ThirdCard: React.FC = () => {
 
   return (
     <>
-        {/* First section - NO animated-section class, so it won't fade */}
+        {/* First section */}
         <section className="">
          <div className="flex h-[400px] items-center justify-between bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
            <div className="mx-auto w-full p-24">
@@ -89,6 +86,7 @@ const ThirdCard: React.FC = () => {
         </div>
       </section>
 
+      {/* Third section - stacking starts here */}
       <section className="animated-section">
         <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
           <div className="max-w-6xl mx-auto w-full">
@@ -109,6 +107,7 @@ const ThirdCard: React.FC = () => {
         </div>
       </section>
 
+      {/* Fourth section */}
       <section className="animated-section">
         <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
           <div className="max-w-6xl mx-auto w-full">
@@ -130,6 +129,7 @@ const ThirdCard: React.FC = () => {
         </div>
       </section>
 
+      {/* Fifth section */}
       <section className="animated-section">
         <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
           <div className="max-w-6xl mx-auto w-full">
@@ -151,6 +151,7 @@ const ThirdCard: React.FC = () => {
         </div>
       </section>
 
+      {/* Sixth section */}
       <section className="">
         <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
           <div className="max-w-6xl mx-auto w-full">
@@ -171,8 +172,9 @@ const ThirdCard: React.FC = () => {
         </div>
       </section>
 
+      {/* Final section */}
       <section className="">
-         <div className="flex h-[500px] items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
+         <div className="flex h-[500px] items-center justify-center bg-[#1C1C1C] shadow-sm px-4">
            <div className="mx-auto w-full p-24 items-center justify-center">
                 <h1 className="text-6xl text-center" style={{ 
                    fontFamily: 'Clash Grotesk, sans-serif', 

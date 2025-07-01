@@ -52,61 +52,163 @@ const SecondCard: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <div
-            className="layout484_text text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl text-gray-900 text-center leading-tight"
-            style={{ 
-              fontFamily: 'Clash Grotesk, sans-serif', 
-              fontWeight: 500, 
-              lineHeight: '100%', 
-              letterSpacing: '0%' 
-            }}
-          >
+          <div className="layout484_text">
             {/* Main Headline */}
-            <div className="mb-8 sm:mb-12 lg:mb-16">
-              <span className="text-gray-900 bold">Enterprise IT is the new carbon frontier</span>
+            <div className="mb-8 sm:mb-10 lg:mb-12">
+              <span 
+                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-gray-900 font-bold text-center leading-tight block"
+                style={{ 
+                  fontFamily: 'Clash Grotesk, sans-serif', 
+                  fontWeight: 500, 
+                  lineHeight: '120%', 
+                  letterSpacing: '0%' 
+                }}
+              >
+                Enterprise IT is the new carbon frontier
+              </span>
             </div>
 
             {/* First Section */}
-            <div className="sm:mb-6">
-              <span className="text-gray-600">If the IT sector were a country, it would rank as the third-largest consumer of electricity globally,</span>
+            <div className="mb-4 sm:mb-6">
+              <span 
+                className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-gray-600 text-center leading-relaxed block"
+                style={{ 
+                  fontFamily: 'Clash Grotesk, sans-serif', 
+                  fontWeight: 400, 
+                  lineHeight: '140%', 
+                  letterSpacing: '0%' 
+                }}
+              >
+                If the IT sector were a country, it would rank as the third-largest consumer of electricity globally,
+              </span>
             </div>
 
             <div className="mb-4 sm:mb-6">
-              <span className="text-gray-600">and it's growing faster than almost any other sector.</span>
+              <span 
+                className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-gray-600 text-center leading-relaxed block"
+                style={{ 
+                  fontFamily: 'Clash Grotesk, sans-serif', 
+                  fontWeight: 400, 
+                  lineHeight: '140%', 
+                  letterSpacing: '0%' 
+                }}
+              >
+                and it's growing faster than almost any other sector.
+              </span>
             </div>
 
             <div className="mb-4 sm:mb-6">
-              <span className="text-gray-600">Boards, investors, and regulators have noticed.</span>
+              <span 
+                className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-gray-600 text-center leading-relaxed block"
+                style={{ 
+                  fontFamily: 'Clash Grotesk, sans-serif', 
+                  fontWeight: 400, 
+                  lineHeight: '140%', 
+                  letterSpacing: '0%' 
+                }}
+              >
+                Boards, investors, and regulators have noticed.
+              </span>
             </div>
 
             <div className="mb-12 sm:mb-16 lg:mb-20">
-              <span className="text-gray-900">Decarbonising IT isn't optional anymore, it's critical.</span>
+              <span 
+                className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-gray-600 text-center leading-relaxed block"
+                style={{ 
+                  fontFamily: 'Clash Grotesk, sans-serif', 
+                  fontWeight: 400, 
+                  lineHeight: '130%', 
+                  letterSpacing: '0%' 
+                }}
+              >
+                Decarbonising IT isn't optional anymore, it's critical.
+              </span>
             </div>
 
             {/* Second Section */}
             <div className="mb-8 sm:mb-12 lg:mb-16">
-              <span className="text-gray-900">Carbon goals are easy to set but hard to deliver.</span>
+              <span 
+                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl text-gray-900 font-semibold text-center leading-tight block"
+                style={{ 
+                  fontFamily: 'Clash Grotesk, sans-serif', 
+                  fontWeight: 500, 
+                  lineHeight: '130%', 
+                  letterSpacing: '0%' 
+                }}
+              >
+                Carbon goals are easy to set but hard to deliver.
+              </span>
             </div>
 
             <div className="mb-4 sm:mb-6">
-              <span className="text-gray-600">Most teams still operate blindfolded, with fragmented or incomplete</span>
+              <span 
+                className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-gray-600 text-center leading-relaxed block"
+                style={{ 
+                  fontFamily: 'Clash Grotesk, sans-serif', 
+                  fontWeight: 400, 
+                  lineHeight: '140%', 
+                  letterSpacing: '0%' 
+                }}
+              >
+                Most teams still operate blindfolded, with fragmented or incomplete
+              </span>
             </div>
 
             <div className="mb-4 sm:mb-6">
-              <span className="text-gray-600">emissions data. Priorities conflict. Guidance is missing.</span>
+              <span 
+                className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-gray-600 text-center leading-relaxed block"
+                style={{ 
+                  fontFamily: 'Clash Grotesk, sans-serif', 
+                  fontWeight: 400, 
+                  lineHeight: '140%', 
+                  letterSpacing: '0%' 
+                }}
+              >
+                emissions data. Priorities conflict. Guidance is missing.
+              </span>
             </div>
 
             <div className="mb-12 sm:mb-16 lg:mb-20">
-              <span className="text-gray-600">Teams don't have clear, credible paths to reduce emissions without disrupting operations.</span>
+              <span 
+                className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-gray-600 text-center leading-relaxed block"
+                style={{ 
+                  fontFamily: 'Clash Grotesk, sans-serif', 
+                  fontWeight: 400, 
+                  lineHeight: '140%', 
+                  letterSpacing: '0%' 
+                }}
+              >
+                Teams don't have clear, credible paths to reduce emissions without disrupting operations.
+              </span>
             </div>
 
             {/* Solution Section */}
             <div className="mb-8 sm:mb-12 lg:mb-16">
-              <span className="text-[#28A462]">We believe IT can do better.</span>
+              <span 
+                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl text-[#28A462] font-semibold text-center leading-tight block"
+                style={{ 
+                  fontFamily: 'Clash Grotesk, sans-serif', 
+                  fontWeight: 500, 
+                  lineHeight: '130%', 
+                  letterSpacing: '0%' 
+                }}
+              >
+                We believe IT can do better.
+              </span>
             </div>
 
             <div>
-              <span className="text-gray-900">No guesswork, no disruption, just measurable results.</span>
+              <span 
+                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl text-gray-900 font-semibold text-center leading-tight block"
+                style={{ 
+                  fontFamily: 'Clash Grotesk, sans-serif', 
+                  fontWeight: 500, 
+                  lineHeight: '130%', 
+                  letterSpacing: '0%' 
+                }}
+              >
+                No guesswork, no disruption, just measurable results.
+              </span>
             </div>
           </div>
         </div>

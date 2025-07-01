@@ -82,9 +82,20 @@ export default function SixthCard() {
   useEffect(() => {
     if (!containerRef.current || engineRef.current) return
 
-    // Create physics engine
+    // First, ensure all tags are visible without physics
+    const physicsElements = containerRef.current.querySelectorAll('.physics-tag')
+    console.log('Found physics elements:', physicsElements.length)
+
+    // Show elements in their initial positions first
+    physicsElements.forEach((element: any) => {
+      element.style.visibility = 'visible'
+      element.style.opacity = '1'
+      element.style.transform = 'none' // Reset any transforms
+    })
+
+    // Create physics engine with very light gravity
     const engine = Matter.Engine.create({
-      gravity: { x: 0, y: 0.8, scale: 0.001 }
+      gravity: { x: 0, y: 0.1, scale: 0.001 }
     })
     engineRef.current = engine
 
@@ -93,13 +104,22 @@ export default function SixthCard() {
     // Create walls
     makeWalls(containerBounds, engine.world)
 
-    // Wait for DOM elements to be ready
+    // Wait longer for DOM elements to be fully ready
     setTimeout(() => {
       if (!containerRef.current) return
       
       const physicsElements = containerRef.current.querySelectorAll('.physics-tag')
+      console.log('Found physics elements after timeout:', physicsElements.length)
+      
+      if (physicsElements.length === 0) {
+        console.log('No physics elements found!')
+        return
+      }
+
       const bodies = makeBodies(containerRef.current, engine.world, physicsElements as any)
       bodiesRef.current = bodies
+      
+      console.log('Created bodies:', bodies.length)
 
       // Mouse constraint for dragging
       const mouse = Matter.Mouse.create(containerRef.current)
@@ -112,29 +132,38 @@ export default function SixthCard() {
       })
       Matter.Composite.add(engine.world, mouseConstraint)
 
-             // Prevent default mouse events that interfere with dragging
-       const mouseElement = mouse.element as any
-       if (mouseElement.mousewheel) {
-         mouse.element.removeEventListener('mousewheel', mouseElement.mousewheel)
-         mouse.element.removeEventListener('DOMMouseScroll', mouseElement.mousewheel)
-       }
+      // Prevent default mouse events that interfere with dragging
+      const mouseElement = mouse.element as any
+      if (mouseElement.mousewheel) {
+        mouse.element.removeEventListener('mousewheel', mouseElement.mousewheel)
+        mouse.element.removeEventListener('DOMMouseScroll', mouseElement.mousewheel)
+      }
 
-      // Animation loop
+      // Animation loop with bounds checking
       const animate = () => {
         Matter.Engine.update(engine)
 
-        // Update DOM element positions
+        // Update DOM element positions with bounds checking
         bodies.forEach((body, i) => {
           const element = physicsElements[i] as HTMLElement
           if (element) {
-            element.style.transform = `translate(${body.position.x - element.offsetWidth / 2}px, ${body.position.y - element.offsetHeight / 2}px) rotate(${body.angle}rad)`
+            // Keep elements within bounds
+            const containerRect = containerRef.current?.getBoundingClientRect()
+            if (containerRect) {
+              const x = Math.max(0, Math.min(containerRect.width - element.offsetWidth, body.position.x - element.offsetWidth / 2))
+              const y = Math.max(0, Math.min(containerRect.height - element.offsetHeight, body.position.y - element.offsetHeight / 2))
+              
+              element.style.transform = `translate(${x}px, ${y}px) rotate(${body.angle}rad)`
+              element.style.visibility = 'visible'
+              element.style.opacity = '1'
+            }
           }
         })
 
         requestAnimationFrame(animate)
       }
       animate()
-    }, 100)
+    }, 500) // Even longer timeout
 
     // Cleanup
     return () => {
@@ -157,7 +186,7 @@ export default function SixthCard() {
   }
 
   return (
-    <div className='bg-white my-20 relative overflow-hidden'>
+    <div className='bg-white mt-20 relative overflow-hidden'>
       <div className='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8'>
         <div className='text-center'>
           {/* Main Heading */}
@@ -188,69 +217,29 @@ export default function SixthCard() {
         </div>
       </div>
       
-      {/* Physics Playground */}
+      {/* Physics Playground - Contained within this card only */}
       <div 
         ref={containerRef}
-        className='relative h-96 mx-auto max-w-6xl overflow-hidden'
+        className='relative h-[300px] mx-auto max-w-6xl overflow-hidden'
         style={{ userSelect: 'none' }}
       >
         {/* Physics-enabled tags */}
-        {tags.map((tag, index) => (
-          <div
-            key={index}
-            className={`physics-tag absolute cursor-grab active:cursor-grabbing select-none transition-shadow hover:shadow-xl ${tag.className}`}
-            style={{
-              left: `${20 + (index % 5) * 150}px`,
-              top: `${50 + Math.floor(index / 5) * 80}px`,
-              zIndex: 10
-            }}
-            onClick={() => addRandomForce(index)}
-          >
-            {tag.text}
-          </div>
-        ))}
-        
-        {/* Ground visual indicator */}
-        {/* <div className='absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-r from-gray-300 via-gray-400 to-gray-300 opacity-50'></div> */}
-        
-        {/* Interactive instructions */}
-        {/* <div className='absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-lg shadow-sm border border-gray-200'>
-          <p className='text-sm text-gray-600'>
-            🎮 <strong>Drag</strong> tags around • <strong>Click</strong> for random force • <strong>Watch</strong> them fall!
-          </p>
-        </div> */}
-        
-        {/* <div className='absolute top-4 right-4 flex gap-2'>
-          <button 
-            onClick={() => {
-              bodiesRef.current.forEach(body => {
-                Matter.Body.setPosition(body, { 
-                  x: Math.random() * (containerRef.current?.offsetWidth || 800), 
-                  y: Math.random() * 200 + 50 
-                })
-                Matter.Body.setVelocity(body, { x: 0, y: 0 })
-                Matter.Body.setAngle(body, 0)
-              })
-            }}
-            className='bg-white/90 backdrop-blur-sm px-3 py-2 rounded-lg shadow-sm border border-gray-200 text-sm text-gray-600 hover:bg-white transition-colors'
-          >
-            🔄 Reset
-          </button>
-          <button 
-            onClick={() => {
-              bodiesRef.current.forEach(body => {
-                const force = {
-                  x: (Math.random() - 0.5) * 0.05,
-                  y: -Math.random() * 0.03
-                }
-                Matter.Body.applyForce(body, body.position, force)
-              })
-            }}
-            className='bg-white/90 backdrop-blur-sm px-3 py-2 rounded-lg shadow-sm border border-gray-200 text-sm text-gray-600 hover:bg-white transition-colors'
-          >
-            💥 Explode
-          </button>
-        </div> */}
+         {tags.map((tag, index) => {
+           return ( 
+             <div
+               key={index}
+               className={`physics-tag absolute cursor-grab active:cursor-grabbing select-none transition-shadow hover:shadow-xl ${tag.className}`}
+               style={{
+                 zIndex: 10,
+                 visibility: 'visible',
+                 opacity: 1
+               }}
+               onClick={() => addRandomForce(index)}
+             >
+               {tag.text}
+             </div>
+           )
+         })}
       </div>
     </div>
   )
