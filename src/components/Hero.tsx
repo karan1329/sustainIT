@@ -23,6 +23,44 @@ const Hero: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [showDecarbonize, setShowDecarbonize] = useState(false);
 
+  // Features language cycling
+  const [currentLanguageIndex, setCurrentLanguageIndex] = useState(0);
+  
+  const featuresInLanguages = [
+    {
+      language: "English",
+      features: [
+        "Real Time Monitoring",
+        "Data Analysis", 
+        "Reporting"
+      ]
+    },
+    {
+      language: "Dutch",
+      features: [
+        "Real-time Monitoring",
+        "Data-analyse",
+        "Rapportage"
+      ]
+    },
+    {
+      language: "German", 
+      features: [
+        "Echtzeit-Überwachung",
+        "Datenanalyse",
+        "Berichterstattung"
+      ]
+    },
+    {
+      language: "French",
+      features: [
+        "Surveillance en temps réel",
+        "Analyse de données", 
+        "Rapports"
+      ]
+    }
+  ];
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
@@ -31,6 +69,17 @@ const Hero: React.FC = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Language cycling effect
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentLanguageIndex((prevIndex) => 
+        (prevIndex + 1) % featuresInLanguages.length
+      );
+    }, 3000); // Change language every 3 seconds
+
+    return () => clearInterval(interval);
+  }, [featuresInLanguages.length]);
 
   // Loader effect
   useEffect(() => {
@@ -42,7 +91,7 @@ const Hero: React.FC = () => {
     // Hide loader after 3 seconds
     const loaderTimer = setTimeout(() => {
       setLoading(false);
-    }, 3000);
+    }, 4500);
 
     return () => {
       clearTimeout(textTimer);
@@ -57,7 +106,7 @@ const Hero: React.FC = () => {
   ];
 
   return (
-    <div ref={ref} className="relative min-h-screen flex flex-col overflow-hidden rounded-b-[2rem]">
+    <div ref={ref} className="relative min-h-screen flex flex-col overflow-hidden">
       {/* Loading Overlay */}
       <motion.div
         initial={{ opacity: 1 }}
@@ -121,12 +170,12 @@ const Hero: React.FC = () => {
             {/* Decarbonize Text - Character by Character */}
             <div className="absolute flex">
               {[
-                { char: "D", color: "text-[#28A462]" },
-                { char: "e", color: "text-[#28A462]" },
-                { char: "c", color: "text-[#28A462]" },
-                { char: "a", color: "text-[#28A462]" },
-                { char: "r", color: "text-[#28A462]" },
-                { char: "b", color: "text-[#28A462]" },
+                { char: "D", color: "text-white" },
+                { char: "e", color: "text-white" },
+                { char: "c", color: "text-white" },
+                { char: "a", color: "text-white" },
+                { char: "r", color: "text-white" },
+                { char: "b", color: "text-white" },
                 { char: "o", color: "text-white" },
                 { char: "n", color: "text-white" },
                 { char: "i", color: "text-white" },
@@ -258,42 +307,42 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      <div className="relative z-10 max-w-full mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 pt-12">
-        <div className="flex flex-col lg:flex-row items-center justify-center min-h-[80vh] w-full">
+      <div className="relative z-10 max-w-full mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 sm:pt-8 md:pt-12 lg:pt-16 xl:pt-24 2xl:pt-32">
+        <div className="flex flex-col lg:flex-row items-center justify-center  w-full">
           {/* Main Content - Vertical Stack with Horizontal Positioning */}
-          <div className="w-full flex flex-col justify-center items-stretch px-4 lg:px-8 space-y-8">
-            {/* Built to - Starting position */}
+          <div className="w-full flex flex-col justify-center items-stretch px-4 lg:px-24">
+            {/* Built to - Aligned left */}
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex justify-start ml-4 sm:ml-8 md:ml-12 lg:ml-16 mt-8 sm:mt-12 md:mt-16"
+              className="flex justify-start mt-12"
             >
-              <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-normal leading-[0.5] tracking-normal text-white" style={{ fontFamily: 'Clash Grotesk, sans-serif', fontWeight: 400, lineHeight: '50%', letterSpacing: '0%' }}>
+              <h1 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-normal leading-[0.5] tracking-normal text-white" style={{ fontFamily: 'Clash Grotesk, sans-serif', fontWeight: 400, lineHeight: '50%', letterSpacing: '0%' }}>
                 Built to
               </h1>
             </motion.div>
 
-            {/* Decarbonize - Indented more */}
+            {/* Decarbonize - Aligned left */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="flex justify-center ml-4 sm:ml-8 md:ml-12 lg:ml-16"
+              className="flex justify-start"
             >
-              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl 2xl:text-[15rem] leading-tight text-center">
-                <span className="text-white">Decarbonize</span>
+              <h1 className="text-[4rem] sm:text-[6rem] md:text-[8rem] lg:text-[10rem] xl:text-[12rem] 2xl:text-[14rem] 3xl:text-[18rem] leading-tight text-left" style={{ marginLeft: '-0.05em' }}>
+                <span className="text-white" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '100%', letterSpacing: '0.01em' }}>Decarbonize</span>
               </h1>
             </motion.div>
 
-            {/* Enterprise IT - Indented even more */}
+            {/* Enterprise IT - Right aligned */}
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: 1.0 }}
-              className="flex justify-end mr-4 sm:mr-8 md:mr-12 lg:mr-16"
+              className="flex justify-end"
             >
-              <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-semibold leading-[0.5] tracking-normal text-white">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-semibold leading-[0.5] tracking-normal text-white">
                 <span style={{ fontFamily: 'Cormorant, serif', fontWeight: 600, lineHeight: '50%', letterSpacing: '0%' }}>Enterprise</span> <span className="text-white">IT.</span>
               </h1>
             </motion.div>
@@ -305,100 +354,208 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.8, delay: 1.4 }}
               className="w-full flex flex-col items-start justify-between"
             >
-              {/* Features and CTA Row */}
-              <div className="w-full flex items-start justify-between">
-                {/* Features List */}
-                <div className="ml-4 sm:ml-8 md:ml-12 lg:ml-20">
-                  <div className="space-y-2">
+              {/* Features List */}
+              <div>
+                <div className="space-y-2" style={{ 
+                      fontFamily: 'Clash Grotesk', 
+                      fontWeight: 500, 
+                      lineHeight: '140%', 
+                      letterSpacing: '0%' 
+                    }}>
+                  <div className="flex items-center space-x-3">
                     <h2 className="text-lg sm:text-xl md:text-2xl lg:text-[26px] font-bold text-white">
                       Features
                     </h2>
-                    <div className="space-y-2 sm:space-y-3">
-                      <div className="flex items-center space-x-2 sm:space-x-3">
-                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rounded-full flex-shrink-0"></div>
-                        <p className="text-sm sm:text-base md:text-[16px] font-medium text-gray-300">
-                          Real Time Monitoring
-                        </p>
+                  </div>
+                  <div className="space-y-2 sm:space-y-3">
+                    {featuresInLanguages[currentLanguageIndex].features.map((feature, index) => (
+                      <div
+                        key={index}
+                        className="flex items-center space-x-2 sm:space-x-3"
+                      >
+                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 border border-white rounded-full flex-shrink-0"></div>
+                        <motion.p
+                          key={`${currentLanguageIndex}-${index}`}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: 10 }}
+                          transition={{ 
+                            duration: 0.3, 
+                            delay: index * 0.1,
+                            ease: "easeOut"
+                          }}
+                          className="text-sm sm:text-base md:text-[16px] font-medium text-gray-300"
+                        >
+                          {feature}
+                        </motion.p>
                       </div>
-                      <div className="flex items-center space-x-2 sm:space-x-3">
-                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rounded-full flex-shrink-0"></div>
-                        <p className="text-sm sm:text-base md:text-[16px] font-medium text-gray-300">
-                          Data Analysis
-                        </p>
-                      </div>
-                      <div className="flex items-center space-x-2 sm:space-x-3">
-                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rounded-full flex-shrink-0"></div>
-                        <p className="text-sm sm:text-base md:text-[16px] font-medium text-gray-300">
-                          Reporting
-                        </p>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
-
-                {/* CTA Button - Center */}
-                <div className="flex-1 flex justify-center mt-24">
-                  <motion.button
-                    className="text-white px-6 py-3 rounded-full font-semibold text-lg transition-all duration-200 flex items-center space-x-3"
-                    whileHover={{ scale: 1.05, y: -3 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <span>Get Started</span>
-                    <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                      <ArrowRight className="w-4 h-4 text-black" />
-                    </div>
-                  </motion.button>
-                </div>
-
-                  {/* Empty space for balance */}
-                  <div className="mr-24 w-0"></div>
               </div>
+            </motion.div>
 
-              {/* Company Logos Section */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8, delay: 1.8 }}
-                className="w-full flex justify-center mt-8"
+            {/* CTA Button - Centered */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 1.8 }}
+              className="w-full flex justify-center"
+            >
+              <motion.button
+                className="relative overflow-hidden text-white rounded-full font-semibold text-lg transition-all duration-200 flex items-center group"
+                whileHover={{ scale: 1.05, y: -3 }}
+                whileTap={{ scale: 0.95 }}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  padding: '10px 18px'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.cursor = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'%3E%3C/line%3E%3Cpolyline points='7,7 17,7 17,17'%3E%3C/polyline%3E%3C/svg%3E") 10 10, pointer`;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.cursor = 'pointer';
+                }}
               >
-                <div className="flex items-center justify-center space-x-8 md:space-x-12 lg:space-x-16">
-                  <motion.img
-                    src={logo1}
-                    alt="Company Logo 1"
-                    className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.2 }}
-                  />
-                  <motion.img
-                    src={logo2}
-                    alt="Company Logo 2"
-                    className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.2 }}
-                  />
-                  <motion.img
-                    src={logo3}
-                    alt="Company Logo 3"
-                    className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.2 }}
-                  />
-                  <motion.img
-                    src={logo4}
-                    alt="Company Logo 4"
-                    className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.2 }}
-                  />
-                  <motion.img
-                    src={logo5}
-                    alt="Company Logo 5"
-                    className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.2 }}
-                  />
+                {/* Expanding white background - controlled by button hover */}
+                <div 
+                  className="absolute bg-white rounded-full z-0 transition-all duration-300 ease-in-out group-hover:!w-full group-hover:!h-full group-hover:!top-0 group-hover:!right-0 group-hover:!transform-none"
+                  style={{
+                    width: '32px',
+                    height: '32px',
+                    top: '50%',
+                    right: '12px',
+                    transform: 'translateY(-50%)'
+                  }}
+                />
+                
+                {/* Text */}
+                <span 
+                  className="relative z-10 transition-colors duration-300 group-hover:text-black pr-3"
+                  style={{
+                    fontFamily: 'Clash Grotesk',
+                    fontSize: '16px',
+                    fontWeight: 700,
+                    letterSpacing: '0.05em'
+                  }}
+                >
+                  Get Started
+                </span>
+                
+                {/* Arrow - positioned inside the white circle */}
+                <ArrowRight 
+                  className="relative z-10 w-4 h-4 font-bold text-black transition-all duration-300 ease-in-out group-hover:translate-x-0"
+                  style={{
+                    transform: 'translateX(-2px)'
+                  }}
+                />
+              </motion.button>
+            </motion.div>
+
+            {/* Company Logos Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 2.0 }}
+              className="w-full mt-6 overflow-hidden"
+            >
+                <div className="relative">
+                  {/* Gradient overlays for smooth edges */}
+                  <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-gray/100 via-white/20 to-transparent z-10"></div>
+                  <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-gray/100 via-white/20 to-transparent z-10"></div>
+                  
+                  <motion.div
+                    className="flex items-center space-x-16 md:space-x-20 lg:space-x-24"
+                    animate={{
+                      x: [0, -100 * 5] // Move by width of all logos
+                    }}
+                    transition={{
+                      x: {
+                        repeat: Infinity,
+                        repeatType: "loop",
+                        duration: 15,
+                        ease: "linear"
+                      }
+                    }}
+                    style={{ width: 'max-content' }}
+                  >
+                    {/* First set of logos */}
+                    <motion.img
+                      src={logo1}
+                      alt="Company Logo 1"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    <motion.img
+                      src={logo2}
+                      alt="Company Logo 2"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    <motion.img
+                      src={logo3}
+                      alt="Company Logo 3"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    <motion.img
+                      src={logo4}
+                      alt="Company Logo 4"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    <motion.img
+                      src={logo5}
+                      alt="Company Logo 5"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    
+                    {/* Duplicate set for seamless loop */}
+                    <motion.img
+                      src={logo1}
+                      alt="Company Logo 1"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    <motion.img
+                      src={logo2}
+                      alt="Company Logo 2"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    <motion.img
+                      src={logo3}
+                      alt="Company Logo 3"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    <motion.img
+                      src={logo4}
+                      alt="Company Logo 4"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    <motion.img
+                      src={logo5}
+                      alt="Company Logo 5"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                  </motion.div>
                 </div>
-              </motion.div>
             </motion.div>
           </div>
         </div>

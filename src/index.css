@@ -41,6 +41,42 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Manrope';
+  src: url('./assets/fonts/Manrope-Regular.eot');
+  src: url('./assets/fonts/Manrope-Regular.eot?#iefix') format('embedded-opentype'),
+       url('./assets/fonts/Manrope-Regular.woff2') format('woff2'),
+       url('./assets/fonts/Manrope-Regular.woff') format('woff'),
+       url('./assets/fonts/Manrope-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('./assets/fonts/Manrope-Medium.eot');
+  src: url('./assets/fonts/Manrope-Medium.eot?#iefix') format('embedded-opentype'),
+       url('./assets/fonts/Manrope-Medium.woff2') format('woff2'),
+       url('./assets/fonts/Manrope-Medium.woff') format('woff'),
+       url('./assets/fonts/Manrope-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face { 
+  font-family: 'Manrope';
+  src: url('./assets/fonts/Manrope-Bold.eot');
+  src: url('./assets/fonts/Manrope-Bold.eot?#iefix') format('embedded-opentype'),
+       url('./assets/fonts/Manrope-Bold.woff2') format('woff2'),
+       url('./assets/fonts/Manrope-Bold.woff') format('woff'),
+       url('./assets/fonts/Manrope-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 html {
   scroll-behavior: smooth;
   cursor: none; /* Hide default cursor */

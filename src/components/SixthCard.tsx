@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import Matter from 'matter-js'
+import arrow from '../assets/arrow-right.png'
 
 // Helper function to create walls
 const makeWalls = (containerBounds: DOMRect, world: Matter.World) => {
@@ -36,17 +37,18 @@ const makeWalls = (containerBounds: DOMRect, world: Matter.World) => {
 // Helper function to create physics bodies from DOM elements
 const makeBodies = (container: HTMLElement, world: Matter.World, elements: HTMLCollection) => {
   const bodies: Matter.Body[] = []
+  const containerRect = container.getBoundingClientRect()
 
   for (let i = 0; i < elements.length; i++) {
     const element = elements[i] as HTMLElement
     const rect = element.getBoundingClientRect()
-    const containerRect = container.getBoundingClientRect()
     
-    // Position relative to container
-    const x = rect.left - containerRect.left + rect.width / 2
-    const y = rect.top - containerRect.top + rect.height / 2
+    // Generate random position within container bounds
+    const padding = 50 // Keep some padding from edges
+    const randomX = padding + Math.random() * (containerRect.width - rect.width - padding * 2)
+    const randomY = padding + Math.random() * (containerRect.height - rect.height - padding * 2)
     
-    const body = Matter.Bodies.rectangle(x, y, rect.width, rect.height, {
+    const body = Matter.Bodies.rectangle(randomX, randomY, rect.width, rect.height, {
       frictionAir: 0.02,
       friction: 0.3,
       density: 0.001,
@@ -200,19 +202,21 @@ export default function SixthCard() {
           </h1>
           
           {/* Description */}
-          <p className='text-lg sm:text-xl text-gray-600 mb-12 max-w-2xl mx-auto leading-relaxed'>
+          <p className='text-lg sm:text-xl text-[#5B5B5B] mb-12 max-w-5xl mx-auto leading-relaxed' style={{ 
+            fontFamily: 'Manrope',
+            fontWeight: 500,
+            lineHeight: '140%',
+            letterSpacing: '0%'
+          }}>
             Whether you're a sustainability lead, a FinOps Pro, a cloud architect, or someone just starting to care, 
             you're already part of this movement.
           </p>
           
           {/* CTA Button */}
-          <button className='inline-flex items-center text-black px-8 py-4 rounded-full text-lg font-medium hover:bg-gray-800 transition-colors duration-200 mb-20'>
-            Let's <span className='font-bold pl-1'>SustainIT.</span>
-            <div className='flex items-center justify-center w-8 h-8 ml-2 bg-black rounded-full'>
-              <svg className='w-5 h-5' fill='none' stroke='white' viewBox='0 0 24 24'>
-                <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M17 8l4 4m0 0l-4 4m4-4H3' />
-              </svg>
-            </div>
+          <button className='inline-flex items-center text-black px-8 py-4 rounded-full text-lg font-medium transition-colors duration-200 mb-20 gap-1'>
+            <span style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '140%', letterSpacing: '0%' }}>Let's </span>
+            <span style={{ fontFamily: 'Clash Grotesk', fontWeight: 600, lineHeight: '140%', letterSpacing: '0%' }}>SustainIT.</span>
+            <img src={arrow} alt="arrow" className='w-8 h-8' />
           </button>
         </div>
       </div>
