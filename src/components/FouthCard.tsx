@@ -77,34 +77,34 @@ const FouthCard: React.FC = () => {
       initial={{ opacity: 0, y: 50 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8 }}
-      className="py-16 md:py-24 lg:py-48 bg-[#F3F6FB]"
+      className="py-12 sm:py-16 md:py-20 lg:py-32 xl:py-48 bg-[#F3F6FB]"
     >
-      <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Heading */}
-        <div className="text-center mb-16 sm:mb-20">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-medium text-gray-900 leading-tight px-4" style={{ 
+        <div className="text-center mb-12 sm:mb-16 lg:mb-20">
+          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-medium text-gray-900 leading-tight px-2 sm:px-4" style={{ 
             fontFamily: 'Clash Grotesk'
           }}>
-            With Sustain IT, enterprises are moving from<br />
+            With Sustain IT, enterprises are moving from<br className="hidden sm:block" />
             passive awareness to active decarbonization.
           </h1>
         </div>
 
         {/* Cards Grid */}
-        <div className="grid lg:grid-cols-3 gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-16">
           {/* Carbon Reduced Card */}
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 lg:col-span-2 relative"
+            className="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 lg:col-span-2 relative overflow-hidden"
           >
-            <div className="pr-32">
+            <div className="pr-4 sm:pr-8 md:pr-16 lg:pr-32 relative z-10">
               {/* Left Side - 120 tons section */}
               <div>
-                <div className="mb-6 mt-8">
+                <div className="mb-4 sm:mb-6 mt-4 sm:mt-8">
                   <motion.h2 
-                    className="text-5xl md:text-6xl font-bold text-green-600 mb-1"
+                    className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-green-600 mb-1"
                     animate={{ 
                       scale: count120 > 0 ? [1, 1.05, 1] : 1,
                     }}
@@ -112,19 +112,24 @@ const FouthCard: React.FC = () => {
                   >
                     {count120} tons
                   </motion.h2>
-                  <p className="text-xl font-semibold text-green-600 mb-4">Carbon Reduced</p>
+                  <p className="text-lg sm:text-xl font-semibold text-green-600 mb-3 sm:mb-4">Carbon Reduced</p>
                 </div>
                 <p className="text-[#95959D] leading-relaxed text-sm">
-                  <span  className="text-lg text-[#1C1C1C]" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '120%', letterSpacing: '0%' }}>Sustain IT empowers enterprises</span><br />
-                  to shift from passive sustainability awareness<br />
-                  to proactive decarbonization and measurable<br />
+                  <span className="text-base sm:text-lg text-[#1C1C1C]" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '120%', letterSpacing: '0%' }}>Sustain IT empowers enterprises</span><br />
+                  to shift from passive sustainability awareness<br className="hidden sm:block" />
+                  to proactive decarbonization and measurable<br className="hidden sm:block" />
                   action.
                 </p>
               </div>
             </div>
 
-            {/* Image positioned at bottom right */}
-            <div className="absolute bottom-0 right-0">
+            {/* Mobile Image - Below text */}
+            <div className="block lg:hidden mt-6 -mr-6 sm:-mr-8 -mb-6 sm:-mb-8">
+              <img src={analysisCard} alt="Analysis Card" className="w-full h-auto object-contain object-right"/>
+            </div>
+
+            {/* Desktop Image - Absolute positioned at bottom right */}
+            <div className="hidden lg:block absolute bottom-0 right-0 w-32 sm:w-40 md:w-48 lg:w-auto">
               <img src={analysisCard} alt="Analysis Card" className="w-full h-full object-contain"/>
             </div>
           </motion.div>
@@ -134,14 +139,14 @@ const FouthCard: React.FC = () => {
             initial={{ opacity: 0, x: 30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="bg-gray-900 rounded-3xl p-8 text-white shadow-lg"
+            className="bg-gray-900 rounded-xl sm:rounded-2xl lg:rounded-3xl p-6 sm:p-8 text-white shadow-lg"
           >
-            <div className="mb-6">
-              <h3 className="text-2xl md:text-3xl font-medium mb-4">Cut cloud emissions</h3>
+            <div className="mb-4 sm:mb-6">
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-medium mb-3 sm:mb-4">Cut cloud emissions</h3>
               <div className="flex items-baseline">
-                <span className="text-lg text-gray-300 mr-2">up to</span>
+                <span className="text-base sm:text-lg text-gray-300 mr-2">up to</span>
                 <motion.span 
-                  className="text-5xl md:text-6xl lg:text-7xl font-bold"
+                  className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold"
                   animate={{ 
                     scale: count25 > 0 ? [1, 1.05, 1] : 1,
                   }}
@@ -151,9 +156,9 @@ const FouthCard: React.FC = () => {
                 </motion.span>
               </div>
             </div>
-            <div className="mt-8">
-              <h4 className="text-xl font-semibold mb-3">Real Results, Real Reductions</h4>
-              <p className="text-gray-300 leading-relaxed">
+            <div className="mt-6 sm:mt-8">
+              <h4 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Real Results, Real Reductions</h4>
+              <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
                 Others found that their procurement choices mattered more than anything else.
               </p>
             </div>
@@ -165,9 +170,42 @@ const FouthCard: React.FC = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="px-24"
+          className="px-4 sm:px-8 md:px-12 lg:px-24"
         >
-          <div className="flex items-center justify-between">
+          {/* Mobile Layout */}
+          <div className="block lg:hidden space-y-6">
+            {/* Sustainability Impact Title */}
+            <div className="text-center" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '120%', letterSpacing: '0%' }}>
+              <h3 className="text-lg sm:text-xl md:text-2xl font-medium">Sustainability Impact</h3>
+              <p className="text-xl sm:text-2xl">up to</p>
+            </div>
+            
+            {/* 45% - Center */}
+            <div className="text-center" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '150%', letterSpacing: '0%' }}>
+              <motion.span 
+                className="text-5xl sm:text-6xl md:text-7xl font-bold text-gray-900"
+                animate={{ 
+                  scale: count45 > 0 ? [1, 1.05, 1] : 1,
+                }}
+                transition={{ duration: 0.3 }}
+              >
+                {count45}%
+              </motion.span>
+            </div>
+            
+            {/* Description */}
+            <div className="text-center max-w-md mx-auto">
+              <h3 className="text-base sm:text-lg font-semibold text-[#1C1C1C] mb-2" style={{ fontFamily: 'Manrope', fontWeight: 700, lineHeight: '120%', letterSpacing: '0%' }}>
+                Everyone walked away knowing one thing:
+              </h3>
+              <p className="text-[#595959] leading-relaxed text-sm sm:text-base" style={{ fontFamily: 'Manrope', fontWeight: 400, lineHeight: '120%', letterSpacing: '0%' }}>
+                IT isn't just part of the sustainability conversation. It's the core of it.
+              </p>
+            </div>
+          </div>
+
+          {/* Desktop Layout */}
+          <div className="hidden lg:flex items-center justify-between">
             {/* Left Side - Sustainability Impact */}
             <div className="flex-shrink-0 self-end" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '120%', letterSpacing: '0%' }}>
               <h3 className="text-lg md:text-2xl font-medium">Sustainability Impact</h3>

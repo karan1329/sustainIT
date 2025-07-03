@@ -106,7 +106,7 @@ const Hero: React.FC = () => {
   ];
 
   return (
-    <div ref={ref} className="relative min-h-screen flex flex-col overflow-hidden">
+    <div ref={ref} className="relative flex flex-col overflow-hidden">
       {/* Loading Overlay */}
       <motion.div
         initial={{ opacity: 1 }}
@@ -159,7 +159,10 @@ const Hero: React.FC = () => {
                   }}
                   className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-medium text-white tracking-wide"
                   style={{ 
-                    fontFamily: 'Clash Grotesk, sans-serif'
+                    fontFamily: 'Clash Grotesk',
+                    fontWeight: 500,
+                    lineHeight: '100%',
+                    letterSpacing: '0.01em'
                   }}
                 >
                   {char}
@@ -195,7 +198,10 @@ const Hero: React.FC = () => {
                   }}
                   className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-medium tracking-wide ${item.color}`}
                   style={{ 
-                    fontFamily: 'Clash Grotesk, sans-serif'
+                    fontFamily: 'Clash Grotesk',
+                    fontWeight: 500,
+                    lineHeight: '100%',
+                    letterSpacing: '0.01em'
                   }}
                 >
                   {item.char}
@@ -292,31 +298,31 @@ const Hero: React.FC = () => {
       </motion.header>
 
       {/* Spline 3D Background */}
-      <div className="absolute inset-0 z-0 w-full h-full">
-        <div className="w-full h-full max-w-full max-h-full">
+      <div className="absolute inset-0 z-0 w-full h-full min-h-screen">
+        <div className="w-full h-full min-h-screen">
           <Spline
             scene="https://prod.spline.design/MroAOga8crT6NVrk/scene.splinecode"
             style={{ 
               width: '100%', 
               height: '100%',
+              minHeight: '100vh',
               maxWidth: '100vw',
-              maxHeight: '100vh',
               objectFit: 'cover'
             }}
           />
         </div>
       </div>
 
-      <div className="relative z-10 max-w-full mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 sm:pt-8 md:pt-12 lg:pt-16 xl:pt-24 2xl:pt-32">
-        <div className="flex flex-col lg:flex-row items-center justify-center  w-full">
+      <div className="relative z-10 max-w-full mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 pb-12 sm:pb-16 md:pb-20 lg:pb-24">
+        <div className="flex flex-col items-center justify-start w-full">
           {/* Main Content - Vertical Stack with Horizontal Positioning */}
-          <div className="w-full flex flex-col justify-center items-stretch px-4 lg:px-24">
+          <div className="w-full flex flex-col justify-start items-stretch px-4 lg:px-24 py-8 sm:py-12 md:py-16">
             {/* Built to - Aligned left */}
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex justify-start mt-12"
+              className="flex justify-start"
             >
               <h1 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-normal leading-[0.5] tracking-normal text-white" style={{ fontFamily: 'Clash Grotesk, sans-serif', fontWeight: 400, lineHeight: '50%', letterSpacing: '0%' }}>
                 Built to
@@ -330,7 +336,7 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="flex justify-start"
             >
-              <h1 className="text-[4rem] sm:text-[6rem] md:text-[8rem] lg:text-[10rem] xl:text-[12rem] 2xl:text-[14rem] 3xl:text-[18rem] leading-tight text-left" style={{ marginLeft: '-0.05em' }}>
+              <h1 className="text-[4rem] sm:text-[6rem] md:text-[8rem] lg:text-[10rem] xl:text-[12rem] 2xl:text-[18rem] leading-tight text-left" style={{ marginLeft: '-0.05em' }}>
                 <span className="text-white" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '100%', letterSpacing: '0.01em' }}>Decarbonize</span>
               </h1>
             </motion.div>
@@ -459,7 +465,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 2.0 }}
-              className="w-full mt-6 overflow-hidden"
+              className="w-full mt-8 sm:mt-10 md:mt-12 overflow-hidden"
             >
                 <div className="relative">
                   {/* Gradient overlays for smooth edges */}
