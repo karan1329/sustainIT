@@ -1,72 +1,12 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Matter from 'matter-js'
 import arrow from '../assets/arrow-right.png'
 
-// Helper function to create walls
-const makeWalls = (containerBounds: DOMRect, world: Matter.World) => {
-  const { width, height } = containerBounds
-  const thickness = 50
-
-  const walls = [
-    // Bottom wall
-    Matter.Bodies.rectangle(width / 2, height + thickness / 2, width, thickness, { 
-      isStatic: true,
-      render: { visible: false }
-    }),
-    // Left wall  
-    Matter.Bodies.rectangle(-thickness / 2, height / 2, thickness, height, { 
-      isStatic: true,
-      render: { visible: false }
-    }),
-    // Right wall
-    Matter.Bodies.rectangle(width + thickness / 2, height / 2, thickness, height, { 
-      isStatic: true,
-      render: { visible: false }
-    }),
-    // Top wall (optional - can be removed to let items fall from top)
-    Matter.Bodies.rectangle(width / 2, -thickness / 2, width, thickness, { 
-      isStatic: true,
-      render: { visible: false }
-    })
-  ]
-
-  Matter.Composite.add(world, walls)
-  return walls
-}
-
-// Helper function to create physics bodies from DOM elements
-const makeBodies = (container: HTMLElement, world: Matter.World, elements: HTMLCollection) => {
-  const bodies: Matter.Body[] = []
-  const containerRect = container.getBoundingClientRect()
-
-  for (let i = 0; i < elements.length; i++) {
-    const element = elements[i] as HTMLElement
-    const rect = element.getBoundingClientRect()
-    
-    // Generate random position within container bounds
-    const padding = 50 // Keep some padding from edges
-    const randomX = padding + Math.random() * (containerRect.width - rect.width - padding * 2)
-    const randomY = padding + Math.random() * (containerRect.height - rect.height - padding * 2)
-    
-    const body = Matter.Bodies.rectangle(randomX, randomY, rect.width, rect.height, {
-      frictionAir: 0.02,
-      friction: 0.3,
-      density: 0.001,
-      restitution: 0.6, // Bounciness
-      render: { visible: false }
-    })
-
-    bodies.push(body)
-  }
-
-  Matter.Composite.add(world, bodies)
-  return bodies
-}
-
 export default function SixthCard() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const engineRef = useRef<Matter.Engine | null>(null)
-  const bodiesRef = useRef<Matter.Body[]>([])
+  const canvasContainerRef = useRef<HTMLDivElement>(null)
+  const tagsRef = useRef<HTMLDivElement>(null)
+  const [effectStarted, setEffectStarted] = useState(false)
 
   const tags = [
     { text: 'Carbon footprint reduction', className: 'bg-white border border-gray-300 text-gray-800 px-4 py-2 rounded-full text-sm font-medium shadow-lg' },
@@ -81,110 +21,197 @@ export default function SixthCard() {
     { text: 'Green Tech', className: 'bg-[#28A462] text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg' }
   ]
 
+  // Start physics effect on scroll
   useEffect(() => {
-    if (!containerRef.current || engineRef.current) return
+    if (!containerRef.current) return
 
-    // First, ensure all tags are visible without physics
-    const physicsElements = containerRef.current.querySelectorAll('.physics-tag')
-    console.log('Found physics elements:', physicsElements.length)
-
-    // Show elements in their initial positions first
-    physicsElements.forEach((element: any) => {
-      element.style.visibility = 'visible'
-      element.style.opacity = '1'
-      element.style.transform = 'none' // Reset any transforms
-    })
-
-    // Create physics engine with very light gravity
-    const engine = Matter.Engine.create({
-      gravity: { x: 0, y: 0.1, scale: 0.001 }
-    })
-    engineRef.current = engine
-
-    const containerBounds = containerRef.current.getBoundingClientRect()
-    
-    // Create walls
-    makeWalls(containerBounds, engine.world)
-
-    // Wait longer for DOM elements to be fully ready
-    setTimeout(() => {
-      if (!containerRef.current) return
-      
-      const physicsElements = containerRef.current.querySelectorAll('.physics-tag')
-      console.log('Found physics elements after timeout:', physicsElements.length)
-      
-      if (physicsElements.length === 0) {
-        console.log('No physics elements found!')
-        return
-      }
-
-      const bodies = makeBodies(containerRef.current, engine.world, physicsElements as any)
-      bodiesRef.current = bodies
-      
-      console.log('Created bodies:', bodies.length)
-
-      // Mouse constraint for dragging
-      const mouse = Matter.Mouse.create(containerRef.current)
-      const mouseConstraint = Matter.MouseConstraint.create(engine, {
-        mouse: mouse,
-        constraint: {
-          stiffness: 0.8,
-          render: { visible: false }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setEffectStarted(true)
+          observer.disconnect()
         }
+      },
+      { threshold: 0.3 }
+    )
+
+    observer.observe(containerRef.current)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!effectStarted) return
+
+    const { Engine, Render, World, Bodies, Runner, Mouse, MouseConstraint } = Matter
+
+    if (!containerRef.current || !canvasContainerRef.current || !tagsRef.current) return
+
+    const containerRect = containerRef.current.getBoundingClientRect()
+    const width = containerRect.width
+    const height = containerRect.height
+
+    if (width <= 0 || height <= 0) return
+
+    // Create engine with better physics
+    const engine = Engine.create()
+    engine.world.gravity.y = 0.8
+
+    // Create render with transparent background
+    const render = Render.create({
+      element: canvasContainerRef.current,
+      engine,
+      options: {
+        width,
+        height,
+        background: 'transparent',
+        wireframes: false,
+        showDebug: false,
+        showVelocity: false,
+        showAngleIndicator: false,
+        showBounds: false,
+      },
+    })
+
+    // Create boundaries
+    const boundaryOptions = {
+      isStatic: true,
+      render: { fillStyle: 'transparent' },
+    }
+
+    const floor = Bodies.rectangle(
+      width / 2,
+      height + 25,
+      width,
+      50,
+      boundaryOptions
+    )
+    const leftWall = Bodies.rectangle(
+      -25,
+      height / 2,
+      50,
+      height,
+      boundaryOptions
+    )
+    const rightWall = Bodies.rectangle(
+      width + 25,
+      height / 2,
+      50,
+      height,
+      boundaryOptions
+    )
+    const ceiling = Bodies.rectangle(
+      width / 2,
+      -25,
+      width,
+      50,
+      boundaryOptions
+    )
+
+    // Get all tag elements
+    const tagElements = tagsRef.current.querySelectorAll('.physics-tag')
+    
+    // Create physics bodies for each tag
+    const tagBodies = Array.from(tagElements).map((elem, index) => {
+      const htmlElem = elem as HTMLElement
+      const rect = htmlElem.getBoundingClientRect()
+      const containerRect = containerRef.current!.getBoundingClientRect()
+
+      // Calculate initial position to match DOM layout - spread across full width
+      const columnsPerRow = 5
+      const rowHeight = 50
+      const colIndex = index % columnsPerRow
+      const rowIndex = Math.floor(index / columnsPerRow)
+      
+      // Position to match the DOM layout
+      const leftPercent = 5 + colIndex * (90 / (columnsPerRow - 1)) // Spread from 5% to 95%
+      const x = (leftPercent / 100) * width
+      const y = 20 + rowIndex * rowHeight
+
+      const body = Bodies.rectangle(x, y, rect.width, rect.height, {
+        render: { fillStyle: 'transparent' },
+        restitution: 0.6,
+        frictionAir: 0.02,
+        friction: 0.3,
+        density: 0.001,
       })
-      Matter.Composite.add(engine.world, mouseConstraint)
 
-      // Prevent default mouse events that interfere with dragging
-      const mouseElement = mouse.element as any
-      if (mouseElement.mousewheel) {
-        mouse.element.removeEventListener('mousewheel', mouseElement.mousewheel)
-        mouse.element.removeEventListener('DOMMouseScroll', mouseElement.mousewheel)
-      }
+      // Add more horizontal spread with random velocity
+      Matter.Body.setVelocity(body, {
+        x: (Math.random() - 0.5) * 8, // Increased horizontal spread even more
+        y: Math.random() * -2, // Slight upward initial velocity
+      })
+      Matter.Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.1)
 
-      // Animation loop with bounds checking
-      const animate = () => {
-        Matter.Engine.update(engine)
+      return { elem: htmlElem, body }
+    })
 
-        // Update DOM element positions with bounds checking
-        bodies.forEach((body, i) => {
-          const element = physicsElements[i] as HTMLElement
-          if (element) {
-            // Keep elements within bounds
-            const containerRect = containerRef.current?.getBoundingClientRect()
-            if (containerRect) {
-              const x = Math.max(0, Math.min(containerRect.width - element.offsetWidth, body.position.x - element.offsetWidth / 2))
-              const y = Math.max(0, Math.min(containerRect.height - element.offsetHeight, body.position.y - element.offsetHeight / 2))
-              
-              element.style.transform = `translate(${x}px, ${y}px) rotate(${body.angle}rad)`
-              element.style.visibility = 'visible'
-              element.style.opacity = '1'
-            }
-          }
-        })
+    // Position elements absolutely
+    tagBodies.forEach(({ elem, body }) => {
+      elem.style.position = 'absolute'
+      elem.style.left = `${body.position.x - elem.offsetWidth / 2}px`
+      elem.style.top = `${body.position.y - elem.offsetHeight / 2}px`
+      elem.style.transform = 'none'
+      elem.style.zIndex = '10'
+    })
 
-        requestAnimationFrame(animate)
-      }
-      animate()
-    }, 500) // Even longer timeout
+    // Create mouse constraint for dragging
+    const mouse = Mouse.create(containerRef.current)
+    const mouseConstraint = MouseConstraint.create(engine, {
+      mouse,
+      constraint: {
+        stiffness: 0.9,
+        render: { visible: false },
+      },
+    })
+    render.mouse = mouse
+
+    // Add all bodies to world
+    World.add(engine.world, [
+      floor,
+      leftWall,
+      rightWall,
+      ceiling,
+      mouseConstraint,
+      ...tagBodies.map((tb) => tb.body),
+    ])
+
+    // Create runner
+    const runner = Runner.create()
+    Runner.run(runner, engine)
+    Render.run(render)
+
+    // Animation loop
+    const updateLoop = () => {
+      tagBodies.forEach(({ body, elem }) => {
+        const { x, y } = body.position
+        elem.style.left = `${x - elem.offsetWidth / 2}px`
+        elem.style.top = `${y - elem.offsetHeight / 2}px`
+        elem.style.transform = `rotate(${body.angle}rad)`
+      })
+      Matter.Engine.update(engine)
+      requestAnimationFrame(updateLoop)
+    }
+    updateLoop()
 
     // Cleanup
     return () => {
-      if (engineRef.current) {
-        Matter.Engine.clear(engineRef.current)
-        engineRef.current = null
+      Render.stop(render)
+      Runner.stop(runner)
+      if (render.canvas && canvasContainerRef.current) {
+        canvasContainerRef.current.removeChild(render.canvas)
       }
+      World.clear(engine.world, false)
+      Engine.clear(engine)
     }
-  }, [])
+  }, [effectStarted])
 
-  // Add some random initial velocities for fun
-  const addRandomForce = (index: number) => {
-    if (bodiesRef.current[index]) {
-      const force = {
-        x: (Math.random() - 0.5) * 0.02,
-        y: (Math.random() - 0.5) * 0.02
-      }
-      Matter.Body.applyForce(bodiesRef.current[index], bodiesRef.current[index].position, force)
+  // Add random force to specific tag
+  const addRandomForce = (tagBody: Matter.Body) => {
+    const force = {
+      x: (Math.random() - 0.5) * 0.05,
+      y: (Math.random() - 0.5) * 0.05,
     }
+    Matter.Body.applyForce(tagBody, tagBody.position, force)
   }
 
   return (
@@ -221,29 +248,49 @@ export default function SixthCard() {
         </div>
       </div>
       
-      {/* Physics Playground - Contained within this card only */}
+      {/* Physics Playground */}
       <div 
         ref={containerRef}
-        className='relative h-[300px] mx-auto max-w-6xl overflow-hidden'
+        className='relative h-[300px] mx-auto max-w-6xl overflow-hidden cursor-pointer'
         style={{ userSelect: 'none' }}
       >
-        {/* Physics-enabled tags */}
-         {tags.map((tag, index) => {
-           return ( 
-             <div
-               key={index}
-               className={`physics-tag absolute cursor-grab active:cursor-grabbing select-none transition-shadow hover:shadow-xl ${tag.className}`}
-               style={{
-                 zIndex: 10,
-                 visibility: 'visible',
-                 opacity: 1
-               }}
-               onClick={() => addRandomForce(index)}
-             >
-               {tag.text}
-             </div>
-           )
-         })}
+        {/* Tags Container */}
+        <div ref={tagsRef} className="relative w-full h-full">
+          {tags.map((tag, index) => {
+            const columnsPerRow = 5
+            const rowHeight = 50
+            const colIndex = index % columnsPerRow
+            const rowIndex = Math.floor(index / columnsPerRow)
+            
+            // Calculate position to spread across full width
+            const leftPercent = 5 + colIndex * (90 / (columnsPerRow - 1)) // Spread from 5% to 95%
+            const topPos = 20 + rowIndex * rowHeight
+            
+            return (
+              <div
+                key={index}
+                className={`physics-tag cursor-grab active:cursor-grabbing text-md select-none transition-shadow hover:shadow-xl ${tag.className}`}
+                style={{
+                  fontFamily: 'Clash Grotesk',
+                  fontWeight: 500,
+                  lineHeight: '140%',
+                  letterSpacing: '0%',
+                  position: 'absolute',
+                  left: `${leftPercent}%`,
+                  top: `${topPos}px`,
+                  zIndex: 10,
+                  visibility: 'visible',
+                  opacity: 1,
+                }}
+              >
+                {tag.text}
+              </div>
+            )
+          })}
+        </div>
+
+        {/* Canvas container for Matter.js render */}
+        <div className="absolute top-0 left-0 z-0 pointer-events-none" ref={canvasContainerRef} />
       </div>
     </div>
   )

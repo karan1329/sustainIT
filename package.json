@@ -11,7 +11,6 @@
   },
   "dependencies": {
     "@splinetool/react-spline": "^2.2.6",
-    "@types/matter-js": "^0.19.8",
     "framer-motion": "^11.0.3",
     "gsap": "^3.13.0",
     "lucide-react": "^0.344.0",
@@ -23,6 +22,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",
+    "@types/matter-js": "^0.19.8",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",

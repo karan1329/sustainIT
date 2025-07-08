@@ -7,16 +7,18 @@ import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import FifthCard from './components/FifthCard';
 import SixthCard from './components/SixthCard';
+import LeadersCards from './components/LeadersCards';
 
 function App() {
   return (
-    <div className="min-h-screen bg-white text-black overflow-x-hidden">
+    <div className="bg-white text-black">
       <CustomCursor />
       <Hero />
       <SecondCard />
       <ThirdCard />
       <FouthCard />
       <FifthCard />
+      <LeadersCards />
       <SixthCard />
       <Footer />
     </div>

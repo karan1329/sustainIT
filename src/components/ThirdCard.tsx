@@ -128,10 +128,10 @@ const ThirdCard: React.FC = () => {
       <section className="animated-section">
         <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
           <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
+            <div className="flex flex-col lg:flex-row items-center justify-center">
               {/* Left Side - Image */}
-              <div className="flex-1 flex justify-center lg:justify-end">
-                <img src={Image4} alt="Unified IT Emissions Dashboard" className="w-40 lg:w-full max-w-2xl" />
+              <div className="flex justify-center lg:justify-end">
+                <img src={Image1} alt="Unified IT Emissions Dashboard" className="w-40 lg:w-full max-w-2xl" />
               </div>
               
               {/* Right Side - Content */}
@@ -165,9 +165,9 @@ const ThirdCard: React.FC = () => {
       <section className="animated-section">
         <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
           <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
+            <div className="flex flex-col lg:flex-row items-center justify-center">
               {/* Left Side - Image */}
-              <div className="flex-1 flex justify-center lg:justify-end">
+              <div className="flex justify-center lg:justify-end">
                 <img src={Image2} alt="Data-Driven Baselines" className="w-40 lg:w-full max-w-2xl" />
               </div>
               
@@ -204,9 +204,9 @@ const ThirdCard: React.FC = () => {
       <section className="animated-section">
         <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
           <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
+            <div className="flex flex-col lg:flex-row items-center justify-center">
               {/* Left Side - Image */}
-              <div className="flex-1 flex justify-center lg:justify-end">
+              <div className="flex justify-center lg:justify-end">
                 <img src={Image1} alt="Automated Compliance Insights" className="w-40 lg:w-full max-w-2xl" />
               </div>
               
@@ -243,9 +243,9 @@ const ThirdCard: React.FC = () => {
       <section className="animated-section">
         <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
           <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
+            <div className="flex flex-col lg:flex-row items-center justify-center">
               {/* Left Side - Image */}
-              <div className="flex-1 flex justify-center lg:justify-end">
+              <div className="flex justify-center lg:justify-end">
                 <img src={Image3} alt="Track Progress Toward Net-Zero" className="w-40 lg:w-full max-w-2xl" />
               </div>
               
@@ -283,9 +283,9 @@ const ThirdCard: React.FC = () => {
       <section className="animated-section">
         <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
           <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
+            <div className="flex flex-col lg:flex-row items-center justify-center">
               {/* Left Side - Image */}
-              <div className="flex-1 flex justify-center lg:justify-end">
+              <div className="flex justify-center lg:justify-end">
                 <img src={Image5} alt="Compliance That Writes Itself" className="w-40 lg:w-full max-w-2xl" />
               </div>
               
@@ -323,9 +323,9 @@ const ThirdCard: React.FC = () => {
       <section className="">
         <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
           <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
+            <div className="flex flex-col lg:flex-row items-center justify-center">
               {/* Left Side - Image */}
-              <div className="flex-1 flex justify-center lg:justify-end">
+              <div className="flex justify-center lg:justify-end">
                 <img src={Image5} alt="Compliance That Writes Itself" className="w-40 lg:w-full max-w-2xl" />
               </div>
               
