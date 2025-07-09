@@ -10,6 +10,10 @@ import logo2 from '../assets/logo2.png';
 import logo3 from '../assets/logo3.png';
 import logo4 from '../assets/logo4.png';
 import logo5 from '../assets/logo5.png';
+import logo6 from '../assets/logo6.png';
+import logo7 from '../assets/logo7.png';
+import logo8 from '../assets/logo8.png';
+import logo9 from '../assets/logo9.png';
 
 const Hero: React.FC = () => {
   const [ref, inView] = useInView({
@@ -556,6 +560,34 @@ const Hero: React.FC = () => {
                     <motion.img
                       src={logo5}
                       alt="Company Logo 5"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    <motion.img
+                      src={logo6}
+                      alt="Company Logo 6"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    <motion.img
+                      src={logo7}
+                      alt="Company Logo 7"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    <motion.img
+                      src={logo8}
+                      alt="Company Logo 8"
+                      className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                    <motion.img
+                      src={logo9}
+                      alt="Company Logo 9"
                       className="h-8 md:h-10 lg:h-12 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
