@@ -4,7 +4,7 @@ import SecondCard from './components/SecondCard';
 import ThirdCard from './components/ThirdCard';
 import FouthCard from './components/FouthCard';
 import Footer from './components/Footer';
-import CustomCursor from './components/CustomCursor';
+// import CustomCursor from './components/CustomCursor';
 import FifthCard from './components/FifthCard';
 import SixthCard from './components/SixthCard';
 import LeadersCards from './components/LeadersCards';
@@ -12,7 +12,7 @@ import LeadersCards from './components/LeadersCards';
 function App() {
   return (
     <div className="bg-white text-black">
-      <CustomCursor />
+      {/* <CustomCursor /> */}
       <Hero />
       <SecondCard />
       <ThirdCard />

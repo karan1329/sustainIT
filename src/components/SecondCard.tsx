@@ -173,7 +173,7 @@ const SecondCard: React.FC = () => {
                   textClassName="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-medium text-center leading-tight"
                   wordAnimationEnd="bottom center"
                 >
-                  No guesswork, no disruption, just measurable results.
+                  No guesswork, no disruption, just measurable results. 
                 </ScrollReveal>
               </div>
             </div>

@@ -79,20 +79,20 @@
 
 html {
   scroll-behavior: smooth;
-  cursor: none; /* Hide default cursor */
+  /* cursor: none; Hide default cursor */
 }
 
 body {
   font-family: 'Inter', sans-serif;
   background-color: #111827;
   color: #ffffff;
-  cursor: none; /* Hide default cursor */
+  /* cursor: none; Hide default cursor */
 }
 
 /* Hide cursor on all elements */
-* {
+/* * {
   cursor: none !important;
-}
+} */
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {

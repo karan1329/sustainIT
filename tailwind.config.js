@@ -3,6 +3,10 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      maxWidth: {
+        '7xl': '80rem',
+        '8xl': '88rem',
+      },
       colors: {
         primary: {
           50: '#ecfdf5',

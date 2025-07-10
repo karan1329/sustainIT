@@ -1,7 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import QuoteIcon from '../../public/qoute.svg';
+
+// Register ScrollTrigger plugin
+gsap.registerPlugin(ScrollTrigger);
 
 interface CardData {
   title: string;
@@ -24,103 +28,86 @@ const cardData: CardData[] = [
 ];
 
 export default function LeadersCards() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [leftValue, setLeftValue] = useState(0);
-  
-  // Card dimensions and spacing
-  const cardWidth = 450; // Increased card width
-  const cardGap = 32; // Increased gap
-  const totalMovementSize = cardWidth + cardGap;
-  const containerWidth = 800; // Increased viewport width
+  const [focusedCard, setFocusedCard] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  // Auto-advance carousel every 4 seconds
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextCard();
-    }, 4000);
+    let sections = gsap.utils.toArray(".panel");
 
-    return () => clearInterval(interval);
-  }, [leftValue]);
+    const scrollTween = gsap.to(sections, {
+      xPercent: -100 * (sections.length - 1),
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".container",
+        start: "top center",
+        end: "bottom center",
+        scrub: 1,
+        onUpdate: (self) => {
+          // Calculate which card should be focused based on scroll progress
+          const progress = self.progress;
+          const cardIndex = Math.round(progress * (sections.length - 1));
+          setFocusedCard(cardIndex);
+        }
+      }
+    });
 
-  const nextCard = () => {
-    if (isAnimating) return;
-    setIsAnimating(true);
-    
-    const totalCardsWidth = cardData.length * totalMovementSize;
-    if (totalCardsWidth - Math.abs(leftValue) > containerWidth) {
-      const newLeftValue = leftValue - totalMovementSize;
-      setLeftValue(newLeftValue);
-      setCurrentIndex((prev) => (prev + 1) % cardData.length);
-    }
-    
-    setTimeout(() => setIsAnimating(false), 600);
-  };
-
-  const prevCard = () => {
-    if (isAnimating) return;
-    setIsAnimating(true);
-    
-    if (leftValue !== 0) {
-      const newLeftValue = leftValue + totalMovementSize;
-      setLeftValue(newLeftValue);
-      setCurrentIndex((prev) => (prev - 1 + cardData.length) % cardData.length);
-    }
-    
-    setTimeout(() => setIsAnimating(false), 600);
-  };
+    // Cleanup function
+    return () => {
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+    };
+  }, []);
 
   const renderCard = (data: CardData, index: number) => {
-    // Different background colors for each card
-    const cardColors = [
-      'bg-[#1C1C1C]', // Dark charcoal for CIOs
-      'bg-[#E2F4E60D]', // Dark green for CTOs
-      'bg-[#E2F4E60D]'  // Dark blue for Sustainability Leaders
-    ];
+    // Dynamic background based on focus state
+    const isFocused = index === focusedCard;
+    const cardBg = isFocused ? 'bg-[#1C1C1C]' : 'bg-[#E2F4E60D]';
 
     return (
       <div
         key={index}
-        className={`${cardColors[index]} rounded-2xl p-6 w-[525px] h-[300px] flex-shrink-0`}
+        className={`panel ${cardBg} rounded-2xl 2xl:rounded-3xl p-6 2xl:p-10 w-[525px] 2xl:w-[700px] h-[300px] 2xl:h-[400px] flex-shrink-0 transition-all duration-500 ease-out`}
       >
-        <div className="h-[300px] flex flex-col">
+        <div className="h-[300px] 2xl:h-[400px] flex flex-col">
           {/* Quote Icon */}
-          <div className="mb-4">
-            <div className="bg-white rounded-full p-4 w-fit">
-              <img src={QuoteIcon} alt="Quote" className="w-8 h-8" />
+          <div className="mb-4 2xl:mb-6">
+            <div className="bg-white rounded-full p-4 2xl:p-6 w-fit">
+              <img src={QuoteIcon} alt="Quote" className="w-8 h-8 2xl:w-12 2xl:h-12" />
             </div>
           </div>
-          <h3 className="text-3xl font-bold text-white mb-4" style={{
+          
+          <h3 
+            className="text-3xl 2xl:text-5xl font-bold text-white mb-4 2xl:mb-6" 
+            style={{
               fontFamily: 'Clash Grotesk', 
               fontWeight: 600,
               lineHeight: '120%',
-            }}>
-              {data.title}
-            </h3>
-            <p className="text-white/90 text-base leading-relaxed" style={{
+            }}
+          >
+            {data.title}
+          </h3>
+          
+          <p 
+            className="text-white/90 text-base 2xl:text-xl leading-relaxed 2xl:leading-relaxed" 
+            style={{
               fontFamily: 'Manrope', 
               fontWeight: 500,
               lineHeight: '1.8em',
-            }}>
-              {data.description}
-            </p>
+            }}
+          >
+            {data.description}
+          </p>
         </div>
       </div>
     );
   };
 
   return (
-    <section className="bg-[#28A462] flex items-center justify-center py-32">
-      <div className="w-full mx-auto">
-        <div className="grid lg:grid-cols-2 items-center gap-20">
-          {/* Left Side - Title */}
-          <motion.div 
-            className="text-white w-full flex justify-start lg:justify-center px-8"
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-5xl lg:text-6xl font-bold leading-tight" style={{
+    <section className="bg-[#28A462] py-16 2xl:py-24">
+      <div className=" mx-auto px-4">
+        <div className="grid lg:grid-cols-2 items-start gap-12 2xl:gap-16">
+          {/* Left Side - Fixed Title */}
+          <div className="text-white flex justify-center w-full">
+            <h2 className="text-4xl lg:text-6xl 2xl:text-7xl font-bold leading-tight" style={{
                 fontFamily: 'Clash Grotesk', 
                 fontWeight: 500,
                 lineHeight: '120%',
@@ -129,45 +116,32 @@ export default function LeadersCards() {
               <span className="block">& Sustainability</span>
               <span className="block">Leaders</span>
             </h2>
-          </motion.div>
+          </div>
 
-          {/* Right Side - Sliding Carousel */}
-          <div className="relative flex items-center justify-center w-full">
-            <div className="relative h-96 overflow-hidden w-full">
-              {/* Cards Container */}
-              <motion.div 
-                className="flex gap-8 h-full"
-                animate={{ x: leftValue }}
-                transition={{ duration: 0.6, ease: "easeInOut" }}
-              >
-                {cardData.map((card, index) => renderCard(card, index))}
-              </motion.div>
+          {/* Right Side - Cards Container */}
+          <div ref={containerRef} className="container overflow-hidden">
+            <div className="flex gap-8 2xl:gap-12">
+              {cardData.map((card, index) => renderCard(card, index))}
             </div>
           </div>
         </div>
 
-        {/* Control Buttons - Centered Below */}
-        <div className="flex justify-center items-center gap-6">
-          <motion.button
-            onClick={prevCard}
-            className="border border-white rounded-full p-2 backdrop-blur-sm transition-all duration-300"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            disabled={isAnimating || leftValue === 0}
-          > 
-            <ChevronLeft className="w-6 h-6 text-white" />
-          </motion.button>
-          
-          <motion.button
-            onClick={nextCard}
-            className="border border-white rounded-full p-2 backdrop-blur-sm transition-all duration-300"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            disabled={isAnimating}
-          >
-            <ChevronRight className="w-6 h-6 text-white" />
-          </motion.button>
-        </div>
+        {/* Progress Indicators */}
+        {/* <div className="flex justify-center items-center gap-3 mt-8 2xl:mt-12">
+          {cardData.map((_, index) => (
+            <motion.div
+              key={index}
+              className={`w-3 h-3 2xl:w-4 2xl:h-4 rounded-full transition-all duration-300 ${
+                index === focusedCard ? 'bg-white' : 'bg-white/30'
+              }`}
+              animate={{
+                scale: index === focusedCard ? 1.2 : 1,
+                opacity: index === focusedCard ? 1 : 0.5
+              }}
+              transition={{ duration: 0.3 }}
+            />
+          ))}
+        </div> */}
       </div>
     </section>
   );
