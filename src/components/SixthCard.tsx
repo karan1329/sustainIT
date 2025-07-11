@@ -240,7 +240,7 @@ export default function SixthCard() {
           </p>
           
           {/* CTA Button */}
-          <button className='inline-flex items-center text-black px-8 py-4 rounded-full text-lg font-medium transition-colors duration-200 mb-20 gap-1'>
+          <button onClick={() => window.open('https://www.birchlogic.com/contact', '_blank')} className='inline-flex items-center text-black px-8 py-4 rounded-full text-lg font-medium transition-colors duration-200 mb-20 gap-1'>
             <span style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '140%', letterSpacing: '0%' }}>Let's </span>
             <span style={{ fontFamily: 'Clash Grotesk', fontWeight: 600, lineHeight: '140%', letterSpacing: '0%' }}>SustainIT.</span>
             <img src={arrow} alt="arrow" className='w-8 h-8' />

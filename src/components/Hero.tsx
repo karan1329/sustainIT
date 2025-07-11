@@ -320,7 +320,7 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      <div className="relative z-10 max-w-full mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 [@media(min-width:2560px)]:px-16 [@media(min-width:3840px)]:px-24 w-full pt-24 2xl:pt-32 [@media(min-width:2560px)]:pt-40 [@media(min-width:3840px)]:pt-48 pb-12 sm:pb-16 md:pb-20 lg:pb-24 2xl:pb-32 [@media(min-width:2560px)]:pb-40 [@media(min-width:3840px)]:pb-48">
+      <div className="relative z-10 max-w-full mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 [@media(min-width:2560px)]:px-16 [@media(min-width:3840px)]:px-24 w-full pt-24 2xl:pt-32 [@media(min-width:2560px)]:pt-40 [@media(min-width:3840px)]:pt-48 pb-2 sm:pb-4 md:pb-6 lg:pb-8 2xl:pb-10 [@media(min-width:2560px)]:pb-12 [@media(min-width:3840px)]:pb-16">
         <div className="flex flex-col items-center justify-start w-full">
           {/* Main Content - Vertical Stack with Horizontal Positioning */}
           <div className="w-full flex flex-col justify-start items-stretch px-4 lg:px-24 2xl:px-32 [@media(min-width:2560px)]:px-40 [@media(min-width:3840px)]:px-56 py-8 sm:py-12 md:py-16 2xl:py-20 [@media(min-width:2560px)]:py-24 [@media(min-width:3840px)]:py-32">
@@ -431,6 +431,9 @@ const Hero: React.FC = () => {
                 onMouseLeave={(e) => {
                   e.currentTarget.style.cursor = 'pointer';
                 }}
+                onClick={() => {
+                  window.open('https://www.birchlogic.com/contact', '_blank');
+                }}
               >
                 {/* Expanding white background - controlled by button hover */}
                 <div 
@@ -498,35 +501,35 @@ const Hero: React.FC = () => {
                     <motion.img
                       src={logo1}
                       alt="Company Logo 1"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
                     <motion.img
                       src={logo2}
                       alt="Company Logo 2"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
                     <motion.img
                       src={logo3}
                       alt="Company Logo 3"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
                     <motion.img
                       src={logo4}
                       alt="Company Logo 4"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
                     <motion.img
                       src={logo5}
                       alt="Company Logo 5"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
@@ -535,63 +538,63 @@ const Hero: React.FC = () => {
                     <motion.img
                       src={logo1}
                       alt="Company Logo 1"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
                     <motion.img
                       src={logo2}
                       alt="Company Logo 2"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
                     <motion.img
                       src={logo3}
                       alt="Company Logo 3"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
                     <motion.img
                       src={logo4}
                       alt="Company Logo 4"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
                     <motion.img
                       src={logo5}
                       alt="Company Logo 5"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
                     <motion.img
                       src={logo6}
                       alt="Company Logo 6"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
                     <motion.img
                       src={logo7}
                       alt="Company Logo 7"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
                     <motion.img
                       src={logo8}
                       alt="Company Logo 8"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />
                     <motion.img
                       src={logo9}
                       alt="Company Logo 9"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0"
+                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.2 }}
                     />

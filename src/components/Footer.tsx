@@ -12,9 +12,7 @@ export default function Footer() {
       { name: 'Blogs', href: '#' },
     ],
     social: [
-      { name: 'Twitter', href: '#', handle: '@birchlogic' },
-      { name: 'Youtube', href: '#', handle: '@birchlogic' },
-      { name: 'Instagram', href: '#', handle: '@birchlogic' },
+      { name: 'LinkedIn', href: 'https://www.linkedin.com/company/birchlogic/', handle: '@birchlogic' },
     ],
   };
 
@@ -45,7 +43,7 @@ export default function Footer() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="space-y-6"
           >
-            <h3 className="text-white font-semibold">Explore</h3>
+            {/* <h3 className="text-white font-semibold">Explore</h3>
             <ul className="space-y-3">
               {footerLinks.explore.map((link) => (
                 <li key={link.name}>
@@ -57,7 +55,7 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
-            </ul>
+            </ul> */}
           </motion.div>
 
           {/* Social Links */}
@@ -71,8 +69,12 @@ export default function Footer() {
             <ul className="space-y-3">
               {footerLinks.social.map((social) => (
                 <li key={social.name} className="flex items-center space-x-2">
-                  <span className="text-gray-400">{social.name}</span>
-                  <span className="text-gray-500 text-sm">{social.handle}</span>
+                  <a href={social.href} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors duration-200">
+                    {social.name}
+                  </a>
+                  <a href={social.href} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors duration-200">
+                    {social.handle}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -90,6 +92,7 @@ export default function Footer() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="flex items-center space-x-2 text-emerald-400 hover:text-emerald-300 transition-colors duration-200"
+                onClick={() => window.open('https://www.birchlogic.com/contact', '_blank')}
               >
                 <span className="font-semibold">Contact me</span>
                 <ArrowRight className="w-4 h-4" />
@@ -99,6 +102,7 @@ export default function Footer() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="flex items-center space-x-2 text-white hover:text-gray-300 transition-colors duration-200"
+                onClick={() => window.open('https://www.birchlogic.com/products/sustainit', '_blank')}
               >
                 <span className="font-semibold">Resources</span>
                 <ArrowRight className="w-4 h-4" />

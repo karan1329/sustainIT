@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import QuoteIcon from '../../public/qoute.svg';
+import QuoteIcon from '../assets/qoute.svg';
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
@@ -39,7 +38,7 @@ export default function LeadersCards() {
       ease: "none",
       scrollTrigger: {
         trigger: ".container",
-        start: "top center",
+        start: "center center",
         end: "bottom center",
         scrub: 1,
         onUpdate: (self) => {
@@ -102,8 +101,8 @@ export default function LeadersCards() {
   };
 
   return (
-    <section className="bg-[#28A462] py-16 2xl:py-24">
-      <div className=" mx-auto px-4">
+    <section className="bg-[#28A462] py-16 2xl:py-24 min-h-screen">
+      <div className=" mx-auto px-4 min-h-screen flex flex-col justify-center">
         <div className="grid lg:grid-cols-2 items-start gap-12 2xl:gap-16">
           {/* Left Side - Fixed Title */}
           <div className="text-white flex justify-center w-full">
