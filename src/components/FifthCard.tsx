@@ -42,7 +42,7 @@ export default function FifthCard() {
           <div className="rounded-3xl bg-[#161716] lg:col-span-2">
             <div className="mb-4">
               <div>
-                <img src={Feature1} alt="Feature 1" className="h-80 w-full object-fill" />
+                <img src={Feature1} alt="Feature 1" className="h-60 w-full object-fill" />
               </div>
             </div>
             <h4 className="text-md font-bold mb-3 text-white pl-4 pr-4" style={{
@@ -117,7 +117,7 @@ export default function FifthCard() {
           <div className="rounded-3xl bg-[#161716] lg:col-span-2">
             <div className="mb-4">
               <div>
-                <img src={Feature6} alt="Feature 6" className="h-80 w-full object-fill" />
+                <img src={Feature6} alt="Feature 6" className="h-60 w-full object-fill" />
               </div>
             </div>
             <h4 className="text-md font-bold mb-3 text-white pl-4 pr-4" style={{

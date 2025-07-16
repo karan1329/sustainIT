@@ -207,7 +207,7 @@ const ThirdCard: React.FC = () => {
             <div className="flex flex-col lg:flex-row items-center justify-center">
               {/* Left Side - Image */}
               <div className="flex justify-center lg:justify-end">
-                <img src={Image1} alt="Automated Compliance Insights" className="w-40 lg:w-full max-w-2xl" />
+                <img src={Image3} alt="Automated Compliance Insights" className="w-40 lg:w-full max-w-2xl" />
               </div>
               
               {/* Right Side - Content */}
@@ -246,7 +246,7 @@ const ThirdCard: React.FC = () => {
             <div className="flex flex-col lg:flex-row items-center justify-center">
               {/* Left Side - Image */}
               <div className="flex justify-center lg:justify-end">
-                <img src={Image3} alt="Track Progress Toward Net-Zero" className="w-40 lg:w-full max-w-2xl" />
+                <img src={Image4} alt="Track Progress Toward Net-Zero" className="w-40 lg:w-full max-w-2xl" />
               </div>
               
               {/* Right Side - Content */}
