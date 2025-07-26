@@ -7,9 +7,10 @@ import logo from '../assets/sustainit-logo.svg';
 export default function Footer() {
   const footerLinks = {
     explore: [
-      { name: 'Case Study', href: '#' },
-      { name: 'Resources', href: '#' },
-      { name: 'Blogs', href: '#' },
+      { name: 'About', href: '/about' },
+      { name: 'Pricing', href: '/pricing' },
+      { name: 'Contact', href: '/contact' },
+      // { name: 'Blogs', href: '/blogs' },
     ],
     social: [
       { name: 'LinkedIn', href: 'https://www.linkedin.com/company/birchlogic/', handle: '@birchlogic' },
@@ -43,7 +44,7 @@ export default function Footer() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="space-y-6"
           >
-            {/* <h3 className="text-white font-semibold">Explore</h3>
+            <h3 className="text-white font-semibold">Explore</h3>
             <ul className="space-y-3">
               {footerLinks.explore.map((link) => (
                 <li key={link.name}>
@@ -55,7 +56,7 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
-            </ul> */}
+            </ul>
           </motion.div>
 
           {/* Social Links */}
