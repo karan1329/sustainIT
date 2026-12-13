@@ -156,3 +156,7 @@ html.lenis-active { scroll-behavior: auto; }
 .fan-flow{stroke-dasharray:2 26}
 @media (prefers-reduced-motion:no-preference){.fan-flow{animation:fan-flow 2.2s linear infinite}}
 @keyframes fan-flow{to{stroke-dashoffset:-56}}
+
+/* LineReveal: each line is a clipped slot its text drops into (padding keeps descenders inside the clip) */
+.drop-line{display:block;overflow:hidden;padding-block:.14em;margin-block:-.14em}
+.drop-line-inner{display:inline-block;transform-origin:0 100%;will-change:transform}

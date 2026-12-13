@@ -1,11 +1,10 @@
 import React from 'react';
-import { ArrowDown } from 'lucide-react';
 import LineReveal from './LineReveal';
 
 // One rhythm for the whole section: a heading sits 1.5–2rem above its paragraph,
-// and each group sits 6–9rem from the next.
-const heading = 'text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.12] tracking-[-0.01em]';
-const body = 'text-lg sm:text-xl md:text-2xl lg:text-[1.75rem] xl:text-[2rem] font-normal leading-[1.5] text-justify';
+// and each group sits 6–9rem from the next. Everything is left-aligned.
+const heading = 'text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.12] tracking-[-0.01em] text-left';
+const body = 'text-lg sm:text-xl md:text-2xl lg:text-[1.625rem] xl:text-[1.75rem] font-normal leading-[1.55] text-left text-[#3F3F46]';
 const display = { fontFamily: 'Clash Grotesk' };
 
 const SecondCard: React.FC = () => {
@@ -15,37 +14,38 @@ const SecondCard: React.FC = () => {
         <div className="flex flex-col gap-24 md:gap-32 lg:gap-36">
           {/* The frontier */}
           <div className="flex flex-col gap-6 md:gap-8">
-            <LineReveal as="h2" className={`${heading} text-center`} style={display}>
+            <LineReveal as="h2" className={heading} style={display}>
               Enterprise IT is the new carbon frontier
             </LineReveal>
-            <LineReveal className={body} style={display}>
-              If the IT sector were a country, it would rank as the third-largest consumer of electricity globally, and it's growing faster than almost any other sector. Boards, investors, and regulators have noticed. Decarbonising IT is no longer optional.
+            <LineReveal className={body} style={display} delay={0.15}>
+              Data centres, AI workloads and a laptop refresh every three years now add up to one of the fastest-growing lines in a company's footprint. Your auditor, your biggest customers and your parent company are starting to ask about it. Decarbonising IT is no longer optional. Proving it isn't either.
             </LineReveal>
           </div>
 
           {/* The problem */}
           <div className="flex flex-col gap-6 md:gap-8">
-            <LineReveal as="h2" className={`${heading} text-left`} style={display}>
-              Carbon goals are easy to set but hard to deliver.
+            <LineReveal as="h2" className={heading} style={display}>
+              Carbon goals are easy to set. Hard to deliver. Harder to defend.
             </LineReveal>
-            <LineReveal className={body} style={display}>
-              Most teams still operate blindfolded, with fragmented or incomplete emissions data. Priorities conflict. Guidance is missing. Teams don't have clear, credible paths to reduce emissions without disrupting operations.
+            <LineReveal className={body} style={display} delay={0.15}>
+              Most IT teams already have a carbon number. Usually they have three: one from the cloud console, one from the FinOps tool and one from a spend-based estimate. None of them agree, and none would survive an audit. Without a number you trust, you can't tell what to cut first, or show that anything you cut made a difference.
             </LineReveal>
           </div>
 
           {/* The answer */}
-          <div className="flex flex-col items-center gap-4 md:gap-6 text-center">
+          <div className="flex flex-col gap-6 md:gap-8">
             <LineReveal as="h2" className={heading} style={{ ...display, color: '#28A462' }}>
               We believe IT can do better.
             </LineReveal>
-            <LineReveal as="p" className={heading} style={display}>
-              No guesswork, no disruption, just measurable results.
+            <LineReveal className={body} style={display} delay={0.15}>
+              Measure every tonne from the record that created it. Cut it with actions ranked by carbon and cost. Prove it with a receipt your auditor can follow.
             </LineReveal>
-            <p className="mt-4 md:mt-6 flex items-center gap-2 text-lg sm:text-xl md:text-2xl lg:text-3xl font-medium" style={display}>
-              We're building the tools to make it happen.
-              <ArrowDown className="w-[1em] h-[1em]" aria-hidden="true" />
-            </p>
           </div>
+
+          {/* The close */}
+          <LineReveal as="p" className={heading} style={display}>
+            Decarbonise your IT. And prove every tonne of it.
+          </LineReveal>
         </div>
       </div>
     </section>

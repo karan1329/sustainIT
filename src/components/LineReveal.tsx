@@ -9,15 +9,18 @@ interface LineRevealProps {
   as?: ElementType;
   className?: string;
   style?: CSSProperties;
+  /** extra wait before the first line drops, in seconds */
+  delay?: number;
   children: ReactNode;
 }
 
 /**
- * Reveals a block of text one rendered line at a time as it scrolls into view.
- * Lines are re-measured when the width changes, so the reveal always follows the real line breaks.
- * Transform and opacity only (no blur), so it stays smooth while scrolling.
+ * Drops a block of text into place one rendered line at a time when it scrolls into view.
+ * Each line sits in its own clipped slot and falls into it from above, settling with a slight give.
+ * Lines are re-measured when the width changes, so the effect always follows the real line breaks.
+ * It plays once; after that, re-splitting on resize leaves the text where it is.
  */
-export default function LineReveal({ as: Tag = 'p', className, style, children }: LineRevealProps) {
+export default function LineReveal({ as: Tag = 'p', className, style, delay = 0, children }: LineRevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -27,28 +30,40 @@ export default function LineReveal({ as: Tag = 'p', className, style, children }
     let split: SplitType | null = null;
     let ctx: gsap.Context | null = null;
     let width = 0;
+    let played = false;
 
     const build = () => {
       ctx?.revert();
       split?.revert();
-      split = new SplitType(el, { types: 'lines', lineClass: 'reveal-line' });
-      const lines = split.lines ?? [];
-      // A justified block keeps its justification once every line is its own box
-      if (getComputedStyle(el).textAlign === 'justify') {
-        lines.forEach((line, i) => { line.style.textAlignLast = i < lines.length - 1 ? 'justify' : 'left'; });
-      }
+      split = new SplitType(el, { types: 'lines', lineClass: 'drop-line' });
+      const inners = (split.lines ?? []).map((line) => {
+        const inner = document.createElement('span');
+        inner.className = 'drop-line-inner';
+        while (line.firstChild) inner.appendChild(line.firstChild);
+        line.appendChild(inner);
+        return inner;
+      });
+      if (played) return;
       ctx = gsap.context(() => {
-        gsap.fromTo(
-          lines,
-          { opacity: 0.12, y: '0.45em' },
-          {
-            opacity: 1,
-            y: 0,
-            ease: 'none',
-            stagger: 0.35,
-            scrollTrigger: { trigger: el, start: 'top 88%', end: 'bottom 50%', scrub: 0.6 },
+        gsap.set(inners, { yPercent: -115, rotate: -1.5, opacity: 0 });
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 86%',
+          once: true,
+          onEnter: () => {
+            played = true;
+            gsap.to(inners, {
+              yPercent: 0,
+              rotate: 0,
+              opacity: 1,
+              duration: 0.95,
+              ease: 'back.out(1.25)',
+              stagger: 0.09,
+              delay,
+              overwrite: true,
+            });
           },
-        );
+        });
       }, el);
     };
 
@@ -72,7 +87,7 @@ export default function LineReveal({ as: Tag = 'p', className, style, children }
       ctx?.revert();
       split?.revert();
     };
-  }, []);
+  }, [delay]);
 
   return (
     <Tag ref={ref} className={className} style={style}>
