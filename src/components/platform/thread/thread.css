@@ -1,0 +1,114 @@
+/* The Thread, light theme for the Platform page. Every rule is scoped to .thread-root. */
+.thread-root{
+  --paper:#FFFFFF;--paper2:#F7F7F8;--paper3:#EFEFED;
+  --ink:#1C1C1C;--muted:#595959;--soft:#8A8A92;--line:rgba(28,28,28,.12);--green:#28A462;
+  --acc:#28A462;--cio:#4F5FE0;--cso:#0F9B8E;--cmp:#7B61D9;--brd:#C77700;
+  --sans:'Manrope',system-ui,sans-serif;color:var(--ink);font-family:var(--sans);font-variant-numeric:tabular-nums;--mono:'Manrope',system-ui,sans-serif;--serif:'Clash Grotesk','Manrope',sans-serif;--display:'Clash Grotesk','Manrope',sans-serif;
+}
+
+
+
+
+
+
+
+.thread-root .controls{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin:24px 0 6px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper2)}
+.thread-root .cgroup{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.thread-root .clabel{font:500 10px var(--mono);letter-spacing:.14em;color:var(--soft);margin-right:4px}
+.thread-root button.chip{font:500 12px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.thread-root button.chip:hover{border-color:var(--ink)}
+.thread-root button.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.thread-root button.chip:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.thread-root button.chip .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.thread-root button.chip.trace{border-style:dashed}
+
+
+.thread-root .sep{width:1px;height:26px;background:var(--line)}
+.thread-root .stage{margin-top:8px}
+.thread-root svg#th-v{display:block;width:100%;height:auto}
+.thread-root /* svg text */
+.t-h{font:500 16px var(--display);fill:var(--ink);letter-spacing:.005em}
+.thread-root .t-s{font:500 11.5px var(--mono);fill:var(--muted);letter-spacing:.03em}
+.thread-root .t-lab{font:600 11px var(--mono);fill:var(--soft);letter-spacing:.16em}
+.thread-root .t-stage{font:500 14px var(--display);fill:var(--ink)}
+.thread-root .t-stsub{font:500 11px var(--mono);fill:var(--soft);letter-spacing:.04em}
+.thread-root .t-gate{font:500 12px var(--mono);fill:var(--muted);letter-spacing:.04em}
+.thread-root .t-who{font:600 11px var(--mono);letter-spacing:.14em}
+.thread-root .t-name{font:500 19px var(--display);fill:var(--ink)}
+.thread-root .t-line{font:400 12px var(--sans);fill:var(--muted)}
+.thread-root .t-badge{font:600 10px var(--mono);fill:var(--paper)}
+.thread-root /* strands */
+.strand{fill:none;stroke:var(--acc);stroke-opacity:.32;stroke-width:1.6;transition:stroke .25s,stroke-opacity .25s,stroke-width .25s}
+.thread-root .strand.on{stroke:var(--acc);stroke-opacity:1;stroke-width:2.6}
+.thread-root .strand.dim{stroke-opacity:.07}
+.thread-root .flow{fill:none;stroke:#28A462;stroke-opacity:.55;stroke-width:1.6;stroke-dasharray:1.5 22;pointer-events:none;transition:opacity .25s}
+.thread-root .flow.dim{opacity:.1}
+.thread-root .flow.on{stroke:#28A462;stroke-opacity:.9}
+.thread-root .cable{fill:none;stroke-width:3;stroke-linecap:round;transition:opacity .25s}
+.thread-root .cable.dim,.thread-root .braid.dim{opacity:.12}
+.thread-root .cflow{fill:none;stroke-width:3;stroke-dasharray:2 16;stroke:#fff;stroke-opacity:.55;pointer-events:none;stroke-linecap:round}
+.thread-root .cflow.dim{opacity:.05}
+@media (prefers-reduced-motion:no-preference){
+  .thread-root .flow{animation:th-flow 2.6s linear infinite}
+  .thread-root .cflow{animation:th-flow2 1.6s linear infinite}
+}
+@keyframes th-flow{to{stroke-dashoffset:-47}}
+@keyframes th-flow2{to{stroke-dashoffset:-36}}
+.thread-root .node{cursor:pointer;outline:none}
+.thread-root .node .box{fill:#fff;stroke:var(--ink);stroke-opacity:.14;transition:stroke .2s,stroke-opacity .2s}
+.thread-root .node:hover .box,.thread-root .node:focus .box,.thread-root .node.sel .box{stroke:var(--acc);stroke-opacity:1}
+.thread-root .node.dim{opacity:.35}
+.thread-root .hit{cursor:pointer;outline:none}
+.thread-root .plate{fill:var(--ink);fill-opacity:.035;stroke:var(--ink);stroke-opacity:.22;transition:all .2s}
+.thread-root .hit:hover .plate,.thread-root .hit:focus .plate,.thread-root .hit.sel .plate{fill-opacity:.09;stroke:var(--acc);stroke-opacity:.9}
+.thread-root .collar{fill:var(--paper);stroke:var(--ink);stroke-opacity:.45;transition:all .2s}
+.thread-root .hit:hover .collar,.thread-root .hit:focus .collar,.thread-root .hit.sel .collar{stroke:var(--acc);stroke-opacity:1}
+.thread-root .card{cursor:pointer;outline:none}
+.thread-root .card .cbox{fill:#fff;stroke:var(--ink);stroke-opacity:.14;transition:all .2s}
+.thread-root .card:hover .cbox,.thread-root .card:focus .cbox,.thread-root .card.sel .cbox{stroke-opacity:.6}
+.thread-root .card.dim{opacity:.35}
+.thread-root .dotp{pointer-events:none}
+.thread-root /* panel */
+#th-panel{margin-top:18px;border:0;border-radius:32px;background:var(--paper2);padding:36px 40px;min-height:300px}
+.thread-root .pgrid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(360px,1.35fr);gap:34px}
+.thread-root .pk{font:500 10.5px var(--mono);letter-spacing:.14em;color:var(--soft);text-transform:uppercase;margin:0 0 8px}
+.thread-root .ptitle{font:500 32px/1.12 var(--display);margin:0 0 14px}
+.thread-root .ptxt{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 12px}
+.thread-root .ptxt b{color:var(--ink);font-weight:600}
+.thread-root .seats{display:grid;gap:10px}
+.thread-root .seatline{display:grid;grid-template-columns:150px 1fr;gap:12px;font-size:13.5px;line-height:1.45;padding:10px 12px;border-radius:12px;background:var(--paper3)}
+.thread-root .seatline .who{font:600 10px var(--mono);letter-spacing:.12em;padding-top:3px}
+.thread-root .receipt{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.thread-root .receipt li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:7px 10px;border-radius:8px;font-size:13px;line-height:1.4;opacity:.18;transition:opacity .35s,background .35s}
+.thread-root .receipt li.lit{opacity:1}
+.thread-root .receipt li.now{background:rgba(40,164,98,.16)}
+.thread-root .receipt li .ph{font:500 10px var(--mono);letter-spacing:.1em;color:var(--soft);padding-top:2px}
+.thread-root .receipt li.seat .ph{font-weight:600}
+.thread-root .conf{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font:600 10px var(--mono);color:var(--paper);background:var(--ink);margin-right:6px;vertical-align:middle}
+.thread-root table.t{width:100%;border-collapse:collapse;font-size:13px}
+.thread-root table.t th{font:500 10px var(--mono);letter-spacing:.1em;color:var(--soft);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:500}
+.thread-root table.t td{padding:9px 10px;border-bottom:1px solid rgba(28,28,28,.07);vertical-align:top;line-height:1.4}
+.thread-root table.t td.num{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.thread-root .big{font:500 64px/1 var(--display)}
+.thread-root .bigsub{font:500 11px var(--mono);color:var(--soft);letter-spacing:.08em;margin-top:6px}
+.thread-root .bars{display:grid;gap:6px;margin-top:6px}
+.thread-root .bar{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;align-items:center;font-size:12.5px}
+.thread-root .bar .tr{height:12px;background:rgba(28,28,28,.06);border-radius:3px;overflow:hidden;display:flex}
+.thread-root .bar .fill{height:100%;border-radius:3px}
+.thread-root .bar .v{font:500 11.5px var(--mono);text-align:right;color:var(--muted)}
+.thread-root .kpis{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
+.thread-root .kpi .kv{font:500 30px/1 var(--display)}
+.thread-root .kpi .kl{font:500 10px var(--mono);letter-spacing:.1em;color:var(--soft);margin-top:4px}
+.thread-root .decisions{counter-reset:d;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.thread-root .decisions li{counter-increment:d;padding:10px 12px 10px 44px;position:relative;background:var(--paper3);border-radius:12px;font-size:13.5px;line-height:1.45}
+.thread-root .decisions li::before{content:counter(d,decimal-leading-zero);position:absolute;left:12px;top:11px;font:600 11px var(--mono);color:var(--brd)}
+.thread-root .verdict{padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45;margin-top:14px}
+.thread-root .legend{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.thread-root .legend div{background:var(--paper3);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.thread-root .legend b{color:var(--ink)}
+.thread-root .foot{margin-top:16px;color:var(--soft);font-size:11.5px;line-height:1.6}
+.thread-root .pill{display:inline-block;font:500 10px var(--mono);letter-spacing:.08em;padding:3px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);margin:0 6px 6px 0}
+@media (max-width:1000px){.thread-root .pgrid{grid-template-columns:1fr}.thread-root .legend{grid-template-columns:1fr 1fr}.thread-root .seatline{grid-template-columns:1fr}}
+.thread-root .nlogo{opacity:.7;pointer-events:none}
+
+@media (max-width:640px){.thread-root .sep{display:none}.thread-root #th-panel{padding:24px 18px;border-radius:24px}.thread-root .ptitle{font-size:26px}.thread-root .bar{grid-template-columns:110px 1fr 56px}}

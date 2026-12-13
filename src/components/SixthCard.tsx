@@ -1,8 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react'
-import Matter from 'matter-js'
+import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import arrow from '../assets/arrow-right.png'
+import Matter from 'matter-js'
 
 export default function SixthCard() {
+  const navigate = useNavigate()
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasContainerRef = useRef<HTMLDivElement>(null)
   const tagsRef = useRef<HTMLDivElement>(null)
@@ -17,8 +19,8 @@ export default function SixthCard() {
     { text: 'Report progress', className: 'bg-gray-900 text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg' },
     { text: 'Low-carbon', className: 'bg-[#28A462] text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg' },
     { text: 'Sustainability', className: 'bg-gray-900 text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg' },
-    { text: 'Regulatory Compliance', className: 'bg-[#28A462] text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg' },
-    { text: 'Green Tech', className: 'bg-[#28A462] text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg' }
+    { text: 'Regulatory compliance', className: 'bg-[#28A462] text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg' },
+    { text: 'Green tech', className: 'bg-[#28A462] text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg' }
   ]
 
   // Start physics effect on scroll
@@ -40,11 +42,13 @@ export default function SixthCard() {
   }, [])
 
   useEffect(() => {
-    if (!effectStarted) return
+    // Reduced motion: the tags stay where the layout put them
+    if (!effectStarted || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const { Engine, Render, World, Bodies, Runner, Mouse, MouseConstraint } = Matter
 
-    if (!containerRef.current || !canvasContainerRef.current || !tagsRef.current) return
+    const canvasContainer = canvasContainerRef.current
+    if (!containerRef.current || !canvasContainer || !tagsRef.current) return
 
     const containerRect = containerRef.current.getBoundingClientRect()
     const width = containerRect.width
@@ -58,7 +62,7 @@ export default function SixthCard() {
 
     // Create render with transparent background
     const render = Render.create({
-      element: canvasContainerRef.current,
+      element: canvasContainer,
       engine,
       options: {
         width,
@@ -114,7 +118,6 @@ export default function SixthCard() {
     const tagBodies = Array.from(tagElements).map((elem, index) => {
       const htmlElem = elem as HTMLElement
       const rect = htmlElem.getBoundingClientRect()
-      const containerRect = containerRef.current!.getBoundingClientRect()
 
       // Calculate initial position to match DOM layout - spread across full width
       const columnsPerRow = 5
@@ -145,17 +148,22 @@ export default function SixthCard() {
       return { elem: htmlElem, body }
     })
 
-    // Position elements absolutely
-    tagBodies.forEach(({ elem, body }) => {
+    // Position elements from the top-left corner and move them with transforms (no layout work per frame)
+    const sizes = tagBodies.map(({ elem }) => ({ w: elem.offsetWidth, h: elem.offsetHeight }))
+    tagBodies.forEach(({ elem, body }, i) => {
       elem.style.position = 'absolute'
-      elem.style.left = `${body.position.x - elem.offsetWidth / 2}px`
-      elem.style.top = `${body.position.y - elem.offsetHeight / 2}px`
-      elem.style.transform = 'none'
+      elem.style.left = '0px'
+      elem.style.top = '0px'
+      elem.style.willChange = 'transform'
+      elem.style.transform = `translate3d(${body.position.x - sizes[i].w / 2}px, ${body.position.y - sizes[i].h / 2}px, 0)`
       elem.style.zIndex = '10'
     })
 
     // Create mouse constraint for dragging
     const mouse = Mouse.create(containerRef.current)
+    // Matter captures the wheel and blocks page scrolling over the playground; let the page scroll
+    const mouseWithWheel = mouse as Matter.Mouse & { mousewheel: EventListener }
+    containerRef.current.removeEventListener('wheel', mouseWithWheel.mousewheel)
     const mouseConstraint = MouseConstraint.create(engine, {
       mouse,
       constraint: {
@@ -180,39 +188,39 @@ export default function SixthCard() {
     Runner.run(runner, engine)
     Render.run(render)
 
-    // Animation loop
+    // Sync DOM tags to physics bodies (the runner already steps the engine); paused while off-screen
+    let frameId = 0
     const updateLoop = () => {
-      tagBodies.forEach(({ body, elem }) => {
+      tagBodies.forEach(({ body, elem }, i) => {
         const { x, y } = body.position
-        elem.style.left = `${x - elem.offsetWidth / 2}px`
-        elem.style.top = `${y - elem.offsetHeight / 2}px`
-        elem.style.transform = `rotate(${body.angle}rad)`
+        elem.style.transform = `translate3d(${x - sizes[i].w / 2}px, ${y - sizes[i].h / 2}px, 0) rotate(${body.angle}rad)`
       })
-      Matter.Engine.update(engine)
-      requestAnimationFrame(updateLoop)
+      frameId = requestAnimationFrame(updateLoop)
     }
     updateLoop()
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        if (!runner.enabled) { runner.enabled = true; Render.run(render); cancelAnimationFrame(frameId); updateLoop() }
+      } else {
+        runner.enabled = false; Render.stop(render); cancelAnimationFrame(frameId)
+      }
+    })
+    visibility.observe(containerRef.current)
 
     // Cleanup
     return () => {
+      cancelAnimationFrame(frameId)
+      visibility.disconnect()
+      Mouse.clearSourceEvents(mouse)
       Render.stop(render)
       Runner.stop(runner)
-      if (render.canvas && canvasContainerRef.current) {
-        canvasContainerRef.current.removeChild(render.canvas)
+      if (render.canvas && render.canvas.parentNode === canvasContainer) {
+        canvasContainer.removeChild(render.canvas)
       }
       World.clear(engine.world, false)
       Engine.clear(engine)
     }
   }, [effectStarted])
-
-  // Add random force to specific tag
-  const addRandomForce = (tagBody: Matter.Body) => {
-    const force = {
-      x: (Math.random() - 0.5) * 0.05,
-      y: (Math.random() - 0.5) * 0.05,
-    }
-    Matter.Body.applyForce(tagBody, tagBody.position, force)
-  }
 
   return (
     <div className='bg-white mt-20 relative overflow-hidden'>
@@ -235,15 +243,15 @@ export default function SixthCard() {
             lineHeight: '140%',
             letterSpacing: '0%'
           }}>
-            Whether you're a sustainability lead, a FinOps Pro, a cloud architect, or someone just starting to care, 
+            Whether you're a sustainability lead, a FinOps pro, a cloud architect, or someone just starting to care, 
             you're already part of this movement.
           </p>
           
           {/* CTA Button */}
-          <button onClick={() => window.open('https://www.birchlogic.com/contact', '_blank')} className='inline-flex items-center text-black px-8 py-4 rounded-full text-lg font-medium transition-colors duration-200 mb-20 gap-1'>
+          <button onClick={() => navigate('/contact')} className='inline-flex items-center text-black px-8 py-4 rounded-full text-lg font-medium transition-colors duration-200 mb-20 gap-1'>
             <span style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '140%', letterSpacing: '0%' }}>Let's </span>
             <span style={{ fontFamily: 'Clash Grotesk', fontWeight: 600, lineHeight: '140%', letterSpacing: '0%' }}>SustainIT.</span>
-            <img src={arrow} alt="arrow" className='w-8 h-8' />
+            <img src={arrow} alt="" aria-hidden="true" className='w-8 h-8' />
           </button>
         </div>
       </div>

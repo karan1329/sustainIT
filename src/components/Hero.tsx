@@ -1,29 +1,71 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useInView } from 'react-intersection-observer';
 import Spline from '@splinetool/react-spline';
-import sustainit_logo from '../assets/sustainit-logo.svg';
+import type { Application } from '@splinetool/runtime';
 import sustainit_loader_logo from '../assets/sustainit.svg';
-import logo1 from '../assets/logo1.png';
-import logo2 from '../assets/logo2.png';
-import logo3 from '../assets/logo3.png';
-import logo4 from '../assets/logo4.png';
-import logo5 from '../assets/logo5.png';
-import logo6 from '../assets/logo6.png';
-import logo7 from '../assets/logo7.png';
-import logo8 from '../assets/logo8.png';
-import logo9 from '../assets/logo9.png';
+import client_amcs from '../assets/clients/amcs.png';
+import client_ks_partners from '../assets/clients/ks-partners.png';
+import client_mbs_global from '../assets/clients/mbs-global.png';
+import client_batra_numerro from '../assets/clients/batra-numerro.png';
+import client_saarthee from '../assets/clients/saarthee.png';
+import client_fusionedge from '../assets/clients/fusionedge.png';
+import client_nexwave from '../assets/clients/nexwave.png';
+import client_m_intergraph from '../assets/clients/m-intergraph.png';
+import client_nest_money from '../assets/clients/nest-money.png';
+import client_coforge from '../assets/clients/coforge.png';
+import client_figbytes from '../assets/clients/figbytes.png';
+import client_xammer from '../assets/clients/xammer.png';
+import client_watermelon_software from '../assets/clients/watermelon-software.png';
+import client_waterloo_intuition from '../assets/clients/waterloo-intuition.png';
+import client_lambdavision from '../assets/clients/lambdavision.png';
+
+// Firm clients, from birchlogic.com's canonical list (app/lib/clients.ts, kind === 'firm').
+// `scale` sizes each mark by visual area (sqrt of 3.5 / its aspect ratio), so square and long logos carry equal weight.
+const partnerLogos = [
+  { src: client_amcs, scale: 1.108, name: 'AMCS Group' },
+  { src: client_ks_partners, scale: 1.543, name: 'K&S Partners' },
+  { src: client_mbs_global, scale: 0.963, name: 'MBS Global' },
+  { src: client_batra_numerro, scale: 0.988, name: 'Batra Numerro' },
+  { src: client_saarthee, scale: 1.055, name: 'Saarthee' },
+  { src: client_fusionedge, scale: 0.925, name: 'Fusionedge' },
+  { src: client_nexwave, scale: 1.662, name: 'Nexwave' },
+  { src: client_m_intergraph, scale: 0.83, name: 'M Intergraph Systems' },
+  { src: client_nest_money, scale: 0.743, name: 'Nest Money' },
+  { src: client_coforge, scale: 0.905, name: 'Coforge' },
+  { src: client_figbytes, scale: 0.994, name: 'FigBytes' },
+  { src: client_xammer, scale: 1.042, name: 'Xammer' },
+  { src: client_watermelon_software, scale: 0.916, name: 'Watermelon Software' },
+  { src: client_waterloo_intuition, scale: 1.012, name: 'Waterloo Intuition' },
+  { src: client_lambdavision, scale: 0.734, name: 'LambdaVision' },
+];
 
 const Hero: React.FC = () => {
+  const navigate = useNavigate();
+  // The 3D background only renders while the hero is on screen; off-screen it would keep the GPU busy and make scrolling stutter
+  const splineApp = useRef<Application | null>(null);
+  const heroVisible = useRef(true);
+  const heroRoot = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = heroRoot.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      heroVisible.current = entry.isIntersecting;
+      const app = splineApp.current;
+      if (!app) return;
+      if (entry.isIntersecting) app.play(); else app.stop();
+    }, { threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1,
   });
 
-  // Header state
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  // Loader state
   const [loading, setLoading] = useState(true);
   const [showDecarbonize, setShowDecarbonize] = useState(false);
 
@@ -65,34 +107,25 @@ const Hero: React.FC = () => {
     }
   ];
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   // Language cycling effect
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentLanguageIndex((prevIndex) => 
         (prevIndex + 1) % featuresInLanguages.length
       );
-    }, 3500); // Change language every 3 seconds
+    }, 3500); // Change language every 3.5 seconds
 
     return () => clearInterval(interval);
   }, [featuresInLanguages.length]);
 
   // Loader effect
   useEffect(() => {
-    // Show "Decarbonize" after 1.5 seconds
+    // Show "Decarbonize" after 2 seconds
     const textTimer = setTimeout(() => {
       setShowDecarbonize(true);
     }, 2000);
 
-    // Hide loader after 3 seconds
+    // Hide loader after 5 seconds
     const loaderTimer = setTimeout(() => {
       setLoading(false);
     }, 5000);
@@ -103,14 +136,11 @@ const Hero: React.FC = () => {
     };
   }, []);
 
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Product', href: '#product' },
-    { name: 'Pricing', href: '#pricing' },
-  ];
-
   return (
-    <div ref={ref} className="relative flex flex-col overflow-hidden">
+    <div
+      ref={(node) => { ref(node); heroRoot.current = node; }}
+      className="relative flex flex-col overflow-hidden"
+    >
       {/* Loading Overlay */}
       <motion.div
         initial={{ opacity: 1 }}
@@ -221,6 +251,7 @@ const Hero: React.FC = () => {
         <div className="w-full h-full min-h-screen">
           <Spline
             scene="https://prod.spline.design/MroAOga8crT6NVrk/scene.splinecode"
+            onLoad={(app) => { splineApp.current = app; if (!heroVisible.current) app.stop(); }}
             style={{ 
               width: '100%', 
               height: '100%',
@@ -236,41 +267,37 @@ const Hero: React.FC = () => {
         <div className="flex flex-col items-center justify-start w-full">
           {/* Main Content - Vertical Stack with Horizontal Positioning */}
           <div className="w-full flex flex-col justify-start items-stretch px-4 lg:px-24 2xl:px-32 [@media(min-width:2560px)]:px-40 [@media(min-width:3840px)]:px-56 py-8 sm:py-12 md:py-16 2xl:py-20 [@media(min-width:2560px)]:py-24 [@media(min-width:3840px)]:py-32">
-            {/* Built to - Aligned left */}
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex justify-start"
-            >
-              <h1 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl [@media(min-width:2560px)]:text-8xl [@media(min-width:3840px)]:text-9xl font-normal leading-[0.5] tracking-normal text-white" style={{ fontFamily: 'Clash Grotesk, sans-serif', fontWeight: 400, lineHeight: '50%', letterSpacing: '0%' }}>
+            {/* One heading in one typeface. The block is as wide as "Decarbonize", so "Enterprise IT."
+                ends exactly under its last letter; the two small lines share one size and weight. */}
+            <h1 className="self-start w-fit max-w-full flex flex-col gap-[0.06em] text-white" style={{ fontFamily: 'Clash Grotesk, sans-serif' }}>
+              <motion.span
+                initial={{ opacity: 0, y: 50 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="block text-[clamp(1.75rem,4.1vw,5.25rem)] leading-none"
+                style={{ fontWeight: 400 }}
+              >
                 Built to
-              </h1>
-            </motion.div>
-
-            {/* Decarbonize - Aligned left */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="flex justify-start"
-            >
-              <h1 className="text-[4rem] sm:text-[6rem] md:text-[8rem] lg:text-[10rem] xl:text-[12rem] 2xl:text-[18rem] [@media(min-width:2560px)]:text-[22rem] [@media(min-width:3840px)]:text-[28rem] leading-tight text-left" style={{ marginLeft: '-0.05em' }}>
-                <span className="text-white" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '100%', letterSpacing: '0.01em' }}>Decarbonize</span>
-              </h1>
-            </motion.div>
-
-            {/* Enterprise IT - Right aligned */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 1.0 }}
-              className="flex justify-end"
-            >
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl [@media(min-width:2560px)]:text-9xl [@media(min-width:3840px)]:text-[10rem] font-semibold leading-[0.5] tracking-normal text-white">
-                <span style={{ fontFamily: 'Cormorant, serif', fontWeight: 600, lineHeight: '50%', letterSpacing: '0%' }}>Enterprise</span> <span className="text-white">IT.</span>
-              </h1>
-            </motion.div>
+              </motion.span>{' '}
+              <motion.span
+                initial={{ opacity: 0, x: -50 }}
+                animate={inView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.8, delay: 0.6 }}
+                className="block text-[clamp(3rem,13.4vw,17rem)] leading-[0.95] tracking-[-0.01em] -ml-[0.05em]"
+                style={{ fontWeight: 500 }}
+              >
+                Decarbonize
+              </motion.span>{' '}
+              <motion.span
+                initial={{ opacity: 0, x: 50 }}
+                animate={inView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.8, delay: 1.0 }}
+                className="block self-end text-[clamp(1.75rem,4.1vw,5.25rem)] leading-none"
+                style={{ fontWeight: 400 }}
+              >
+                Enterprise IT.
+              </motion.span>
+            </h1>
 
             {/* Features Section */}
             <motion.div
@@ -344,7 +371,7 @@ const Hero: React.FC = () => {
                   e.currentTarget.style.cursor = 'pointer';
                 }}
                 onClick={() => {
-                  window.open('https://www.birchlogic.com/contact', '_blank');
+                  navigate('/contact');
                 }}
               >
                 {/* Expanding white background - controlled by button hover */}
@@ -394,122 +421,32 @@ const Hero: React.FC = () => {
                   <div className="absolute left-0 top-0 bottom-0 w-16 2xl:w-24 [@media(min-width:2560px)]:w-32 [@media(min-width:3840px)]:w-40 bg-gradient-to-r from-gray/100 via-white/20 to-transparent z-10"></div>
                   <div className="absolute right-0 top-0 bottom-0 w-16 2xl:w-24 [@media(min-width:2560px)]:w-32 [@media(min-width:3840px)]:w-40 bg-gradient-to-l from-gray/100 via-white/20 to-transparent z-10"></div>
                   
+                  {/* Logos rendered twice; shifting by exactly -50% makes the loop seamless */}
                   <motion.div
-                    className="flex items-center space-x-16 md:space-x-20 lg:space-x-24 2xl:space-x-32 [@media(min-width:2560px)]:space-x-40 [@media(min-width:3840px)]:space-x-48"
-                    animate={{
-                      x: [0, -100 * 5] // Move by width of all logos
-                    }}
+                    className="flex items-center [--logo-h:26px] md:[--logo-h:32px] lg:[--logo-h:38px] 2xl:[--logo-h:48px]"
+                    animate={{ x: ['0%', '-50%'] }}
                     transition={{
                       x: {
                         repeat: Infinity,
                         repeatType: "loop",
-                        duration: 15,
+                        duration: 100,
                         ease: "linear"
                       }
                     }}
                     style={{ width: 'max-content' }}
                   >
-                    {/* First set of logos */}
-                    <motion.img
-                      src={logo1}
-                      alt="Company Logo 1"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    <motion.img
-                      src={logo2}
-                      alt="Company Logo 2"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    <motion.img
-                      src={logo3}
-                      alt="Company Logo 3"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    <motion.img
-                      src={logo4}
-                      alt="Company Logo 4"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    <motion.img
-                      src={logo5}
-                      alt="Company Logo 5"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    
-                    {/* Duplicate set for seamless loop */}
-                    <motion.img
-                      src={logo1}
-                      alt="Company Logo 1"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    <motion.img
-                      src={logo2}
-                      alt="Company Logo 2"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    <motion.img
-                      src={logo3}
-                      alt="Company Logo 3"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    <motion.img
-                      src={logo4}
-                      alt="Company Logo 4"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    <motion.img
-                      src={logo5}
-                      alt="Company Logo 5"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    <motion.img
-                      src={logo6}
-                      alt="Company Logo 6"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    <motion.img
-                      src={logo7}
-                      alt="Company Logo 7"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    <motion.img
-                      src={logo8}
-                      alt="Company Logo 8"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                    <motion.img
-                      src={logo9}
-                      alt="Company Logo 9"
-                      className="h-8 md:h-10 lg:h-12 2xl:h-16 [@media(min-width:2560px)]:h-20 [@media(min-width:3840px)]:h-24 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 grayscale"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.2 }}
-                    />
+                    {[...partnerLogos, ...partnerLogos].map((logo, index) => (
+                      <motion.img
+                        key={index}
+                        src={logo.src}
+                        alt={index < partnerLogos.length ? logo.name : ''}
+                        aria-hidden={index >= partnerLogos.length}
+                        className="w-auto mr-14 md:mr-20 lg:mr-24 2xl:mr-32 opacity-60 hover:opacity-100 transition-opacity duration-300 flex-shrink-0 brightness-0 invert"
+                        style={{ height: `calc(var(--logo-h) * ${logo.scale})` }}
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ duration: 0.2 }}
+                      />
+                    ))}
                   </motion.div>
                 </div>
             </motion.div>

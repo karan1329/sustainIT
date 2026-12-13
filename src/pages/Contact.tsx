@@ -24,6 +24,8 @@ const Contact: React.FC = () => {
 
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileError, setTurnstileError] = useState<string | null>(null);
+  // Turnstile tokens are single-use, so the widget is reset after every submit attempt
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -43,10 +45,10 @@ const Contact: React.FC = () => {
     setIsSubmitting(true);
     setSubmitStatus({ type: null, message: "" });
     try {
-      await contactService.submitContactForm(formData, turnstileToken || undefined);
+      await contactService.submitContactForm(formData, turnstileToken);
       setSubmitStatus({
         type: "success",
-        message: "Thank you for your message. We'll get back to you soon!"
+        message: "Thank you for your message. We'll get back to you soon."
       });
       setFormData({
         firstName: "",
@@ -56,14 +58,15 @@ const Contact: React.FC = () => {
         subject: "",
         message: "",
       });
-      setTurnstileToken(null);
-    } catch (error) {
+    } catch {
       setSubmitStatus({
         type: "error",
         message: "Failed to submit the form. Please try again later."
       });
     } finally {
       setIsSubmitting(false);
+      setTurnstileToken(null);
+      setTurnstileResetKey(key => key + 1);
     }
   };
 
@@ -213,6 +216,7 @@ const Contact: React.FC = () => {
                 <TurnstileWidget
                   sitekey="0x4AAAAAABfMXKf2YCDNKBAb"
                   onVerify={setTurnstileToken}
+                  resetKey={turnstileResetKey}
                   className="w-full max-w-lg rounded-lg mb-2"
                 />
               </div>

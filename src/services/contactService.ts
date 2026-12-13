@@ -1,5 +1,7 @@
-// API Base URL
-const API_BASE_URL = 'https://zof1f6htj7.execute-api.ap-south-1.amazonaws.com/DEV/birchlogic-website';
+// API Base URL. Set VITE_CONTACT_API_BASE_URL at build time to point at a non-DEV stage.
+const API_BASE_URL =
+  import.meta.env.VITE_CONTACT_API_BASE_URL ||
+  'https://zof1f6htj7.execute-api.ap-south-1.amazonaws.com/DEV/birchlogic-website';
 
 // Interface for contact form data
 export interface ContactFormData {

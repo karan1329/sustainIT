@@ -18,41 +18,63 @@ const cardData: CardData[] = [
   },
   {
     title: "CTOs",
-    description: "Quarterly ESG filings become one-click exports instead of spreadsheet marathons. See service-level impact before code ships. Customer RFPs include live carbon metrics. GPU and region choices are benchmarked in real time."
+    description: "See the carbon cost of a service before the code ships, and benchmark GPU and region choices in real time so the cleaner option is also the one you can defend. When a customer RFP asks for carbon numbers, you send live ones."
   },
   {
     title: "Sustainability leaders",
-    description: " Receive audit-grade IT data that drops straight into the corporate ESG stack → CSRD, CDP, investor dashboards, complete with full lineage and progress against net-zero targets. One dataset, many audiences, no reconciliations."
+    description: "Receive audit-grade IT data that drops straight into the corporate ESG stack (CSRD, CDP, investor dashboards), complete with full lineage and progress against net-zero targets. One dataset serves every audience, so nobody reconciles spreadsheets at quarter end."
   }
 ];
 
 export default function LeadersCards() {
   const [focusedCard, setFocusedCard] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    let sections = gsap.utils.toArray(".panel");
+    const container = containerRef.current;
+    const section = sectionRef.current;
+    if (!container || !section) return;
+    const track = container.firstElementChild as HTMLElement | null;
+    if (!track) return;
 
-    const scrollTween = gsap.to(sections, {
-      xPercent: -100 * (sections.length - 1),
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".container",
-        start: "center center",
-        end: "bottom center",
-        scrub: 1,
-        onUpdate: (self) => {
-          // Calculate which card should be focused based on scroll progress
-          const progress = self.progress;
-          const cardIndex = Math.round(progress * (sections.length - 1));
-          setFocusedCard(cardIndex);
-        }
-      }
-    });
+    // Scope triggers to this component so cleanup doesn't kill other sections' triggers
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      // Desktop: pin the band and let vertical scroll slide every card through, highlighted card following
+      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+        const distance = () => Math.max(0, track.scrollWidth - container.clientWidth);
+        gsap.to(track, {
+          x: () => -distance(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: () => '+=' + Math.max(distance() * 1.25, window.innerHeight * 0.6),
+            pin: true,
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const cards = track.children.length;
+              setFocusedCard(Math.min(cards - 1, Math.round(self.progress * (cards - 1))));
+            },
+          },
+        });
+      });
+    }, section);
 
-    // Cleanup function
+    // Phones and tablets: the cards are a swipeable row; the card nearest the start is highlighted
+    const onSwipe = () => {
+      const first = track.firstElementChild as HTMLElement | null;
+      if (!first) return;
+      const step = first.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0');
+      setFocusedCard(Math.round(container.scrollLeft / step));
+    };
+    container.addEventListener('scroll', onSwipe, { passive: true });
+
     return () => {
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+      container.removeEventListener('scroll', onSwipe);
+      ctx.revert();
     };
   }, []);
 
@@ -64,13 +86,13 @@ export default function LeadersCards() {
     return (
       <div
         key={index}
-        className={`panel ${cardBg} rounded-2xl 2xl:rounded-3xl p-6 2xl:p-10 w-[525px] 2xl:w-[700px] h-[300px] 2xl:h-[400px] flex-shrink-0 transition-all duration-500 ease-out`}
+        className={`panel ${cardBg} rounded-2xl 2xl:rounded-3xl p-6 2xl:p-10 w-[min(525px,80vw)] 2xl:w-[700px] min-h-[300px] 2xl:min-h-[400px] flex-shrink-0 snap-start transition-colors duration-500 ease-out`}
       >
-        <div className="h-[300px] 2xl:h-[400px] flex flex-col">
+        <div className="flex flex-col">
           {/* Quote Icon */}
           <div className="mb-4 2xl:mb-6">
             <div className="bg-white rounded-full p-4 2xl:p-6 w-fit">
-              <img src={QuoteIcon} alt="Quote" className="w-8 h-8 2xl:w-12 2xl:h-12" />
+              <img src={QuoteIcon} alt="" aria-hidden="true" className="w-8 h-8 2xl:w-12 2xl:h-12" />
             </div>
           </div>
           
@@ -101,8 +123,8 @@ export default function LeadersCards() {
   };
 
   return (
-    <section className="bg-[#28A462] py-16 2xl:py-24 min-h-screen">
-      <div className=" mx-auto px-4 min-h-screen flex flex-col justify-center">
+    <section ref={sectionRef} className="bg-[#28A462] py-16 2xl:py-24 min-h-svh">
+      <div className=" mx-auto px-4 min-h-[calc(100svh-8rem)] 2xl:min-h-[calc(100svh-12rem)] flex flex-col justify-center">
         <div className="grid lg:grid-cols-2 items-start gap-12 2xl:gap-16">
           {/* Left Side - Fixed Title */}
           <div className="text-white flex justify-center w-full">
@@ -112,35 +134,19 @@ export default function LeadersCards() {
                 lineHeight: '120%',
             }}>
               Built for CIOs, CTOs{' '}
-              <span className="block">& Sustainability</span>
-              <span className="block">Leaders</span>
+              <span className="block">& sustainability</span>
+              <span className="block">leaders</span>
             </h2>
           </div>
 
           {/* Right Side - Cards Container */}
-          <div ref={containerRef} className="container overflow-hidden">
+          <div ref={containerRef} className="container overflow-x-auto lg:overflow-hidden snap-x snap-mandatory lg:snap-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="flex gap-8 2xl:gap-12">
               {cardData.map((card, index) => renderCard(card, index))}
             </div>
           </div>
         </div>
 
-        {/* Progress Indicators */}
-        {/* <div className="flex justify-center items-center gap-3 mt-8 2xl:mt-12">
-          {cardData.map((_, index) => (
-            <motion.div
-              key={index}
-              className={`w-3 h-3 2xl:w-4 2xl:h-4 rounded-full transition-all duration-300 ${
-                index === focusedCard ? 'bg-white' : 'bg-white/30'
-              }`}
-              animate={{
-                scale: index === focusedCard ? 1.2 : 1,
-                opacity: index === focusedCard ? 1 : 0.5
-              }}
-              transition={{ duration: 0.3 }}
-            />
-          ))}
-        </div> */}
       </div>
     </section>
   );

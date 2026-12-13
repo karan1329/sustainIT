@@ -1,194 +1,50 @@
 import React from 'react';
-import ScrollReveal from './ScrollReveal';
-  import { ArrowDown } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
+import LineReveal from './LineReveal';
+
+// One rhythm for the whole section: a heading sits 1.5–2rem above its paragraph,
+// and each group sits 6–9rem from the next.
+const heading = 'text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.12] tracking-[-0.01em]';
+const body = 'text-lg sm:text-xl md:text-2xl lg:text-[1.75rem] xl:text-[2rem] font-normal leading-[1.5] text-justify';
+const display = { fontFamily: 'Clash Grotesk' };
 
 const SecondCard: React.FC = () => {
-
   return (
-    <section
-      className="section_layout484 py-20 md:py-32 lg:py-40 bg-gray-50"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <div>
-            {/* Main Headline - Section 1 */}
-            <div className="mb-12 sm:mb-16 lg:mb-20">
-              <ScrollReveal
-                baseOpacity={0.1}
-                enableBlur={true}
-                baseRotation={2}
-                blurStrength={6}
-                containerClassName="my-2"
-                textClassName="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-medium text-center leading-tight"
-                wordAnimationEnd="bottom center"
-              >
-                Enterprise IT is the new carbon frontier
-              </ScrollReveal>
-              </div>
+    <section className="section_layout484 py-24 md:py-32 lg:py-44 bg-gray-50">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10">
+        <div className="flex flex-col gap-24 md:gap-32 lg:gap-36">
+          {/* The frontier */}
+          <div className="flex flex-col gap-6 md:gap-8">
+            <LineReveal as="h2" className={`${heading} text-center`} style={display}>
+              Enterprise IT is the new carbon frontier
+            </LineReveal>
+            <LineReveal className={body} style={display}>
+              If the IT sector were a country, it would rank as the third-largest consumer of electricity globally, and it's growing faster than almost any other sector. Boards, investors, and regulators have noticed. Decarbonising IT is no longer optional.
+            </LineReveal>
+          </div>
 
-            {/* First Content Section - Section 2 */}
-            <div className="mb-12 sm:mb-16 lg:mb-20">
-              <div className="mb-4 sm:mb-6">
-                <ScrollReveal
-                  baseOpacity={0.1}
-                  enableBlur={true}
-                  baseRotation={3}
-                  blurStrength={8}
-                  containerClassName="my-2"
-                  textClassName="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-justify leading-relaxed font-normal"
-                  wordAnimationEnd="bottom center"
-                >
-                  If the IT sector were a country, it would rank as the third-largest consumer of electricity globally, and it's growing faster than almost any other sector. Boards, investors, and regulators have noticed. Decarbonising IT isn't optional anymore, it's critical.
-                </ScrollReveal>
-              </div>
+          {/* The problem */}
+          <div className="flex flex-col gap-6 md:gap-8">
+            <LineReveal as="h2" className={`${heading} text-left`} style={display}>
+              Carbon goals are easy to set but hard to deliver.
+            </LineReveal>
+            <LineReveal className={body} style={display}>
+              Most teams still operate blindfolded, with fragmented or incomplete emissions data. Priorities conflict. Guidance is missing. Teams don't have clear, credible paths to reduce emissions without disrupting operations.
+            </LineReveal>
+          </div>
 
-              {/* <div className="mb-4 sm:mb-6">
-                <ScrollReveal
-                  baseOpacity={0.1}
-                  enableBlur={true}
-                  baseRotation={3}
-                  blurStrength={8}
-                  containerClassName="my-2"
-                  textClassName="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-justify leading-relaxed font-normal"
-                  wordAnimationEnd="bottom center"
-                >
-                  and it's growing faster than almost any other sector.
-                </ScrollReveal>
-              </div> */}
-
-              {/* <div className="mb-4 sm:mb-6">
-                <ScrollReveal
-                  baseOpacity={0.1}
-                  enableBlur={true}
-                  baseRotation={3}
-                  blurStrength={8}
-                  containerClassName="my-2"
-                  textClassName="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-justify leading-relaxed font-normal"
-                  wordAnimationEnd="bottom center"
-                >
-                  Boards, investors, and regulators have noticed.
-                </ScrollReveal>
-              </div> */}
-
-              {/* <div>
-                <ScrollReveal
-                  baseOpacity={0.1}
-                  enableBlur={true}
-                  baseRotation={3}
-                  blurStrength={8}
-                  containerClassName="my-2"
-                  textClassName="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-justify leading-relaxed font-normal"
-                  wordAnimationEnd="bottom center"
-                >
-                  Decarbonising IT isn't optional anymore, it's critical.
-                </ScrollReveal>
-              </div> */}
-            </div>
-
-            {/* Problem Section - Section 3 */}
-            <div className="mb-12 sm:mb-16 lg:mb-20">
-              <div className="mb-8 sm:mb-12 lg:mb-16">
-                <ScrollReveal
-                  baseOpacity={0.1}
-                  enableBlur={true}
-                  baseRotation={2}
-                  blurStrength={6}
-                  containerClassName="my-2"
-                  textClassName="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-medium text-justify leading-tight"
-                  wordAnimationEnd="bottom center"
-                >
-                  Carbon goals are easy to set but hard to deliver. 
-                </ScrollReveal>
-              </div>
-
-              <div className="mb-4 sm:mb-6">
-                <ScrollReveal
-                  baseOpacity={0.1}
-                  enableBlur={true}
-                  baseRotation={3}
-                  blurStrength={8}
-                  containerClassName="my-2"
-                  textClassName="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-justify leading-relaxed font-normal"
-                  wordAnimationEnd="bottom center"
-                >
-                  Most teams still operate blindfolded, with fragmented or incomplete emissions data. Priorities conflict. Guidance is missing. Teams don't have clear, credible paths to reduce emissions without disrupting operations.
-                </ScrollReveal>
-              </div>
-
-              {/* <div className="mb-4 sm:mb-6">
-                <ScrollReveal
-                  baseOpacity={0.1}
-                  enableBlur={true}
-                  baseRotation={3}
-                  blurStrength={8}
-                  containerClassName="my-2"
-                  textClassName="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-justify leading-relaxed font-normal"
-                  wordAnimationEnd="bottom center"
-                >
-                  emissions data. Priorities conflict. Guidance is missing.
-                </ScrollReveal>
-              </div> */}
-
-              {/* <div>
-                <ScrollReveal
-                  baseOpacity={0.1}
-                  enableBlur={true}
-                  baseRotation={3}
-                  blurStrength={8}
-                  containerClassName="my-2"
-                  textClassName="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-justify leading-relaxed font-normal"
-                  wordAnimationEnd="bottom center"
-                >
-                  Teams don't have clear, credible paths to reduce emissions without disrupting operations.
-                </ScrollReveal>
-              </div> */}
-            </div>
-
-            {/* Solution Section - Section 4 */}
-            <div>
-              <div className="mb-8 sm:mb-12 lg:mb-16">
-                <ScrollReveal
-                  baseOpacity={0.1}
-                  enableBlur={true}
-                  baseRotation={2}
-                  blurStrength={6}
-                  containerClassName="my-2"
-                  textClassName="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-medium text-center leading-tight"
-                  wordAnimationEnd="bottom center"
-                  customStyle={{ color: '#28A462' }}
-                >
-                  We believe IT can do better.
-                </ScrollReveal>
-              </div>
-
-              <div>
-                <ScrollReveal
-                  baseOpacity={0.1}
-                  enableBlur={true}
-                  baseRotation={2}
-                  blurStrength={6}
-                  containerClassName="my-2"
-                  textClassName="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-medium text-center leading-tight"
-                  wordAnimationEnd="bottom center"
-                >
-                  No guesswork, no disruption, just measurable results. 
-                </ScrollReveal>
-              </div>
-
-              <div>
-                <ScrollReveal
-                  baseOpacity={0.1}
-                  enableBlur={true}
-                  baseRotation={2}
-                  blurStrength={6}
-                  containerClassName="my-2"
-                  textClassName="text-md sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-medium text-center leading-tight"
-                  wordAnimationEnd="bottom center"
-                >
-                  We're building the tools to make it happen. <ArrowDown />
-                </ScrollReveal>
-              </div>
-            </div>
+          {/* The answer */}
+          <div className="flex flex-col items-center gap-4 md:gap-6 text-center">
+            <LineReveal as="h2" className={heading} style={{ ...display, color: '#28A462' }}>
+              We believe IT can do better.
+            </LineReveal>
+            <LineReveal as="p" className={heading} style={display}>
+              No guesswork, no disruption, just measurable results.
+            </LineReveal>
+            <p className="mt-4 md:mt-6 flex items-center gap-2 text-lg sm:text-xl md:text-2xl lg:text-3xl font-medium" style={display}>
+              We're building the tools to make it happen.
+              <ArrowDown className="w-[1em] h-[1em]" aria-hidden="true" />
+            </p>
           </div>
         </div>
       </div>

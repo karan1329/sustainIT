@@ -1,16 +1,40 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
+
+interface TurnstileApi {
+  render: (
+    container: HTMLElement,
+    options: {
+      sitekey: string;
+      callback: (token: string) => void;
+      'expired-callback'?: () => void;
+      'error-callback'?: () => void;
+    },
+  ) => string;
+  reset: (widgetId: string) => void;
+  remove: (widgetId: string) => void;
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
 
 interface TurnstileWidgetProps {
   sitekey: string;
-  onVerify: (token: string) => void;
+  onVerify: (token: string | null) => void;
+  /** Change this value to reset the widget and get a fresh token (tokens are single-use). */
+  resetKey?: number;
   className?: string;
 }
 
 const TURNSTILE_SCRIPT_ID = 'cf-turnstile-script';
 
-export default function TurnstileWidget({ sitekey, onVerify, className }: TurnstileWidgetProps) {
+export default function TurnstileWidget({ sitekey, onVerify, resetKey, className }: TurnstileWidgetProps) {
   const widgetRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
+  const onVerifyRef = useRef(onVerify);
+  onVerifyRef.current = onVerify;
 
   useEffect(() => {
     // Load Turnstile script if not already present
@@ -25,22 +49,32 @@ export default function TurnstileWidget({ sitekey, onVerify, className }: Turnst
   }, []);
 
   useEffect(() => {
-    // Wait for window.turnstile to be available
+    // Wait for window.turnstile to be available, then render once
     const interval = setInterval(() => {
-      // @ts-expect-error - window.turnstile is added by the Cloudflare Turnstile script at runtime
       if (window.turnstile && widgetRef.current && !widgetIdRef.current) {
-        // @ts-expect-error - window.turnstile.render is a method provided by the Cloudflare Turnstile script
         widgetIdRef.current = window.turnstile.render(widgetRef.current, {
           sitekey,
-          callback: (token: string) => {
-            onVerify(token);
-          },
+          callback: (token: string) => onVerifyRef.current(token),
+          'expired-callback': () => onVerifyRef.current(null),
+          'error-callback': () => onVerifyRef.current(null),
         });
         clearInterval(interval);
       }
     }, 100);
-    return () => clearInterval(interval);
-  }, [sitekey, onVerify]);
+    return () => {
+      clearInterval(interval);
+      if (widgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(widgetIdRef.current);
+      }
+      widgetIdRef.current = null;
+    };
+  }, [sitekey]);
+
+  useEffect(() => {
+    if (resetKey === undefined || !widgetIdRef.current || !window.turnstile) return;
+    window.turnstile.reset(widgetIdRef.current);
+    onVerifyRef.current(null);
+  }, [resetKey]);
 
   return (
     <div
@@ -49,4 +83,4 @@ export default function TurnstileWidget({ sitekey, onVerify, className }: Turnst
       style={{ minWidth: 0 }}
     />
   );
-} 
+}

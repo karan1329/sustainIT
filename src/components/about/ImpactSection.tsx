@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import sustainit_logo from '../../assets/sustainit-logo.svg';
 import trendup_logo from '../../assets/trendup.svg';
 import star_icon from '../../assets/starticon.svg';
@@ -21,7 +21,7 @@ const ImpactSection: React.FC = () => {
             lineHeight:'160%'
           }}
         >
-          We didn't just build Sustain IT because we cared about carbon.{' '}
+          We didn't just build SustainIT because we cared about carbon.{' '}
           <span className="text-[#28A462] font-bold">We built it because we saw waste everywhere.</span>
         </motion.h2>
 
@@ -37,11 +37,11 @@ const ImpactSection: React.FC = () => {
               fontWeight: 500
             }}
           >
-            <img src={sustainit_logo} alt="SustainIT Logo" className="w-120" />
-            <button className="flex items-center text-white hover:text-[#28A462] transition-colors">
-              <span className="mr-2 text-lg">See the Impact</span>
-              <img src={arrow_icon} alt="Arrow Icon" className="w-12 h-12" />
-            </button>
+            <img src={sustainit_logo} alt="SustainIT Logo" className="w-full max-w-[30rem] h-auto" />
+            <Link to="/contact" className="flex items-center text-white hover:text-[#28A462] transition-colors">
+              <span className="mr-2 text-lg">See the impact on your estate</span>
+              <img src={arrow_icon} alt="" aria-hidden="true" className="w-12 h-12" />
+            </Link>
           </motion.div>
 
           {/* Right Side Content */}
@@ -56,7 +56,7 @@ const ImpactSection: React.FC = () => {
                 className="bg-gray-50 rounded-3xl p-4"
               >
                 <div className="bg-[#28A462] w-12 h-12 rounded-full flex items-center justify-center mb-4">
-                  <img src={trendup_logo} alt="Server Icon" className="w-12 h-12" />
+                  <img src={trendup_logo} alt="" aria-hidden="true" className="w-12 h-12" />
                 </div>
                 <h3 className="text-xl font-bold text-black mb-2" 
                 style={{
@@ -78,13 +78,13 @@ const ImpactSection: React.FC = () => {
                 className="bg-gray-50 rounded-3xl p-4"
               >
                 <div className="bg-[#28A462] w-12 h-12 rounded-full flex items-center justify-center mb-4">
-                  <img src={star_icon} alt="Server Icon" className="w-12 h-12" />
+                  <img src={star_icon} alt="" aria-hidden="true" className="w-12 h-12" />
                 </div>
                 <h3 className="text-gray-500 mb-2 text-xl" style={{
                   fontFamily: 'Clash Grotesk',
                   fontWeight: 500,
                   lineHeight:'160%'
-                }}>Experts in :</h3>
+                }}>Experts in:</h3>
                 <p className="text-xl font-bold text-black" style={{
                   fontFamily: 'Clash Grotesk',
                   fontWeight: 500,

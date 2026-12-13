@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import whatdrives from '../../assets/whatdrive.svg';
+import whatdrives from '../../assets/whatdrive.webp';
 
 const DriveSection: React.FC = () => {
   return (

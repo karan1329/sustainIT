@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -43,11 +41,7 @@
 
 @font-face {
   font-family: 'Manrope';
-  src: url('./assets/fonts/Manrope-Regular.eot');
-  src: url('./assets/fonts/Manrope-Regular.eot?#iefix') format('embedded-opentype'),
-       url('./assets/fonts/Manrope-Regular.woff2') format('woff2'),
-       url('./assets/fonts/Manrope-Regular.woff') format('woff'),
-       url('./assets/fonts/Manrope-Regular.ttf') format('truetype');
+  src: url('./assets/fonts/Manrope-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -55,11 +49,7 @@
 
 @font-face {
   font-family: 'Manrope';
-  src: url('./assets/fonts/Manrope-Medium.eot');
-  src: url('./assets/fonts/Manrope-Medium.eot?#iefix') format('embedded-opentype'),
-       url('./assets/fonts/Manrope-Medium.woff2') format('woff2'),
-       url('./assets/fonts/Manrope-Medium.woff') format('woff'),
-       url('./assets/fonts/Manrope-Medium.ttf') format('truetype');
+  src: url('./assets/fonts/Manrope-Medium.ttf') format('truetype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -67,11 +57,7 @@
 
 @font-face { 
   font-family: 'Manrope';
-  src: url('./assets/fonts/Manrope-Bold.eot');
-  src: url('./assets/fonts/Manrope-Bold.eot?#iefix') format('embedded-opentype'),
-       url('./assets/fonts/Manrope-Bold.woff2') format('woff2'),
-       url('./assets/fonts/Manrope-Bold.woff') format('woff'),
-       url('./assets/fonts/Manrope-Bold.ttf') format('truetype');
+  src: url('./assets/fonts/Manrope-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -79,12 +65,15 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
   /* cursor: none; Hide default cursor */
 }
 
 body {
+  overflow-x: clip;
   font-family: 'Inter', sans-serif;
-  background-color: #111827;
+  /* Same as the footer, so no strip of another colour shows below it */
+  background-color: #18181b;
   color: #ffffff;
   /* cursor: none; Hide default cursor */
 }
@@ -110,6 +99,16 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #059669;
+}
+
+/* Smooth scrolling (Lenis) owns the scroll while it runs */
+html.lenis-active { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Keyboard focus: one visible ring, shown at once */
+:focus-visible {
+  outline: 2px solid #28A462;
+  outline-offset: 2px;
 }
 
 /* Smooth animations */
@@ -145,3 +144,15 @@ body {
   background: rgba(16, 185, 129, 0.3);
   color: white;
 }
+/* Platform page: scenario sliders and the fan-in flow */
+.plan-range{-webkit-appearance:none;appearance:none;width:100%;height:18px;background:transparent;cursor:pointer;margin:0;display:block}
+.plan-range::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,#1C1C1C var(--p,0%),#E7E7E5 var(--p,0%))}
+.plan-range::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;background:#fff;border:2px solid #1C1C1C;transition:transform .15s}
+.plan-range:active::-webkit-slider-thumb{transform:scale(1.15)}
+.plan-range::-moz-range-track{height:3px;border-radius:3px;background:#E7E7E5}
+.plan-range::-moz-range-progress{height:3px;border-radius:3px;background:#1C1C1C}
+.plan-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #1C1C1C}
+.plan-range:focus-visible{outline:2px solid #28A462;outline-offset:4px;border-radius:4px}
+.fan-flow{stroke-dasharray:2 26}
+@media (prefers-reduced-motion:no-preference){.fan-flow{animation:fan-flow 2.2s linear infinite}}
+@keyframes fan-flow{to{stroke-dashoffset:-56}}

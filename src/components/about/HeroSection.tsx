@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import background from '../../assets/background.svg';
+import background from '../../assets/background.webp';
 import aboutctaicon from '../../assets/aboutctaicon.svg';
 
 const HeroSection: React.FC = () => {

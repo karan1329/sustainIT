@@ -3,6 +3,10 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import analysisCard from '../assets/analysis_card.svg';
 
+// Stable animation targets: a fresh object every render would restart the pulse on each counter tick
+const pulse = { scale: [1, 1.05, 1] };
+const rest = { scale: 1 };
+
 // Custom hook for counter animation
 const useCounter = (endValue: number, duration: number = 2500, shouldStart: boolean = false, delay: number = 0) => {
   const [count, setCount] = useState(0);
@@ -15,6 +19,7 @@ const useCounter = (endValue: number, duration: number = 2500, shouldStart: bool
       setHasStarted(true);
       let startTime: number;
       let animationFrame: number;
+      let lastPaint = 0;
 
       const animate = (currentTime: number) => {
         if (!startTime) startTime = currentTime;
@@ -23,7 +28,8 @@ const useCounter = (endValue: number, duration: number = 2500, shouldStart: bool
         // Easing function for smooth animation
         const easeOutCubic = 1 - Math.pow(1 - progress, 3);
         const currentValue = Math.floor(easeOutCubic * endValue);
-        setCount(currentValue);
+        // ~25 updates a second is smooth for a number and keeps the section from re-rendering every frame
+        if (currentTime - lastPaint >= 40 || progress >= 1) { lastPaint = currentTime; setCount(currentValue); }
 
         if (progress < 1) {
           animationFrame = requestAnimationFrame(animate);
@@ -85,7 +91,7 @@ const FouthCard: React.FC = () => {
           <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-medium text-gray-900 leading-tight px-2 sm:px-4" style={{ 
             fontFamily: 'Clash Grotesk'
           }}>
-            With Sustain IT, enterprises are moving from<br className="hidden sm:block" />
+            With SustainIT, enterprises are moving from<br className="hidden sm:block" />
             passive awareness to active decarbonization.
           </h1>
         </div>
@@ -105,32 +111,29 @@ const FouthCard: React.FC = () => {
                 <div className="mb-4 sm:mb-6 mt-4 sm:mt-8">
                   <motion.h2 
                     className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-green-600 mb-1"
-                    animate={{ 
-                      scale: count120 > 0 ? [1, 1.05, 1] : 1,
-                    }}
+                    animate={count120 > 0 ? pulse : rest}
                     transition={{ duration: 0.3 }}
                   >
                     {count120} tons
                   </motion.h2>
-                  <p className="text-lg sm:text-xl font-semibold text-green-600 mb-3 sm:mb-4">Carbon Reduced</p>
+                  <p className="text-lg sm:text-xl font-semibold text-green-600 mb-3 sm:mb-4">Carbon reduced</p>
                 </div>
                 <p className="text-[#95959D] leading-relaxed text-sm">
-                  <span className="text-base sm:text-lg text-[#1C1C1C]" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '120%', letterSpacing: '0%' }}>Sustain IT empowers enterprises</span><br />
-                  to shift from passive sustainability awareness<br className="hidden sm:block" />
-                  to proactive decarbonization and measurable<br className="hidden sm:block" />
-                  action.
+                  <span className="text-base sm:text-lg text-[#1C1C1C]" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '120%', letterSpacing: '0%' }}>SustainIT traces every reduction</span><br />
+                  back to the change that caused it, so the number<br className="hidden sm:block" />
+                  holds up when an auditor asks.
                 </p>
               </div>
             </div>
 
             {/* Mobile Image - Below text */}
             <div className="block lg:hidden mt-6 -mr-6 sm:-mr-8 -mb-6 sm:-mb-8">
-              <img src={analysisCard} alt="Analysis Card" className="w-full h-auto object-contain object-right"/>
+              <img src={analysisCard} alt="SustainIT emissions analysis card" className="w-full h-auto object-contain object-right"/>
             </div>
 
             {/* Desktop Image - Absolute positioned at bottom right */}
             <div className="hidden lg:block absolute bottom-0 right-0 w-32 sm:w-40 md:w-48 lg:w-auto">
-              <img src={analysisCard} alt="Analysis Card" className="w-full h-full object-contain"/>
+              <img src={analysisCard} alt="SustainIT emissions analysis card" className="w-full h-full object-contain"/>
             </div>
           </motion.div>
 
@@ -147,9 +150,7 @@ const FouthCard: React.FC = () => {
                 <span className="text-base sm:text-lg text-gray-300 mr-2">up to</span>
                 <motion.span 
                   className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold"
-                  animate={{ 
-                    scale: count25 > 0 ? [1, 1.05, 1] : 1,
-                  }}
+                  animate={count25 > 0 ? pulse : rest}
                   transition={{ duration: 0.3 }}
                 >
                   {count25}%
@@ -157,9 +158,9 @@ const FouthCard: React.FC = () => {
               </div>
             </div>
             <div className="mt-6 sm:mt-8">
-              <h4 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Real Results, Real Reductions</h4>
+              <h4 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Real results, real reductions</h4>
               <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                Others found that their procurement choices mattered more than anything else.
+                Most of it comes from unglamorous work like rightsizing idle instances and moving batch jobs to cleaner regions, not from buying new tools.
               </p>
             </div>
           </motion.div>
@@ -176,7 +177,7 @@ const FouthCard: React.FC = () => {
           <div className="block lg:hidden space-y-6">
             {/* Sustainability Impact Title */}
             <div className="text-center" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '120%', letterSpacing: '0%' }}>
-              <h3 className="text-lg sm:text-xl md:text-2xl font-medium">Sustainability Impact</h3>
+              <h3 className="text-lg sm:text-xl md:text-2xl font-medium">Sustainability impact</h3>
               <p className="text-xl sm:text-2xl">up to</p>
             </div>
             
@@ -184,9 +185,7 @@ const FouthCard: React.FC = () => {
             <div className="text-center" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '150%', letterSpacing: '0%' }}>
               <motion.span 
                 className="text-5xl sm:text-6xl md:text-7xl font-bold text-gray-900"
-                animate={{ 
-                  scale: count45 > 0 ? [1, 1.05, 1] : 1,
-                }}
+                animate={count45 > 0 ? pulse : rest}
                 transition={{ duration: 0.3 }}
               >
                 {count45}%
@@ -196,7 +195,7 @@ const FouthCard: React.FC = () => {
             {/* Description */}
             <div className="text-center max-w-md mx-auto">
               <h3 className="text-base sm:text-lg font-semibold text-[#1C1C1C] mb-2" style={{ fontFamily: 'Manrope', fontWeight: 700, lineHeight: '120%', letterSpacing: '0%' }}>
-                Everyone walked away knowing one thing:
+                The common thread:
               </h3>
               <p className="text-[#595959] leading-relaxed text-sm sm:text-base" style={{ fontFamily: 'Manrope', fontWeight: 400, lineHeight: '120%', letterSpacing: '0%' }}>
                 IT isn't just part of the sustainability conversation. It's the core of it.
@@ -208,7 +207,7 @@ const FouthCard: React.FC = () => {
           <div className="hidden lg:flex items-center justify-between">
             {/* Left Side - Sustainability Impact */}
             <div className="flex-shrink-0 self-end" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '120%', letterSpacing: '0%' }}>
-              <h3 className="text-lg md:text-2xl font-medium">Sustainability Impact</h3>
+              <h3 className="text-lg md:text-2xl font-medium">Sustainability impact</h3>
               <p className="leading-relaxed text-2xl text-right">up to</p>
             </div>
             
@@ -217,9 +216,7 @@ const FouthCard: React.FC = () => {
               <div className="flex items-baseline justify-center">
                 <motion.span 
                   className="text-6xl md:text-7xl lg:text-8xl font-bold text-gray-900"
-                  animate={{ 
-                    scale: count45 > 0 ? [1, 1.05, 1] : 1,
-                  }}
+                  animate={count45 > 0 ? pulse : rest}
                   transition={{ duration: 0.3 }}
                 >
                   {count45}%
@@ -229,7 +226,7 @@ const FouthCard: React.FC = () => {
             
             {/* Right Side - Description */}
             <div className="flex-1 max-w-md">
-              <h3 className="text-lg font-semibold text-[#1C1C1C] mb-2" style={{ fontFamily: 'Manrope', fontWeight: 700, lineHeight: '120%', letterSpacing: '0%' }}>Everyone walked away knowing one thing:</h3>
+              <h3 className="text-lg font-semibold text-[#1C1C1C] mb-2" style={{ fontFamily: 'Manrope', fontWeight: 700, lineHeight: '120%', letterSpacing: '0%' }}>The common thread:</h3>
               <p className="text-[#595959] leading-relaxed text-md" style={{ fontFamily: 'Manrope', fontWeight: 400, lineHeight: '120%', letterSpacing: '0%' }}>
                 IT isn't just part of the sustainability <br />conversation. It's the core of it.
               </p>

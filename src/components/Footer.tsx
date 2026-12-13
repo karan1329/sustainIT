@@ -1,16 +1,15 @@
-'use client';
-
 import { motion } from 'framer-motion';
-import { Leaf, Twitter, Youtube, Instagram, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import logo from '../assets/sustainit-logo.svg';
 
 export default function Footer() {
+  const navigate = useNavigate();
   const footerLinks = {
     explore: [
       { name: 'About', href: '/about' },
       { name: 'Pricing', href: '/pricing' },
       { name: 'Contact', href: '/contact' },
-      // { name: 'Blogs', href: '/blogs' },
     ],
     social: [
       { name: 'LinkedIn', href: 'https://www.linkedin.com/company/birchlogic/', handle: '@birchlogic' },
@@ -33,7 +32,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Pioneering Sustainable IT Solutions for a Greener Future. We help organizations reduce their carbon footprint through innovative cybersecurity solutions.
+              SustainIT shows you what your cloud, data centres and devices cost the planet, and what to change first. Built by Birchlogic.
             </p>
           </motion.div>
 
@@ -48,12 +47,12 @@ export default function Footer() {
             <ul className="space-y-3">
               {footerLinks.explore.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="text-gray-400 hover:text-white transition-colors duration-200"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -93,9 +92,9 @@ export default function Footer() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="flex items-center space-x-2 text-emerald-400 hover:text-emerald-300 transition-colors duration-200"
-                onClick={() => window.open('https://www.birchlogic.com/contact', '_blank')}
+                onClick={() => navigate('/contact')}
               >
-                <span className="font-semibold">Contact me</span>
+                <span className="font-semibold">Contact us</span>
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
               

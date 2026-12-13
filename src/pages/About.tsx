@@ -8,7 +8,7 @@ import CtaSection from '../components/about/CtaSection';
 
 const About: React.FC = () => {
   return (
-    <div className="relative min-h-screen bg-[#1C1C1C] text-white">
+    <div className="relative min-h-svh bg-[#1C1C1C] text-white">
       <HeroSection />
       <ImpactSection />
       <IkigaiSection />

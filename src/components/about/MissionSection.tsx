@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import whereheaded from '../../assets/whereheaded.svg';
+import whereheaded from '../../assets/whereheaded.webp';
 
 const MissionSection: React.FC = () => {
   return (

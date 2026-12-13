@@ -1,21 +1,29 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SplitType from 'split-type';
-import Image1 from '../assets/image1.svg';
-import Image2 from '../assets/image2.svg';
-import Image3 from '../assets/image3.svg';
-import Image4 from '../assets/image4.svg';
-import Image5 from '../assets/image5.svg';
+import Image1 from '../assets/image1.webp';
+import Image2 from '../assets/image2.webp';
+import Image3 from '../assets/image3.webp';
+import Image4 from '../assets/image4.webp';
+import Image5 from '../assets/image5.webp';
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
 const ThirdCard: React.FC = () => {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
+    let titleText: SplitType | undefined;
+    let descText: SplitType | undefined;
+    // Scope triggers to this component so cleanup doesn't kill other sections' triggers
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = gsap.context(() => {
+    if (!reduceMotion) {
     // Stagger animation for the first section text
-    const titleText = new SplitType(".stagger-title", { types: "words" });
-    const descText = new SplitType(".stagger-description", { types: "words" });
+    titleText = new SplitType(".stagger-title", { types: "words" });
+    descText = new SplitType(".stagger-description", { types: "words" });
 
     // Animate title text
     if (titleText.words) {
@@ -64,46 +72,53 @@ const ThirdCard: React.FC = () => {
       );
     }
 
-    // Select only the animated sections (starting from third section)
-    const sections = gsap.utils.toArray('.animated-section') as Element[];
-    
-    sections.forEach(section => {
-      gsap.to(
-        section,
-        {
-          scrollTrigger: {
-            trigger: section,
-            scrub: 1,
-            start: "top top",
-            end: "bottom top",
-            pin: true,
-            pinSpacing: false
-          }
-        }
-      );
-    });
+    }
 
-    // Cleanup function to kill ScrollTriggers on unmount
+    // Select only the animated sections (starting from third section)
+    const sections = gsap.utils.toArray<HTMLElement>('.animated-section');
+    const panels = gsap.utils.toArray<HTMLElement>(':scope > section', wrapperRef.current).slice(1);
+
+    const mm = gsap.matchMedia();
+    // Desktop: the panels pin and stack. A plain ScrollTrigger pin (no empty scrubbed tween) keeps it light.
+    mm.add('(min-width: 1024px)', () => {
+      sections.forEach((section) => {
+        ScrollTrigger.create({ trigger: section, start: 'top top', end: 'bottom top', pin: true, pinSpacing: false, anticipatePin: 1 });
+      });
+    });
+    // Each panel's content rises into place as the panel arrives (transform and opacity only, no scaling)
+    if (!reduceMotion) {
+      panels.forEach((panel) => {
+        const content = panel.querySelector<HTMLElement>('.max-w-6xl');
+        if (!content) return;
+        gsap.fromTo(content,
+          { y: 48, opacity: 0.2 },
+          { y: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: panel, start: 'top 92%', end: 'top 35%', scrub: 0.6 } }
+        );
+      });
+    }
+
+    }, wrapperRef);
+
     return () => {
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-      if (titleText) titleText.revert();
-      if (descText) descText.revert();
+      ctx.revert();
+      titleText?.revert();
+      descText?.revert();
     };
   }, []);
 
   return (
-    <div className='cards-wrapper' style={{
+    <div ref={wrapperRef} className='cards-wrapper' style={{
       backgroundColor: "#808080"
     }}>
         {/* First section */}
         <section className="">
-         <div className="flex h-[400px] items-center justify-between bg-[#1C1C1C] border-t border-gray-600 shadow-md px-4">
-           <div className="mx-auto w-full p-24">
+         <div className="flex min-h-[400px] items-center justify-between bg-[#1C1C1C] border-t border-gray-600 shadow-md px-4">
+           <div className="mx-auto w-full px-2 py-16 sm:p-16 lg:p-24">
              <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16">
                {/* Left Section */}
                <div className="flex-1 flex flex-col justify-center">
                  <div className="stagger-title text-white text-center lg:text-left" style={{ 
-                   fontFamily: 'Clash Grotesk, sans-serif', 
+                   fontFamily: 'Clash Grotesk', 
                    fontWeight: 500, 
                    lineHeight: '140%', 
                    letterSpacing: '0%' 
@@ -117,7 +132,7 @@ const ThirdCard: React.FC = () => {
                {/* Right Section */}
                <div className="flex-1 flex flex-col justify-center lg:pl-8">
                  <p className="stagger-description text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed">
-                   Sustain IT is built for CIOs, IT architects, sustainability leaders, and cloud teams who want to do more than guess.
+                   SustainIT is built for CIOs, IT architects, sustainability leaders, and cloud teams who want to do more than guess.
                  </p>
                </div>
              </div>
@@ -126,12 +141,12 @@ const ThirdCard: React.FC = () => {
        </section>
 
       <section className="animated-section">
-        <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
+        <div className="flex min-h-svh lg:h-svh items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4 py-20 lg:py-0">
           <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center">
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0">
               {/* Left Side - Image */}
               <div className="flex justify-center lg:justify-end">
-                <img src={Image1} alt="Unified IT Emissions Dashboard" className="w-40 lg:w-full max-w-2xl" />
+                <img loading="lazy" decoding="async" src={Image1} alt="Unified IT visibility dashboard" className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
               </div>
               
               {/* Right Side - Content */}
@@ -154,7 +169,7 @@ const ThirdCard: React.FC = () => {
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  SustainIT pulls live telemetry from cloud, data-centres, SaaS, endpoints, and more into a single interface. The result is a crisp, always-current picture of your digital estate’s cost, carbon, and compliance.                </p>
+                  SustainIT pulls live telemetry from cloud, data centres, SaaS, endpoints, and more into a single interface. The result is a crisp, always-current picture of your digital estate’s cost, carbon, and compliance.                </p>
               </div>
             </div>
           </div>
@@ -163,12 +178,12 @@ const ThirdCard: React.FC = () => {
 
       {/* Third section - stacking starts here */}
       <section className="animated-section">
-        <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
+        <div className="flex min-h-svh lg:h-svh items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4 py-20 lg:py-0">
           <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center">
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0">
               {/* Left Side - Image */}
               <div className="flex justify-center lg:justify-end">
-                <img src={Image2} alt="Data-Driven Baselines" className="w-40 lg:w-full max-w-2xl" />
+                <img loading="lazy" decoding="async" src={Image2} alt="Intelligence layer building emission baselines" className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
               </div>
               
               {/* Right Side - Content */}
@@ -185,14 +200,14 @@ const ThirdCard: React.FC = () => {
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                Your entire IT operations, finally in one view.</p>
+                  Where raw telemetry becomes a baseline you can measure against.</p>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-md lg:text-lg leading-relaxed" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  SustainIT pulls live telemetry from cloud, data-centres, SaaS, endpoints, and more into a single interface. The result is a crisp, always-current picture of your digital estate’s cost, carbon, and compliance. The intelligence layer is where we make sense of the data.
+                  The intelligence layer turns usage into energy and energy into emissions, using the emission factor of the grid each workload actually runs on, and builds a baseline per service and per region. That baseline shows you where the carbon is concentrated, and it is what every later saving gets measured against.
                 </p>
               </div>
             </div>
@@ -202,12 +217,12 @@ const ThirdCard: React.FC = () => {
 
       {/* Fourth section */}
       <section className="animated-section">
-        <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
+        <div className="flex min-h-svh lg:h-svh items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4 py-20 lg:py-0">
           <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center">
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0">
               {/* Left Side - Image */}
               <div className="flex justify-center lg:justify-end">
-                <img src={Image3} alt="Automated Compliance Insights" className="w-40 lg:w-full max-w-2xl" />
+                <img loading="lazy" decoding="async" src={Image3} alt="Audit trail for every metric" className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
               </div>
               
               {/* Right Side - Content */}
@@ -241,12 +256,12 @@ const ThirdCard: React.FC = () => {
 
       {/* Fifth section */}
       <section className="animated-section">
-        <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
+        <div className="flex min-h-svh lg:h-svh items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4 py-20 lg:py-0">
           <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center">
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0">
               {/* Left Side - Image */}
               <div className="flex justify-center lg:justify-end">
-                <img src={Image4} alt="Track Progress Toward Net-Zero" className="w-40 lg:w-full max-w-2xl" />
+                <img loading="lazy" decoding="async" src={Image4} alt="Recommendation engine playbooks" className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
               </div>
               
               {/* Right Side - Content */}
@@ -263,7 +278,7 @@ const ThirdCard: React.FC = () => {
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  From insight to action, built-in Playbooks.
+                  From insight to action, with built-in playbooks.
                 </p>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-md lg:text-lg leading-relaxed" style={{ 
                   fontFamily: 'Manrope', 
@@ -279,14 +294,14 @@ const ThirdCard: React.FC = () => {
         </div>
       </section>
 
-      {/* Sixth section */}
-      <section className="animated-section">
-        <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
+      {/* ESG section (not pinned). `relative` puts it above the fixed-position pinned panel so it scrolls over it */}
+      <section className="relative">
+        <div className="flex min-h-svh lg:h-svh items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4 py-20 lg:py-0">
           <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center">
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0">
               {/* Left Side - Image */}
               <div className="flex justify-center lg:justify-end">
-                <img src={Image5} alt="Compliance That Writes Itself" className="w-40 lg:w-full max-w-2xl" />
+                <img loading="lazy" decoding="async" src={Image5} alt="IT carbon data flowing into ESG frameworks" className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
               </div>
               
               {/* Right Side - Content */}
@@ -296,7 +311,7 @@ const ThirdCard: React.FC = () => {
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
-                }}>Fits seamlessly into your broader ESG Goals</h1>
+                }}>Fits into your broader ESG goals</h1>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed mb-6" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
@@ -311,47 +326,7 @@ const ThirdCard: React.FC = () => {
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  SustainIT feeds verified IT-carbon data straight into the tools and frameworks you already use, CDP, GRI, CSRD portals, investor dashboards, even your in-house net-zero platform, without extra mapping or file wrangling. One API, one data model, countless downstream reports kept in sync.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Sixth section */}
-      <section className="">
-        <div className="flex h-screen items-center justify-center bg-[#1C1C1C] border-t border-gray-600 shadow-sm px-4">
-          <div className="max-w-6xl mx-auto w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center">
-              {/* Left Side - Image */}
-              <div className="flex justify-center lg:justify-end">
-                <img src={Image5} alt="Compliance That Writes Itself" className="w-40 lg:w-full max-w-2xl" />
-              </div>
-              
-              {/* Right Side - Content */}
-              <div className="flex-1 flex flex-col justify-center lg:pl-8">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center lg:text-left" style={{ 
-                  fontFamily: 'Clash Grotesk', 
-                  fontWeight: 500, 
-                  lineHeight: '140%', 
-                  letterSpacing: '0%' 
-                }}>Fits seamlessly into your broader ESG Goals</h1>
-                <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed mb-6" style={{ 
-                  fontFamily: 'Manrope', 
-                  fontWeight: 500, 
-                  lineHeight: '140%', 
-                  letterSpacing: '0%' 
-                }}>
-                  IT progress, framed by your enterprise targets.
-                </p>
-                <p className="text-gray-400 text-center lg:text-left text-base sm:text-md lg:text-lg leading-relaxed" style={{ 
-                  fontFamily: 'Manrope', 
-                  fontWeight: 500, 
-                  lineHeight: '140%', 
-                  letterSpacing: '0%' 
-                }}>
-                  SustainIT feeds verified IT-carbon data straight into the tools and frameworks you already use, CDP, GRI, CSRD portals, investor dashboards, even your in-house net-zero platform, without extra mapping or file wrangling. One API, one data model, countless downstream reports kept in sync.
+                  SustainIT feeds verified IT-carbon data straight into the tools and frameworks you already use (CDP, GRI, CSRD portals, investor dashboards, even your in-house net-zero platform) without extra mapping or file wrangling. One API and one data model keep every downstream report in sync.
                 </p>
               </div>
             </div>
@@ -360,18 +335,17 @@ const ThirdCard: React.FC = () => {
       </section>
 
       {/* Final section */}
-      <section className="">
-         <div className="flex h-[500px] items-center justify-center bg-[#1C1C1C] shadow-sm px-4">
-           <div className="mx-auto w-full p-24 items-center justify-center flex flex-col gap-2">
-                <h1 className="text-6xl text-center" style={{ 
+      <section className="relative">
+         <div className="flex min-h-[500px] items-center justify-center bg-[#1C1C1C] shadow-sm px-4">
+           <div className="mx-auto w-full px-2 py-16 sm:p-16 lg:p-24 items-center justify-center flex flex-col gap-2">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl text-center" style={{ 
                    fontFamily: 'Clash Grotesk', 
                    fontWeight: 600, 
                    lineHeight: '140%', 
                    letterSpacing: '0%' 
                  }}>
-                   <span className="text-white" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '140%', letterSpacing: '0%' }}>" No fluff. </span>
-                   <span className="text-[#28A462]">No greenwashing </span>
-                   <span className="text-white">"</span>
+                   <span className="text-white" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '140%', letterSpacing: '0%' }}>No fluff. </span>
+                   <span className="text-[#28A462]">No greenwashing.</span>
                 </h1>
                 <p className="text-white text-center text-base sm:text-lg lg:text-xl leading-relaxed" style={{ 
                    fontFamily: 'Manrope', 
