@@ -4,6 +4,7 @@ import SourcesFanIn from '../components/platform/SourcesFanIn';
 import PlanTo2030 from '../components/platform/PlanTo2030';
 import WorkloadMatrix from '../components/platform/WorkloadMatrix';
 import Thread from '../components/platform/thread/Thread';
+import Method from '../components/platform/Method';
 import { scrollToElement } from '../lib/smoothScroll';
 
 const display = { fontFamily: 'Clash Grotesk, sans-serif' };
@@ -39,13 +40,15 @@ const Platform: React.FC = () => {
             </h1>
           </div>
           <p className="text-[17px] leading-relaxed text-[#595959] max-w-xl">
-            Your IT carbon is spread across cloud bills, purchase orders, device telemetry, vendor invoices and ad platforms, and in most companies someone stitches it together in a spreadsheet once a year. SustainIT reads these systems directly, so the number moves when they do. Where a system has no export, we take the spreadsheet and mark the line as such.
+            Every large company now has an IT carbon number, but the numbers aren't reconciled, they can't be defended and they rarely lead to action. More than 35 live connectors read your cloud bills, purchase orders, device telemetry, vendor invoices and AI usage directly, and CSV or API ingestion covers the rest, each on its own refresh schedule.
           </p>
         </motion.div>
         <div className="mt-16 sm:mt-20">
           <SourcesFanIn />
         </div>
       </section>
+
+      <Method />
 
       {/* scenario planner */}
       <section ref={plannerRef} id="planner" className="bg-[#F7F7F8]">
@@ -119,7 +122,7 @@ const Platform: React.FC = () => {
           </h2>
           <button
             type="button"
-            onClick={() => window.open('https://www.birchlogic.com/request-demo', '_blank')}
+            onClick={() => window.open('https://www.birchlogic.com/contact', '_blank')}
             className="self-start md:self-auto rounded-full bg-[#28A462] hover:bg-[#228B54] text-white font-semibold px-7 py-3.5 transition-colors"
           >
             Book Demo

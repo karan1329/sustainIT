@@ -83,7 +83,7 @@ const Navigation: React.FC = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.6 }}
               onClick={() => {
-                window.open('https://www.birchlogic.com/request-demo', '_blank');
+                window.open('https://www.birchlogic.com/contact', '_blank');
               }}
             >
               Book Demo
@@ -128,7 +128,7 @@ const Navigation: React.FC = () => {
               <button 
                 className={`w-full ${light ? 'bg-[#1C1C1C] text-white hover:bg-black' : 'bg-white text-gray-900 hover:bg-gray-100'} px-6 py-3 2xl:px-8 2xl:py-4 rounded-full font-semibold text-base 2xl:text-lg transition-colors`}
                 onClick={() => {
-                  window.open('https://www.birchlogic.com/request-demo', '_blank');
+                  window.open('https://www.birchlogic.com/contact', '_blank');
                   setIsOpen(false);
                 }}
               >

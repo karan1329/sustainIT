@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import analysisCard from '../assets/analysis_card.svg';
+import analysisCard from '../assets/product/savings.webp';
 
 // Stable animation targets: a fresh object every render would restart the pulse on each counter tick
 const pulse = { scale: [1, 1.05, 1] };
@@ -73,9 +73,9 @@ const FouthCard: React.FC = () => {
   });
 
   // Counter hooks for each number with staggered delays
-  const count120 = useCounter(120, 2500, inView, 200);  // Start first
-  const count25 = useCounter(25, 2500, inView, 600);    // Start after 600ms
-  const count45 = useCounter(45, 2500, inView, 1000);   // Start after 1000ms
+  const count120 = useCounter(5700, 2500, inView, 200);  // Start first
+  const count25 = useCounter(40, 2500, inView, 600);    // Start after 600ms
+  const count45 = useCounter(350, 2500, inView, 1000);   // Start after 1000ms
 
   return (
     <motion.section
@@ -91,8 +91,8 @@ const FouthCard: React.FC = () => {
           <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-medium text-gray-900 leading-tight px-2 sm:px-4" style={{ 
             fontFamily: 'Clash Grotesk'
           }}>
-            With SustainIT, enterprises are moving from<br className="hidden sm:block" />
-            passive awareness to active decarbonization.
+            With SustainIT, enterprises are moving from <br className="hidden sm:block" />
+            passive awareness to active decarbonisation.
           </h1>
         </div>
 
@@ -114,26 +114,26 @@ const FouthCard: React.FC = () => {
                     animate={count120 > 0 ? pulse : rest}
                     transition={{ duration: 0.3 }}
                   >
-                    {count120} tons
+                    {count120.toLocaleString('en-US')} t
                   </motion.h2>
-                  <p className="text-lg sm:text-xl font-semibold text-green-600 mb-3 sm:mb-4">Carbon reduced</p>
+                  <p className="text-lg sm:text-xl font-semibold text-green-600 mb-3 sm:mb-4">Carbon made visible</p>
                 </div>
                 <p className="text-[#95959D] leading-relaxed text-sm">
-                  <span className="text-base sm:text-lg text-[#1C1C1C]" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '120%', letterSpacing: '0%' }}>SustainIT traces every reduction</span><br />
-                  back to the change that caused it, so the number<br className="hidden sm:block" />
-                  holds up when an auditor asks.
+                  <span className="text-base sm:text-lg text-[#1C1C1C]" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '120%', letterSpacing: '0%' }}>A year, across four client estates</span><br />
+                  devices, cloud, GPUs and IT vendors, <br className="hidden sm:block" />
+                  measured in one inventory for each.
                 </p>
               </div>
             </div>
 
             {/* Mobile Image - Below text */}
             <div className="block lg:hidden mt-6 -mr-6 sm:-mr-8 -mb-6 sm:-mb-8">
-              <img src={analysisCard} alt="SustainIT emissions analysis card" className="w-full h-auto object-contain object-right"/>
+              <img src={analysisCard} alt="SustainIT recommendations screen with open carbon and cost savings" className="w-full h-auto object-contain object-right"/>
             </div>
 
             {/* Desktop Image - Absolute positioned at bottom right */}
-            <div className="hidden lg:block absolute bottom-0 right-0 w-32 sm:w-40 md:w-48 lg:w-auto">
-              <img src={analysisCard} alt="SustainIT emissions analysis card" className="w-full h-full object-contain"/>
+            <div className="hidden lg:block absolute bottom-0 right-0 w-32 sm:w-40 md:w-48 lg:w-[394px]">
+              <img src={analysisCard} alt="SustainIT recommendations screen with open carbon and cost savings" className="w-full h-full object-contain"/>
             </div>
           </motion.div>
 
@@ -145,9 +145,8 @@ const FouthCard: React.FC = () => {
             className="bg-gray-900 rounded-xl sm:rounded-2xl lg:rounded-3xl p-6 sm:p-8 text-white shadow-lg"
           >
             <div className="mb-4 sm:mb-6">
-              <h3 className="text-xl sm:text-2xl md:text-3xl font-medium mb-3 sm:mb-4">Cut cloud emissions</h3>
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-medium mb-3 sm:mb-4">Savings identified</h3>
               <div className="flex items-baseline">
-                <span className="text-base sm:text-lg text-gray-300 mr-2">up to</span>
                 <motion.span 
                   className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold"
                   animate={count25 > 0 ? pulse : rest}
@@ -158,9 +157,9 @@ const FouthCard: React.FC = () => {
               </div>
             </div>
             <div className="mt-6 sm:mt-8">
-              <h4 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Real results, real reductions</h4>
+              <h4 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Of the carbon we measured</h4>
               <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                Most of it comes from unglamorous work like rightsizing idle instances and moving batch jobs to cleaner regions, not from buying new tools.
+                Came with a net saving opportunity, about 2,300 tCO2e a year. Most of it is unglamorous work like keeping laptops longer, right-sizing cloud and AI models, and questioning high-footprint vendors.
               </p>
             </div>
           </motion.div>
@@ -177,8 +176,8 @@ const FouthCard: React.FC = () => {
           <div className="block lg:hidden space-y-6">
             {/* Sustainability Impact Title */}
             <div className="text-center" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '120%', letterSpacing: '0%' }}>
-              <h3 className="text-lg sm:text-xl md:text-2xl font-medium">Sustainability impact</h3>
-              <p className="text-xl sm:text-2xl">up to</p>
+              <h3 className="text-lg sm:text-xl md:text-2xl font-medium">Net cost savings</h3>
+              <p className="text-xl sm:text-2xl">found, a year</p>
             </div>
             
             {/* 45% - Center */}
@@ -188,7 +187,7 @@ const FouthCard: React.FC = () => {
                 animate={count45 > 0 ? pulse : rest}
                 transition={{ duration: 0.3 }}
               >
-                {count45}%
+                ${count45}k
               </motion.span>
             </div>
             
@@ -207,8 +206,8 @@ const FouthCard: React.FC = () => {
           <div className="hidden lg:flex items-center justify-between">
             {/* Left Side - Sustainability Impact */}
             <div className="flex-shrink-0 self-end" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '120%', letterSpacing: '0%' }}>
-              <h3 className="text-lg md:text-2xl font-medium">Sustainability impact</h3>
-              <p className="leading-relaxed text-2xl text-right">up to</p>
+              <h3 className="text-lg md:text-2xl font-medium">Net cost savings</h3>
+              <p className="leading-relaxed text-2xl text-right">found, a year</p>
             </div>
             
             {/* Center - 45% */}
@@ -219,7 +218,7 @@ const FouthCard: React.FC = () => {
                   animate={count45 > 0 ? pulse : rest}
                   transition={{ duration: 0.3 }}
                 >
-                  {count45}%
+                  ${count45}k
                 </motion.span>
               </div>
             </div>
@@ -233,6 +232,9 @@ const FouthCard: React.FC = () => {
             </div>
           </div>
         </motion.div>
+        <p className="mt-10 text-center text-xs text-[#95959D]">
+          Carbon and savings opportunities identified across four client engagements, in US dollars and tonnes of CO2e a year. Opportunities, not reductions already made.
+        </p>
       </div>
     </motion.section>
   );

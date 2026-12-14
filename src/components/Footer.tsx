@@ -97,16 +97,6 @@ export default function Footer() {
                 <span className="font-semibold">Contact us</span>
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
-              
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="flex items-center space-x-2 text-white hover:text-gray-300 transition-colors duration-200"
-                onClick={() => window.open('https://www.birchlogic.com/products/sustainit', '_blank')}
-              >
-                <span className="font-semibold">Resources</span>
-                <ArrowRight className="w-4 h-4" />
-              </motion.button>
             </div>
           </motion.div>
         </div>

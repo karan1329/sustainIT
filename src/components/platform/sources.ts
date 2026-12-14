@@ -21,12 +21,12 @@ export type SourcePill = [string | null, string, boolean?];
 // One row per strand, the most-used system first (it sits nearest SustainIT)
 export const SOURCE_ROWS: { strand: string; pills: SourcePill[] }[] = [
   { strand: 'Public cloud', pills: [['aws', 'AWS', true], ['azure', 'Microsoft Azure'], ['gcp', 'Google Cloud'], ['oracle', 'Oracle Cloud', true], [null, 'FOCUS exports']] },
-  { strand: 'Data centres and colo', pills: [['schneider', 'EcoStruxure IT'], [null, 'Sunbird DCIM'], ['vmware', 'VMware', true], ['netapp', 'NetApp'], ['nvidia', 'NVIDIA', true]] },
+  { strand: 'Data centres and colo', pills: [['schneider', 'EcoStruxure IT'], [null, 'Sunbird DCIM'], ['vmware', 'VMware', true], ['netapp', 'NetApp'], ['nvidia', 'NVIDIA', true], [null, 'Colo power invoices']] },
   { strand: 'Network and CDN', pills: [['cloudflare', 'Cloudflare'], ['akamai', 'Akamai', true], ['cisco', 'Cisco'], ['fastly', 'Fastly'], [null, 'Carrier invoices']] },
-  { strand: 'Endpoints and workplace', pills: [['microsoft', 'Microsoft Intune'], [null, 'Jamf'], ['apple', 'Apple Business'], [null, 'DEX telemetry'], [null, 'Office meters']] },
+  { strand: 'Endpoints and workplace', pills: [['microsoft', 'Microsoft Intune'], [null, 'Jamf Pro'], ['apple', 'Apple Business Manager'], [null, 'DEX telemetry'], [null, 'Office meters']] },
   { strand: 'IT hardware purchases', pills: [['dell', 'Dell'], ['hp', 'HP'], [null, 'Lenovo'], [null, 'Coupa'], ['sap', 'SAP Ariba'], [null, 'ITAD certificates']] },
-  { strand: 'IT vendors and services', pills: [[null, 'ServiceNow'], ['sap', 'SAP S/4HANA'], ['ibm', 'IBM', true], [null, 'CDP'], [null, 'PACT network'], ['googlesheets', 'Supplier spreadsheets']] },
+  { strand: 'IT vendors and services', pills: [[null, 'ServiceNow'], ['sap', 'SAP S/4HANA'], ['ibm', 'IBM Envizi'], [null, 'CDP'], [null, 'PACT network'], ['googlesheets', 'Supplier spreadsheets'], [null, 'Procurement export']] },
   { strand: 'SaaS and business apps', pills: [['okta', 'Okta'], ['microsoft', 'Entra ID'], ['slack', 'Slack'], ['atlassian', 'Atlassian'], ['zoom', 'Zoom'], [null, 'Salesforce'], ['github', 'GitHub']] },
-  { strand: 'AI and LLM usage', pills: [['openai', 'OpenAI'], ['anthropic', 'Anthropic'], ['bedrock', 'Amazon Bedrock'], ['gemini', 'Google Gemini'], ['azure', 'Azure OpenAI']] },
+  { strand: 'AI and LLM usage', pills: [['openai', 'OpenAI'], ['anthropic', 'Anthropic'], ['bedrock', 'Amazon Bedrock'], ['gemini', 'Google Gemini'], ['azure', 'Azure OpenAI'], ['bedrock', 'Amazon SageMaker'], ['azure', 'Azure Machine Learning']] },
   { strand: 'Marketing and ad tech', pills: [['googleads', 'Google Ads'], ['meta', 'Meta'], ['dv360', 'DV360'], [null, 'The Trade Desk'], ['linkedin', 'LinkedIn'], ['tiktok', 'TikTok']] },
 ];

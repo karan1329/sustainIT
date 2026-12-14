@@ -73,7 +73,7 @@ const MissionSection: React.FC = () => {
             <p className="text-xl text-white">
               Birchlogic is proud to have founded India's first
               Sustainable IT Centre of Excellence, in collaboration with
-              the Green Computing Foundation.
+              the Green Computing Foundation. We are also an organisational member of Boavizta, whose open component model we build on.
             </p>
 
             <p className="text-xl text-white">

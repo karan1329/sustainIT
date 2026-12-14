@@ -2,11 +2,11 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SplitType from 'split-type';
-import Image1 from '../assets/image1.webp';
-import Image2 from '../assets/image2.webp';
-import Image3 from '../assets/image3.webp';
-import Image4 from '../assets/image4.webp';
-import Image5 from '../assets/image5.webp';
+import Image1 from '../assets/product/visibility.webp';
+import Image2 from '../assets/product/baseline.webp';
+import Image3 from '../assets/product/audit.webp';
+import Image4 from '../assets/product/recommendations.webp';
+import Image5 from '../assets/product/targets.webp';
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
@@ -162,14 +162,14 @@ const ThirdCard: React.FC = () => {
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
-                }}>Your entire IT operations, finally in one view.</p>
+                }}>One view, so the board, IT and finance read the same figure.</p>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-md lg:text-lg leading-relaxed" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  SustainIT pulls live telemetry from cloud, data centres, SaaS, endpoints, and more into a single interface. The result is a crisp, always-current picture of your digital estate’s cost, carbon, and compliance.                </p>
+                  Cloud, data centres, endpoints, IT vendors, business applications and AI sit side by side, with trends and variance at each source's own refresh rate. More than 35 live connectors bring the data in, and CSV or API ingestion covers the rest.</p>
               </div>
             </div>
           </div>
@@ -193,21 +193,21 @@ const ThirdCard: React.FC = () => {
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
-                }}>Intelligence Layer</h1>
+                }}>Start with the data you have</h1>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed mb-6" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  Where raw telemetry becomes a baseline you can measure against.</p>
+                  Each device, server and service is measured at the best level its data allows.</p>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-md lg:text-lg leading-relaxed" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  The intelligence layer turns usage into energy and energy into emissions, using the emission factor of the grid each workload actually runs on, and builds a baseline per service and per region. That baseline shows you where the carbon is concentrated, and it is what every later saving gets measured against.
+                  That runs from live telemetry down to spend, in five grades from F1 to F5, and the grade sets the uncertainty on the number. Where a manufacturer has published a footprint we use it, and where it hasn't we model it with Boavizta's open component model and keep the range.
                 </p>
               </div>
             </div>
@@ -239,14 +239,14 @@ const ThirdCard: React.FC = () => {
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  A click-through audit trail for every metric.</p>
+                  Each figure keeps its source, method and confidence score.</p>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-md lg:text-lg leading-relaxed" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  Each number in SustainIT carries its source file, emission factor, and calculation notes with it. When a regulator, investor, or internal auditor asks “how did you get this figure?” you open the panel and show the path. Plain, transparent, defensible.
+                  GreenThread lineage links carbon across workloads, devices, applications and vendors, back to the source row. When a regulator, investor or auditor asks how you got a figure, you open it and show them.
                 </p>
               </div>
             </div>
@@ -278,7 +278,7 @@ const ThirdCard: React.FC = () => {
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  From insight to action, with built-in playbooks.
+                  Open actions ranked by carbon saved, effort and money.
                 </p>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-md lg:text-lg leading-relaxed" style={{ 
                   fontFamily: 'Manrope', 
@@ -286,7 +286,7 @@ const ThirdCard: React.FC = () => {
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  We don’t stop at reporting. We deliver actionable guidance, whether it’s resizing a workload, shifting to greener infra, or fixing over-provisioning. The platform becomes a to-do list you can trust, not another dashboard to admire.
+                  A library of 24 tested rules does the ranking, the quick wins stand out on an impact against effort chart, and each action is followed until the saving shows up in your numbers.
                 </p>
               </div>
             </div>
@@ -326,7 +326,7 @@ const ThirdCard: React.FC = () => {
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  SustainIT feeds verified IT-carbon data straight into the tools and frameworks you already use (CDP, GRI, CSRD portals, investor dashboards, even your in-house net-zero platform) without extra mapping or file wrangling. One API and one data model keep every downstream report in sync.
+                  Each figure is filed against the line it feeds, whether that is BRSR Core, CSRD and ESRS, IFRS S2, CDP or GRI, with progress tracked against your SBTi target and an evidence pack for the auditor. You pick a compliance profile at the start and the frameworks follow from it.
                 </p>
               </div>
             </div>

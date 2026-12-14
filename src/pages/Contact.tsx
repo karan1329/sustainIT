@@ -103,7 +103,7 @@ const Contact: React.FC = () => {
               fontWeight: 500
             }}
           >
-            Have questions about our solutions? We're here to help you build a more sustainable future.
+            Have questions about our solutions? We're here to help you build a more sustainable future. You can also write to <a href="mailto:hi@birchlogic.com" className="text-[#28A462] underline underline-offset-4">hi@birchlogic.com</a>.
           </motion.p>
         </div>
 

@@ -17,7 +17,7 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
           cloud to endpoints to AI models) with remediation you can act on:
         </p>
         <ul className="list-disc pl-6 my-3 space-y-1">
-          <li>Optimize idle workloads</li>
+          <li>Optimise idle workloads</li>
           <li>Quantify AI efficiency (e.g. CO₂e per 1,000 inferences)</li>
           <li>Reduce both cloud cost and carbon impact</li>
           <li>Align with standards like GHG Protocol, CSRD, and ISO 14064</li>
@@ -28,6 +28,16 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         </p>
       </>
     ),
+  },
+  {
+    question: "We already get cloud carbon for free. What do you count that our FinOps tool doesn't?",
+    answer:
+      "The hardware you own, your suppliers' footprints and your AI use. We take in the cloud providers' numbers and add what they leave out.",
+  },
+  {
+    question: 'How accurate is the number?',
+    answer:
+      'It depends on the data you hold, and we say so on every figure. Direct device telemetry carries about ±5%, a calibrated software model ±27%, test-bench profiles ±40% and category averages ±64%. A spend-based estimate can be out by as much as nine times, so we use it last.',
   },
   {
     question: 'Is SustainIT just for ESG teams?',
@@ -72,9 +82,7 @@ const Pricing: React.FC = () => {
               fontWeight: 500
             }}
           >
-            Let's Build a 
-            <br />
-            Sustainable Future Together
+            Start on your own estate
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -86,7 +94,7 @@ const Pricing: React.FC = () => {
               fontWeight: 500
             }}
           >
-            We believe in tailoring our solutions to your unique needs. Our pricing is customized based on your organization's size, requirements, and sustainability goals.
+            We begin with a baseline of your own IT estate, delivered with your team. Pricing then depends on your organisation's size, requirements and goals.
           </motion.p>
         </div>
 

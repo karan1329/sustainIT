@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import Feature1 from '../assets/feature1.webp';
-import Feature2 from '../assets/feature2.webp';
-import Feature3 from '../assets/feature3.webp';
-import Feature4 from '../assets/feature4.webp';
-import Feature5 from '../assets/feature5.webp';
-import Feature6 from '../assets/feature6.webp';
+import Feature1 from '../assets/product/sku.webp';
+import Feature2 from '../assets/product/reports.webp';
+import Feature3 from '../assets/product/whatif.webp';
+import Feature4 from '../assets/product/connectors.webp';
+import Feature5 from '../assets/product/ai.webp';
+import Feature6 from '../assets/product/lineage.webp';
 
 
 export default function FifthCard() {
@@ -41,7 +41,7 @@ export default function FifthCard() {
           <div className="rounded-3xl bg-[#161716] lg:col-span-2">
             <div className="mb-4">
               <div>
-                <img loading="lazy" decoding="async" src={Feature1} alt="Custom SKU builder" className="h-60 w-full object-fill" />
+                <img loading="lazy" decoding="async" src={Feature1} alt="Custom SKU builder" className="h-60 w-full object-cover object-top" />
               </div>
             </div>
             <h4 className="text-md font-bold mb-3 text-white pl-4 pr-4" style={{
@@ -50,7 +50,7 @@ export default function FifthCard() {
               lineHeight: '120%',
               letterSpacing: '0%'
             }}>Custom SKU Builder</h4>
-            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">SustainIT’s composite SKU builder lets you model emissions for unusual hardware, such as specialized LTE/5G edge gateway modules.</p>
+            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Manufacturer footprints where they exist and Boavizta's open component model where they don't, with the range kept. It handles the odd things too, like a depot vending machine.</p>
           </div>
 
           {/* Card 2 - Real-time Monitoring */}
@@ -66,7 +66,7 @@ export default function FifthCard() {
               lineHeight: '120%',
               letterSpacing: '0%'
             }}>Instant Exports</h4>
-            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Generate internal reports or stakeholder presentations, each with the metrics your compliance reporting needs.</p>
+            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Board pack, monthly IT carbon report, BRSR annex and CSRD datapoints, each laid out for the person who reads it.</p>
           </div>
 
           {/* Card 3 - Cost Optimization */}
@@ -82,25 +82,25 @@ export default function FifthCard() {
               lineHeight: '120%',
               letterSpacing: '0%'
             }}>What-if Scenarios</h4>
-            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Test options like moving AI workloads to a greener region or switching vendors, and see the carbon and cost impact before you commit.</p>
+            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Test a plan before committing to it, such as moving workloads to a cleaner region or keeping laptops a year longer, and see whether it reaches the target.</p>
           </div>
 
           {/* Card 4 - Compliance Reporting */}
           <div className="rounded-3xl bg-[#161716]">
             <div className="mb-4 flex items-center justify-center">
               <div>
-                <img loading="lazy" decoding="async" src={Feature4} alt="Encryption and data residency controls" className=" w-auto" />
+                <img loading="lazy" decoding="async" src={Feature4} alt="Integrations and connectors screen" className=" w-auto" />
               </div>
               </div>
-              <h4 className="text-md font-bold mb-3 text-white pl-4 pr-4">Encryption and Data Residency Controls</h4>
-            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">AES-256 encryption and data residency support GDPR, CCPA, and industry compliance requirements.</p>
+              <h4 className="text-md font-bold mb-3 text-white pl-4 pr-4">35+ Live Connectors</h4>
+            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">AWS connects through a cross-account role, Intune through admin consent, and anything without an API comes in as a file. Access is read-only.</p>
           </div>
 
           {/* Card 5 - Cloud Integration */}
           <div className="rounded-3xl bg-[#161716]">
             <div className="mb-4 flex items-center justify-center">
               <div>
-                <img loading="lazy" decoding="async" src={Feature5} alt="Role-based access control" className=" w-auto" />
+                <img loading="lazy" decoding="async" src={Feature5} alt="AI systems screen" className=" w-auto" />
               </div>
             </div>
             <h4 className="text-md font-bold mb-3 text-white pl-4 pr-4" style={{
@@ -108,15 +108,15 @@ export default function FifthCard() {
               fontWeight: 500,
               lineHeight: '120%',
               letterSpacing: '0%'
-            }}>Role-Based Access Control (RBAC)</h4>
-            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Granular permissions mean each team sees only the data it needs.</p>
+            }}>AI, Counted Properly</h4>
+            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Tokens, cost and carbon by model and provider, plus what token metering misses, like idle GPUs and the hardware underneath.</p>
           </div>
 
           {/* Card 6 - AI-Powered Insights */}
           <div className="rounded-3xl bg-[#161716] lg:col-span-2">
             <div className="mb-4">
               <div>
-                <img loading="lazy" decoding="async" src={Feature6} alt="Data auditability" className="h-60 w-full object-fill" />
+                <img loading="lazy" decoding="async" src={Feature6} alt="Data auditability" className="h-60 w-full object-cover object-top" />
               </div>
             </div>
             <h4 className="text-md font-bold mb-3 text-white pl-4 pr-4" style={{
@@ -124,8 +124,8 @@ export default function FifthCard() {
               fontWeight: 500,
               lineHeight: '120%',
               letterSpacing: '0%'
-            }}>Data Auditability</h4>
-            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Every carbon calculation carries a detailed audit trail, from source data extraction through to compliance reporting.</p>
+            }}>GreenThread Lineage</h4>
+            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Every figure traces back to its source, through the dataset and the factor that produced it.</p>
           </div>
 
         </div>

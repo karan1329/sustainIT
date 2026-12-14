@@ -69,54 +69,7 @@ const Hero: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [showDecarbonize, setShowDecarbonize] = useState(false);
 
-  // Features language cycling
-  const [currentLanguageIndex, setCurrentLanguageIndex] = useState(0);
-  
-  const featuresInLanguages = [
-    {
-      language: "English",
-      features: [
-        "Real Time Monitoring",
-        "Data Analysis", 
-        "Reporting"
-      ]
-    },
-    {
-      language: "Dutch",
-      features: [
-        "Real-time Monitoring",
-        "Data-analyse",
-        "Rapportage"
-      ]
-    },
-    {
-      language: "German", 
-      features: [
-        "Echtzeit-Überwachung",
-        "Datenanalyse",
-        "Berichterstattung"
-      ]
-    },
-    {
-      language: "French",
-      features: [
-        "Surveillance en temps réel",
-        "Analyse de données", 
-        "Rapports"
-      ]
-    }
-  ];
-
-  // Language cycling effect
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentLanguageIndex((prevIndex) => 
-        (prevIndex + 1) % featuresInLanguages.length
-      );
-    }, 3500); // Change language every 3.5 seconds
-
-    return () => clearInterval(interval);
-  }, [featuresInLanguages.length]);
+  const features = ['See every estate in one view', 'Prove every figure', 'Act on what saves most'];
 
   // Loader effect
   useEffect(() => {
@@ -216,7 +169,7 @@ const Hero: React.FC = () => {
                 { char: "o", color: "text-white" },
                 { char: "n", color: "text-white" },
                 { char: "i", color: "text-white" },
-                { char: "z", color: "text-white" },
+                { char: "s", color: "text-white" },
                 { char: "e", color: "text-white" }
               ].map((item, index) => (
                 <motion.span
@@ -286,7 +239,7 @@ const Hero: React.FC = () => {
                 className="block text-[clamp(3rem,13.4vw,17rem)] leading-[0.95] tracking-[-0.01em] -ml-[0.05em]"
                 style={{ fontWeight: 500 }}
               >
-                Decarbonize
+                Decarbonise
               </motion.span>{' '}
               <motion.span
                 initial={{ opacity: 0, x: 50 }}
@@ -314,20 +267,18 @@ const Hero: React.FC = () => {
                       lineHeight: '140%', 
                       letterSpacing: '0%' 
                     }}>
-                  <div className="flex items-center space-x-3">
-                    <h2 className="text-lg sm:text-xl md:text-2xl lg:text-[26px] 2xl:text-3xl [@media(min-width:2560px)]:text-4xl [@media(min-width:3840px)]:text-5xl font-bold text-white">
-                      Features
-                    </h2>
-                  </div>
+                  <p className="max-w-xl text-sm sm:text-base 2xl:text-lg [@media(min-width:2560px)]:text-xl [@media(min-width:3840px)]:text-2xl leading-relaxed text-gray-300 pb-2" style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 400 }}>
+                    SustainIT measures, explains and reduces the carbon, cost and compliance footprint of your IT: cloud, data centres, endpoints, vendors, business applications and AI.
+                  </p>
                   <div className="space-y-2 sm:space-y-3 2xl:space-y-4 [@media(min-width:2560px)]:space-y-5 [@media(min-width:3840px)]:space-y-6">
-                    {featuresInLanguages[currentLanguageIndex].features.map((feature, index) => (
+                    {features.map((feature, index) => (
                       <div
                         key={index}
                         className="flex items-center space-x-2 sm:space-x-3 2xl:space-x-4 [@media(min-width:2560px)]:space-x-5 [@media(min-width:3840px)]:space-x-6"
                       >
                         <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 2xl:w-3 2xl:h-3 [@media(min-width:2560px)]:w-4 [@media(min-width:2560px)]:h-4 [@media(min-width:3840px)]:w-5 [@media(min-width:3840px)]:h-5 border border-white rounded-full flex-shrink-0"></div>
                         <motion.p
-                          key={`${currentLanguageIndex}-${index}`}
+                          key={feature}
                           initial={{ opacity: 0, x: -10 }}
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, x: 10 }}

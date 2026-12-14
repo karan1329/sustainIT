@@ -14,15 +14,15 @@ interface CardData {
 const cardData: CardData[] = [
   {
     title: "CIOs",
-    description: "Get a single, defensible ledger for cost, carbon and compliance. Quarterly ESG filings shift from spreadsheet marathons to a one-click export, and budget conversations link every emission cut to a clear OPEX line item."
+    description: "One reconciled figure for cost, carbon and compliance, so your cloud console, FinOps tool and carbon platform stop disagreeing. Each action shows what it saves in money next to what it saves in carbon."
   },
   {
     title: "CTOs",
-    description: "See the carbon cost of a service before the code ships, and benchmark GPU and region choices in real time so the cleaner option is also the one you can defend. When a customer RFP asks for carbon numbers, you send live ones."
+    description: "Carbon and cost by workload, model and region, with over-sized instances and AI workloads flagged, so the cleaner option is one you can defend. When a customer asks for your numbers, you have them."
   },
   {
     title: "Sustainability leaders",
-    description: "Receive audit-grade IT data that drops straight into the corporate ESG stack (CSRD, CDP, investor dashboards), complete with full lineage and progress against net-zero targets. One dataset serves every audience, so nobody reconciles spreadsheets at quarter end."
+    description: "The hardware you own, your suppliers' footprints and your AI use, counted and graded, then filed against BRSR, CSRD or CDP with the trail behind every figure."
   }
 ];
 
