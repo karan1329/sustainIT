@@ -1,3 +1,4 @@
+import { tr, getLang, num } from '../../i18n';
 import React, { useState } from 'react';
 import { CURRENT_KG, CURRENT_USD, FLEET, INSTANCES, REGIONS, fmt, largestSafeCut, workloadCell } from './scenario';
 
@@ -14,14 +15,14 @@ const WorkloadMatrix: React.FC = () => {
     <div>
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#95959D]">One workload</p>
-          <p className="mt-2 text-2xl text-[#1C1C1C]" style={{ ...display, fontWeight: 500 }}>billing-api on m5.2xlarge in Frankfurt</p>
-          <p className="mt-1 text-sm text-[#676767]">{CURRENT_KG.toFixed(1)} kg CO2e and ${fmt(CURRENT_USD)} a month today</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#95959D]">{tr('One workload')}</p>
+          <p className="mt-2 text-2xl text-[#1C1C1C]" style={{ ...display, fontWeight: 500 }}>{tr('billing-api on m5.2xlarge in Frankfurt')}</p>
+          <p className="mt-1 text-sm text-[#676767]">{tr('{kg} kg CO2e and ${usd} a month today', { kg: num(CURRENT_KG, 1), usd: fmt(CURRENT_USD) })}</p>
         </div>
         <div className="md:text-right">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#95959D]">Largest safe cut</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#95959D]">{tr('Largest safe cut')}</p>
           <p className="mt-2 text-4xl text-[#28A462] tabular-nums" style={{ ...display, fontWeight: 500 }}>
-            {best.cut.toFixed(1)} <span className="text-xl text-[#95959D]">kg CO2e a month</span>
+            {num(best.cut, 1)} <span className="text-xl text-[#95959D]">{tr('kg CO2e a month')}</span>
           </p>
         </div>
       </div>
@@ -33,8 +34,8 @@ const WorkloadMatrix: React.FC = () => {
               <th className="w-[22%]" />
               {REGIONS.map((g, c) => (
                 <th key={g.code} scope="col" className="pb-4 pr-3 align-bottom font-normal">
-                  <span className="block text-sm font-semibold text-[#1C1C1C]">{c ? g.name : `${g.name}, today`}</span>
-                  <span className="block text-xs text-[#95959D] mt-0.5">{c ? `${fmt(g.km)} km away` : 'current region'}</span>
+                  <span className="block text-sm font-semibold text-[#1C1C1C]">{c ? tr(g.name) : tr('{region}, today', { region: tr(g.name) })}</span>
+                  <span className="block text-xs text-[#95959D] mt-0.5">{c ? tr('{km} km away', { km: fmt(g.km) }) : tr('current region')}</span>
                 </th>
               ))}
             </tr>
@@ -44,7 +45,7 @@ const WorkloadMatrix: React.FC = () => {
               <tr key={ins.name} className="border-t border-[#EDEDEB]">
                 <th scope="row" className="py-3 pr-4 align-top font-normal">
                   <span className="block text-sm font-semibold text-[#1C1C1C]">{ins.name}</span>
-                  <span className="block text-xs text-[#95959D] mt-0.5">{ins.detail}</span>
+                  <span className="block text-xs text-[#95959D] mt-0.5">{tr(ins.detail)}</span>
                 </th>
                 {REGIONS.map((g, c) => {
                   const cell = workloadCell(r, c);
@@ -61,18 +62,18 @@ const WorkloadMatrix: React.FC = () => {
                       >
                         {today ? (
                           <>
-                            <span className="block text-lg text-[#95959D] tabular-nums" style={{ ...display, fontWeight: 500 }}>Today</span>
-                            <span className="block text-xs text-[#95959D] mt-0.5">no change</span>
+                            <span className="block text-lg text-[#95959D] tabular-nums" style={{ ...display, fontWeight: 500 }}>{tr('Today')}</span>
+                            <span className="block text-xs text-[#95959D] mt-0.5">{tr('no change')}</span>
                           </>
                         ) : (
                           <>
                             <span className={`block text-lg tabular-nums ${isBest ? 'text-[#28A462]' : cell.risky ? 'text-[#B5B5BB]' : 'text-[#1C1C1C]'}`} style={{ ...display, fontWeight: 500 }}>
-                              −{cell.cut.toFixed(1)} kg
+                              −{num(cell.cut, 1)} kg
                             </span>
                             <span className="block text-xs text-[#676767] mt-0.5 tabular-nums">
-                              {cell.dUsd < 0 ? `saves $${fmt(-cell.dUsd)}` : `costs $${fmt(cell.dUsd)} more`} a month
+                              {cell.dUsd < 0 ? tr('saves ${usd} a month', { usd: fmt(-cell.dUsd) }) : tr('costs ${usd} more a month', { usd: fmt(cell.dUsd) })}
                             </span>
-                            {cell.risky && <span className="block text-xs text-[#B45309] mt-1">CPU too high at peak</span>}
+                            {cell.risky && <span className="block text-xs text-[#B45309] mt-1">{tr('CPU too high at peak')}</span>}
                           </>
                         )}
                       </button>
@@ -87,7 +88,16 @@ const WorkloadMatrix: React.FC = () => {
 
       <p className="mt-8 text-[17px] leading-relaxed text-[#595959] max-w-3xl" aria-live="polite">
         {!sel.r && !sel.c ? (
-          <>This is where it runs today. Pick another cell to see what a move would mean across the fleet.</>
+          <>{tr('This is where it runs today. Pick another cell to see what a move would mean across the fleet.')}</>
+        ) : getLang() === 'de' ? (
+          <>
+            Es gibt {FLEET} Instanzen wie diese. Alle auf {[sel.r ? INSTANCES[sel.r].name : '', sel.c ? tr(REGIONS[sel.c].name) : ''].filter(Boolean).join(' in ')} umzustellen würde rund{' '}
+            <span className="font-semibold text-[#1C1C1C]">{fmt(tYear)} t CO₂e im Jahr</span> vermeiden und{' '}
+            {usdYear >= 0 ? <><span className="font-semibold text-[#1C1C1C]">{fmt(usdYear / 1000)}.000 $ im Jahr</span> sparen</> : <><span className="font-semibold text-[#1C1C1C]">{fmt(-usdYear / 1000)}.000 $ im Jahr</span> mehr kosten</>}.
+            {x.risky
+              ? ` Bei rund ${INSTANCES[sel.r].cpu} % CPU wäre diese Größe in Spitzen überlastet. Wir würden sie nicht empfehlen, auch wenn die CO₂-Zahl am besten aussieht.`
+              : sel.c ? ` ${tr(REGIONS[sel.c].name)} liegt ${fmt(REGIONS[sel.c].km)} km von Frankfurt entfernt. Prüfen Sie vor dem Umzug Latenz und Datenresidenz.` : ''}
+          </>
         ) : (
           <>
             There are {FLEET} instances like this one. Moving all of them to {where} would cut about{' '}
@@ -99,7 +109,7 @@ const WorkloadMatrix: React.FC = () => {
           </>
         )}
       </p>
-      <p className="mt-4 text-xs text-[#95959D]">Figures are kg CO2e a month against today. Grid intensity is location-based and hourly-weighted, PUE is 1.15 everywhere and prices are on-demand. Illustrative.</p>
+      <p className="mt-4 text-xs text-[#95959D]">{tr("Figures are kg CO2e a month against today. Grid intensity is location-based and hourly-weighted, PUE is 1.15 everywhere and prices are on-demand. Illustrative.")}</p>
     </div>
   );
 };

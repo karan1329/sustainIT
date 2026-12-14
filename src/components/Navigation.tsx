@@ -1,8 +1,10 @@
+import { tr } from '../i18n';
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import sustainit_logo from '../assets/sustainit-logo.svg';
+import LanguageSwitch from './LanguageSwitch';
 import sustainit_logo_dark from '../assets/sustainit-logo-dark.svg';
 
 // Pages with a white background get the dark logo and dark links
@@ -28,11 +30,11 @@ const Navigation: React.FC = () => {
   };
 
   const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Platform', href: '/platform' },
-    { name: 'About', href: '/about' },
-    { name: 'Pricing', href: '/pricing' },
-    { name: 'Contact', href: '/contact' },
+    { name: tr("Home"), href: '/' },
+    { name: tr("Platform"), href: '/platform' },
+    { name: tr("About"), href: '/about' },
+    { name: tr("Pricing"), href: '/pricing' },
+    { name: tr("Contact"), href: '/contact' },
   ];
 
   return (
@@ -74,7 +76,8 @@ const Navigation: React.FC = () => {
           </nav>
 
           {/* Request Demo Button - Right */}
-          <div className="hidden md:flex">
+          <div className="hidden md:flex items-center gap-4">
+            <LanguageSwitch light={light} />
             <motion.button
               className={`${light ? 'bg-[#1C1C1C] text-white hover:bg-black' : 'bg-white text-gray-900 hover:bg-gray-100 hover:shadow-lg hover:shadow-white/25'} px-6 py-2.5 2xl:px-8 2xl:py-3 [@media(min-width:2560px)]:px-10 [@media(min-width:2560px)]:py-4 [@media(min-width:3840px)]:px-12 [@media(min-width:3840px)]:py-5 rounded-full font-semibold text-base 2xl:text-lg [@media(min-width:2560px)]:text-xl [@media(min-width:3840px)]:text-2xl transition-all duration-200`}
               whileHover={{ scale: 1.05, y: -2 }}
@@ -86,14 +89,14 @@ const Navigation: React.FC = () => {
                 window.open('https://www.birchlogic.com/contact', '_blank');
               }}
             >
-              Book Demo
+              {tr("Book Demo")}
             </motion.button>
           </div>
 
           {/* Mobile Menu Button */}
           <motion.button
             type="button"
-            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-label={isOpen ? tr("Close menu") : tr("Open menu")}
             aria-expanded={isOpen}
             className="md:hidden p-2 rounded-lg hover:bg-gray-800/50 transition-colors"
             onClick={() => setIsOpen(!isOpen)}
@@ -124,7 +127,8 @@ const Navigation: React.FC = () => {
                 {link.name}
               </Link>
             ))}
-            <div className="px-6 pb-2">
+            <div className="px-6 pb-2 space-y-3">
+              <LanguageSwitch light={light} />
               <button 
                 className={`w-full ${light ? 'bg-[#1C1C1C] text-white hover:bg-black' : 'bg-white text-gray-900 hover:bg-gray-100'} px-6 py-3 2xl:px-8 2xl:py-4 rounded-full font-semibold text-base 2xl:text-lg transition-colors`}
                 onClick={() => {
@@ -132,7 +136,7 @@ const Navigation: React.FC = () => {
                   setIsOpen(false);
                 }}
               >
-                Book Demo
+                {tr("Book Demo")}
               </button>
             </div>
           </div>

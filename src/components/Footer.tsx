@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -7,9 +8,9 @@ export default function Footer() {
   const navigate = useNavigate();
   const footerLinks = {
     explore: [
-      { name: 'About', href: '/about' },
-      { name: 'Pricing', href: '/pricing' },
-      { name: 'Contact', href: '/contact' },
+      { name: tr("About"), href: '/about' },
+      { name: tr("Pricing"), href: '/pricing' },
+      { name: tr("Contact"), href: '/contact' },
     ],
     social: [
       { name: 'LinkedIn', href: 'https://www.linkedin.com/company/birchlogic/', handle: '@birchlogic' },
@@ -32,7 +33,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
-              SustainIT shows you what your cloud, data centres and devices cost the planet, and what to change first. Built by Birchlogic.
+              {tr("SustainIT shows you what your cloud, data centres and devices cost the planet, and what to change first. Built by Birchlogic.")}
             </p>
           </motion.div>
 
@@ -43,7 +44,7 @@ export default function Footer() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="space-y-6"
           >
-            <h3 className="text-white font-semibold">Explore</h3>
+            <h3 className="text-white font-semibold">{tr("Explore")}</h3>
             <ul className="space-y-3">
               {footerLinks.explore.map((link) => (
                 <li key={link.name}>
@@ -65,7 +66,7 @@ export default function Footer() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="space-y-6"
           >
-            <h3 className="text-white font-semibold">Socials</h3>
+            <h3 className="text-white font-semibold">{tr("Socials")}</h3>
             <ul className="space-y-3">
               {footerLinks.social.map((social) => (
                 <li key={social.name} className="flex items-center space-x-2">
@@ -94,7 +95,7 @@ export default function Footer() {
                 className="flex items-center space-x-2 text-emerald-400 hover:text-emerald-300 transition-colors duration-200"
                 onClick={() => navigate('/contact')}
               >
-                <span className="font-semibold">Contact us</span>
+                <span className="font-semibold">{tr("Contact us")}</span>
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
             </div>

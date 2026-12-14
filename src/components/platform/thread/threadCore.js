@@ -1,14 +1,17 @@
+import { tr, locale, num } from '../../../i18n';
 // The Thread: one assured carbon number traced from source to seat.
 // Ported from the standalone demo (website/thread). Draws into an existing skeleton inside `root`
 // and returns a cleanup function.
 export function mountThread(root, LOGOS, onOpenPlanner) {
+// swap every translated string inside a data structure
+const deep=o=>{for(const k in o){const v=o[k];if(typeof v==='string')o[k]=tr(v);else if(v&&typeof v==='object')deep(v)}return o};
 const byId=id=>root.querySelector('#'+id);
 
 const NS='http://www.w3.org/2000/svg', svg=byId('th-v');
 const REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e}
 function tx(x,y,s,cls,parent,anchor,fill){const e=el('text',{x,y,class:cls,'text-anchor':anchor||'start'},parent);if(fill)e.setAttribute('fill',fill);e.textContent=s;return e}
-const fmt=n=>Math.round(n).toLocaleString('en-US');
+const fmt=n=>Math.round(n).toLocaleString(locale());
 
 /* ---------------- data ---------------- */
 const SEATS={
@@ -57,6 +60,7 @@ const COLS=[
   how:'Per-impression emissions across ad selection, creative delivery and device display, following the Ad Net Zero Global Media Sustainability Framework (GMSF).',
   seats:{board:'Media carbon reported next to media spend.',cio:'Supply-path optimisation: fewer resellers, lower fees, less carbon.',cso:'A media carbon budget per campaign.',cmp:'Scope 3 cat 1 (purchased services), modelled method disclosed.'}},
 ];
+deep(SEATS);deep(COLS);
 const COL=Object.fromEntries(COLS.map(c=>[c.id,c]));
 const TOTAL=COLS.reduce((a,c)=>a+c.base,0); // 13,000
 
@@ -141,7 +145,8 @@ const TRACES={
   cso:'Drives the model-routing lever',
   cmp:'Scope 3 cat 1, disclosed as an estimate'}},
 };
-const PHASES=[['collect','COLLECT']].concat(STAGES.map(s=>[s.id,s.t.toUpperCase()]),GATES.map(g=>[g.id,g.t.toUpperCase()]));
+deep(STAGES);deep(GATES);deep(TRACES);
+const PHASES=[['collect',tr("COLLECT")]].concat(STAGES.map(s=>[s.id,s.t.toUpperCase()]),GATES.map(g=>[g.id,g.t.toUpperCase()]));
 
 /* ---------------- geometry ---------------- */
 const BY=427, NX=34, NW=222, NH=62, FANX=455, SPLIT=1300;
@@ -153,14 +158,14 @@ let yy=78; COLS.forEach((c,i)=>{if(i===4||i===7)yy+=22;c.y=yy;c.cy=yy+NH/2;yy+=N
 const gBg=el('g',{}),gStr=el('g',{}),gFlow=el('g',{}),gGate=el('g',{}),gStage=el('g',{}),gNode=el('g',{}),gCab=el('g',{}),gCard=el('g',{}),gDot=el('g',{});
 
 // section labels
-tx(NX,48,'01  COLLECT FROM NINE SOURCES','t-lab',gBg);
-tx(452,BY-128,'02  COMPUTE ONCE','t-lab',gBg);
-tx(970,BY-222,'03  ASSURE AT FIVE GATES','t-lab',gBg);
-tx(CARD_X,38,'04  DECIDE BY SEAT','t-lab',gBg);
+tx(NX,48,tr("01  COLLECT FROM NINE SOURCES"),'t-lab',gBg);
+tx(452,BY-128,tr("02  COMPUTE ONCE"),'t-lab',gBg);
+tx(970,BY-222,tr("03  ASSURE AT FIVE GATES"),'t-lab',gBg);
+tx(CARD_X,38,tr("04  DECIDE BY SEAT"),'t-lab',gBg);
 // compute band
 el('rect',{x:440,y:BY-110,width:500,height:200,rx:16,fill:'#F4F4F3',stroke:'#1C1C1C','stroke-opacity':.06},gBg);
 // cluster labels
-[['OPERATE',0,3],['BUY',4,6],['GROW',7,8]].forEach(([n,a,b])=>{
+[[tr('OPERATE'),0,3],[tr('BUY'),4,6],[tr('GROW'),7,8]].forEach(([n,a,b])=>{
   const y0=COLS[a].y,y1=COLS[b].y+NH,cy=(y0+y1)/2;
   el('line',{x1:22,y1:y0+4,x2:22,y2:y1-4,stroke:'#1C1C1C','stroke-opacity':.18},gBg);
   const t=tx(16,cy,n,'t-lab',gBg,'middle');t.setAttribute('transform',`rotate(-90 16 ${cy})`);
@@ -178,7 +183,7 @@ COLS.forEach(c=>{
 
 // stage collars
 STAGES.forEach((s,i)=>{
-  const x=STAGE_X[i], g=el('g',{class:'hit',tabindex:0,role:'button','aria-label':'Compute stage: '+s.t,'data-stage':s.id},gStage);
+  const x=STAGE_X[i], g=el('g',{class:'hit',tabindex:0,role:'button','aria-label':tr("Compute stage: ")+s.t,'data-stage':s.id},gStage);
   el('rect',{x:x-44,y:BY-62,width:88,height:124,fill:'transparent'},g);
   el('rect',{x:x-4,y:BY-26,width:8,height:52,rx:3,class:'collar'},g);
   tx(x,BY-40,s.t,'t-stage',g,'middle');
@@ -186,7 +191,7 @@ STAGES.forEach((s,i)=>{
 });
 // gates
 GATES.forEach((gt,i)=>{
-  const x=GATE_X[i], g=el('g',{class:'hit',tabindex:0,role:'button','aria-label':'Assurance gate: '+gt.t,'data-gate':gt.id},gGate);
+  const x=GATE_X[i], g=el('g',{class:'hit',tabindex:0,role:'button','aria-label':tr("Assurance gate: ")+gt.t,'data-gate':gt.id},gGate);
   el('polygon',{points:`${x-9},${BY-188} ${x+9},${BY-204} ${x+9},${BY+188} ${x-9},${BY+204}`,class:'plate'},g);
   const row=i%2===0?BY+232:BY+256;
   el('line',{x1:x,y1:BY+206,x2:x,y2:row-12,stroke:'#1C1C1C','stroke-opacity':.2},g);
@@ -194,12 +199,12 @@ GATES.forEach((gt,i)=>{
 });
 // split clasp
 el('rect',{x:SPLIT-3,y:BY-24,width:8,height:48,rx:3,fill:'#1C1C1C'},gStage);
-tx(SPLIT-10,BY+46,'SPLIT BY SEAT','t-stsub',gStage,'end');
+tx(SPLIT-10,BY+46,tr("SPLIT BY SEAT"),'t-stsub',gStage,'end');
 
 // collection nodes
 const nodeEl={};
 COLS.forEach(c=>{
-  const g=el('g',{class:'node',tabindex:0,role:'button','aria-label':'Source: '+c.t,'data-col':c.id},gNode);
+  const g=el('g',{class:'node',tabindex:0,role:'button','aria-label':tr("Source: ")+c.t,'data-col':c.id},gNode);
   el('rect',{x:NX,y:c.y,width:NW,height:NH,rx:10,class:'box'},g);
   if(c.unique){el('rect',{x:NX,y:c.y+12,width:3,height:NH-24,rx:1.5,fill:'#28A462'},g)}
   tx(NX+14,c.y+26,c.t,'t-h',g);
@@ -234,7 +239,7 @@ SEAT_ORDER.forEach(k=>{
   }
   cflowEl[k]=el('path',{d,class:'cflow'},gCab);
   // card
-  const g=el('g',{class:'card',tabindex:0,role:'button','aria-label':'Seat: '+S.name,'data-seat':k},gCard);
+  const g=el('g',{class:'card',tabindex:0,role:'button','aria-label':tr("Seat: ")+S.name,'data-seat':k},gCard);
   const y0=cy-CARD_H/2;
   el('rect',{x:CARD_X,y:y0,width:CARD_W,height:CARD_H,rx:14,class:'cbox'},g);
   el('rect',{x:CARD_X,y:y0+16,width:4,height:CARD_H-32,rx:2,fill:S.hex},g);
@@ -242,7 +247,7 @@ SEAT_ORDER.forEach(k=>{
   tx(CARD_X+18,y0+60,S.name,'t-name',g);
   tx(CARD_X+18,y0+88,S.line[0],'t-line',g);
   tx(CARD_X+18,y0+106,S.line[1],'t-line',g);
-  tx(CARD_X+18,y0+134,'OPEN VIEW →','t-stsub',g,'start',S.hex);
+  tx(CARD_X+18,y0+134,tr("OPEN VIEW →"),'t-stsub',g,'start',S.hex);
   cardEl[k]=g;
 });
 
@@ -271,34 +276,34 @@ const seatLines=c=>`<div class="seats">${SEAT_ORDER.map(k=>`<div class="seatline
 
 function renderNone(){
   panel.innerHTML=`<div class="pgrid"><div>
-   <p class="pk">How to read the thread</p><h2 class="ptitle">The same number, whoever is reading it</h2>
-   <p class="ptxt">Most carbon tools build a separate dashboard for each audience, and the numbers on them rarely agree. Here the laptop on a Coupa PO is the same record in the CIO's refresh plan, the CSO's scenario and the ESRS line, and it carries one lineage ID through all three.</p>
-   <p class="ptxt">The thread stays <b style="color:var(--acc)">green</b> until it clears assurance. Only then does it take a seat's colour: <b style="color:var(--cio)">blue</b> when it is read as cost, <b style="color:var(--cso)">teal</b> as carbon, <b style="color:var(--cmp)">purple</b> as disclosure, and a <b style="color:var(--brd)">braid</b> of all three for the board.</p>
+   <p class="pk">${tr("How to read the thread")}</p><h2 class="ptitle">${tr("The same number, whoever is reading it")}</h2>
+   <p class="ptxt">${tr("Most carbon tools build a separate dashboard for each audience, and the numbers on them rarely agree. Here the laptop on a Coupa PO is the same record in the CIO's refresh plan, the CSO's scenario and the ESRS line, and it carries one lineage ID through all three.")}</p>
+   <p class="ptxt">${tr("The thread stays <b style=\"color:var(--acc)\">green</b> until it clears assurance. Only then does it take a seat's colour: <b style=\"color:var(--cio)\">blue</b> when it is read as cost, <b style=\"color:var(--cso)\">teal</b> as carbon, <b style=\"color:var(--cmp)\">purple</b> as disclosure, and a <b style=\"color:var(--brd)\">braid</b> of all three for the board.")}</p>
   </div><div>
-   <p class="pk">Data confidence, carried on every number</p>
+   <p class="pk">${tr("Data confidence, carried on every number")}</p>
    <div class="legend">
-    <div><span class="conf">A</span><b>Metered</b><br>Measured activity with a specific factor. Cloud usage, DC meters.</div>
-    <div><span class="conf">B</span><b>Known</b><br>Known activity with a product or average factor. OEM PCFs, telemetry.</div>
-    <div><span class="conf">C</span><b>Modelled</b><br>Modelled activity or hybrid spend. Vendors, SaaS, media.</div>
-    <div><span class="conf">D</span><b>Estimated</b><br>Spend-based, or the provider discloses nothing. AI APIs today.</div>
+    <div><span class="conf">A</span><b>${tr("Metered")}</b><br>${tr("Measured activity with a specific factor. Cloud usage, DC meters.")}</div>
+    <div><span class="conf">B</span><b>${tr("Known")}</b><br>${tr("Known activity with a product or average factor. OEM PCFs, telemetry.")}</div>
+    <div><span class="conf">C</span><b>${tr("Modelled")}</b><br>${tr("Modelled activity or hybrid spend. Vendors, SaaS, media.")}</div>
+    <div><span class="conf">D</span><b>${tr("Estimated")}</b><br>${tr("Spend-based, or the provider discloses nothing. AI APIs today.")}</div>
    </div>
-   <p class="ptxt" style="margin-top:14px">The <b style="color:var(--acc)">green edge</b> marks IT vendors, the strand we have not seen another tool collect and usually the biggest line in the estate.</p>
+   <p class="ptxt" style="margin-top:14px">${tr("The <b style=\"color:var(--acc)\">green edge</b> marks IT vendors, the strand we have not seen another tool collect and usually the biggest line in the estate.")}</p>
   </div></div>`;
 }
 function renderCol(c){
   panel.innerHTML=`<div class="pgrid"><div>
-   <p class="pk">${c.cl} group, <span class="conf" style="${c.unique?'background:var(--acc)':''}">${c.conf}</span>confidence class ${c.conf}</p>
+   <p class="pk">${tr('{group} group,',{group:c.cl})} <span class="conf" style="${c.unique?'background:var(--acc)':''}">${c.conf}</span>${tr('confidence class')} ${c.conf}</p>
    <h2 class="ptitle">${c.t}</h2>
-   <p class="ptxt"><b>What we collect.</b> ${c.src}</p>
-   <p class="ptxt"><b>What we compute.</b> ${c.how}</p>
-   <p class="ptxt"><b>Share of the illustrative estate:</b> ${fmt(c.base)} tCO2e of ${fmt(TOTAL)} (${(c.base/TOTAL*100).toFixed(1)}%).</p>
-  </div><div><p class="pk">What each seat gets from this strand</p>${seatLines(c)}</div></div>`;
+   <p class="ptxt"><b>${tr("What we collect.")}</b> ${c.src}</p>
+   <p class="ptxt"><b>${tr("What we compute.")}</b> ${c.how}</p>
+   <p class="ptxt"><b>${tr("Share of the illustrative estate:")}</b> ${fmt(c.base)} tCO2e ${tr('of')} ${fmt(TOTAL)} (${num(c.base/TOTAL*100,1)} %).</p>
+  </div><div><p class="pk">${tr("What each seat gets from this strand")}</p>${seatLines(c)}</div></div>`;
 }
 function renderStage(s,kind){
   const keys=Object.keys(TRACES);
   panel.innerHTML=`<div class="pgrid"><div>
-   <p class="pk">${kind==='stage'?'Compute stage':'Assurance gate'}</p><h2 class="ptitle">${s.t}</h2><p class="ptxt">${s.d}</p>
-  </div><div><p class="pk">What happens here in each worked trace</p><ul class="receipt">${keys.map(k=>`<li class="lit"><span class="ph">${COL[TRACES[k].col].t.toUpperCase()}</span><span>${TRACES[k].steps[s.id]}</span></li>`).join('')}</ul></div></div>`;
+   <p class="pk">${kind==='stage'?tr("Compute stage"):tr("Assurance gate")}</p><h2 class="ptitle">${s.t}</h2><p class="ptxt">${s.d}</p>
+  </div><div><p class="pk">${tr("What happens here in each worked trace")}</p><ul class="receipt">${keys.map(k=>`<li class="lit"><span class="ph">${COL[TRACES[k].col].t.toUpperCase()}</span><span>${TRACES[k].steps[s.id]}</span></li>`).join('')}</ul></div></div>`;
 }
 function bars(items,max,colorFn,ghost){return `<div class="bars">${items.map(([lab,v,extra])=>`<div class="bar"><span>${lab}</span><span class="tr" style="position:relative"><span class="fill" style="width:${(v/max*100).toFixed(1)}%;background:${colorFn(lab,extra)}"></span>${ghost&&Math.abs(extra-v)>.5?`<span style="position:absolute;top:-2px;bottom:-2px;left:${(extra/max*100).toFixed(1)}%;width:2px;background:var(--ink);opacity:.7"></span>`:''}</span><span class="v">${fmt(v)} t</span></div>`).join('')}</div>`}
 function renderSeat(k){
@@ -307,45 +312,45 @@ function renderSeat(k){
     const sorted=[...COLS].sort((a,b)=>b.base-a.base);
     const cd=COLS.filter(c=>c.conf==='C'||c.conf==='D').reduce((a,c)=>a+c.base,0);
     panel.innerHTML=`<div class="pgrid"><div>
-      <p class="pk" style="color:${S.hex}">Board, illustrative FY2026</p>
+      <p class="pk" style="color:${S.hex}">${tr("Board, illustrative FY2026")}</p>
       <div class="big">${fmt(TOTAL)} <span style="font-size:28px">tCO2e</span></div>
-      <div class="bigsub">IT FOOTPRINT, LIKELY RANGE 11,400 TO 15,300 T</div>
+      <div class="bigsub">${tr("IT FOOTPRINT, LIKELY RANGE 11,400 TO 15,300 T")}</div>
       <div class="kpis">
-        <div class="kpi"><div class="kv">85%</div><div class="kl">SCOPE 3, 11,000 T</div></div>
-        <div class="kpi"><div class="kv">15%</div><div class="kl">SCOPE 1 AND 2, 2,000 T</div></div>
-        <div class="kpi"><div class="kv">${Math.round(cd/TOTAL*100)}%</div><div class="kl">TONNES IN CLASS C OR D</div></div>
+        <div class="kpi"><div class="kv">85%</div><div class="kl">${tr("SCOPE 3, 11,000 T")}</div></div>
+        <div class="kpi"><div class="kv">15%</div><div class="kl">${tr("SCOPE 1 AND 2, 2,000 T")}</div></div>
+        <div class="kpi"><div class="kv">${Math.round(cd/TOTAL*100)}%</div><div class="kl">${tr("TONNES IN CLASS C OR D")}</div></div>
       </div>
-      <p class="pk">Three decisions for this quarter</p>
+      <p class="pk">${tr("Three decisions for this quarter")}</p>
       <ol class="decisions">
-        <li><b>Move the laptop refresh cycle from 4 to 5 years.</b> −620 tCO2e a year on hardware embodied carbon, and a capex deferral the CFO will like more than the carbon.</li>
-        <li><b>Start a supplier data programme with the top 20 IT vendors.</b> 3,600 t sits on spend-based factors today; real supplier data moves it from class C towards B and makes the SBTi supplier target reachable.</li>
-        <li><b>Shift 30% of cloud workloads to low-carbon regions at renewal.</b> About −400 tCO2e a year at near-zero cost where latency allows.</li>
+        <li><b>${tr("Move the laptop refresh cycle from 4 to 5 years.")}</b> ${tr("−620 tCO2e a year on hardware embodied carbon, and a capex deferral the CFO will like more than the carbon.")}</li>
+        <li><b>${tr("Start a supplier data programme with the top 20 IT vendors.")}</b> ${tr("3,600 t sits on spend-based factors today; real supplier data moves it from class C towards B and makes the SBTi supplier target reachable.")}</li>
+        <li><b>${tr("Shift 30% of cloud workloads to low-carbon regions at renewal.")}</b> ${tr("About −400 tCO2e a year at near-zero cost where latency allows.")}</li>
       </ol>
     </div><div>
-      <p class="pk">Where the number comes from (click a bar to open its strand)</p>
+      <p class="pk">${tr("Where the number comes from (click a bar to open its strand)")}</p>
       ${bars(sorted.map(c=>[c.t,c.base,c.conf]),3600,(l,conf)=>({A:'rgba(28,28,28,.85)',B:'rgba(28,28,28,.6)',C:'rgba(28,28,28,.38)',D:'rgba(28,28,28,.2)'})[conf])}
-      <p class="ptxt" style="margin-top:14px">Bar brightness shows confidence, bright for metered and faint for estimated, so the board can see how much of the number it could defend in front of an auditor.</p>
+      <p class="ptxt" style="margin-top:14px">${tr("Bar brightness shows confidence, bright for metered and faint for estimated, so the board can see how much of the number it could defend in front of an auditor.")}</p>
     </div></div>`;
     panel.querySelectorAll('.bar').forEach((b,i)=>{b.style.cursor='pointer';b.onclick=()=>select({type:'col',id:sorted[i].id})});
   } else if(k==='cio'){
-    const rows=[['laptop','Extend laptop refresh 4 → 5 years (1,200 units)',69000,18.7,'yr','B'],['ads','Supply-path optimisation: cut 40% of resellers',63840,50.0,'campaign','C'],['ai','Route support-bot tokens to a small model',17010,0.91,'mo','D'],['cloud','Rightsize m5.2xlarge → m7g.xlarge',191,0.019,'mo','A']];
+    const rows=[['laptop',tr("Extend laptop refresh 4 → 5 years (1,200 units)"),69000,18.7,'yr','B'],['ads',tr("Supply-path optimisation: cut 40% of resellers"),63840,50.0,'campaign','C'],['ai',tr("Route support-bot tokens to a small model"),17010,0.91,'mo','D'],['cloud',tr("Rightsize m5.2xlarge → m7g.xlarge"),191,0.019,'mo','A']];
     panel.innerHTML=`<div>
-      <p class="pk" style="color:${S.hex}">${S.who}</p><h2 class="ptitle">Every action priced in dollars first and tonnes second</h2>
-      <p class="ptxt">The CIO reads the thread as cost. Each recommendation carries its saving, its carbon and its <b>net saving per tonne avoided</b>, and every action below pays for itself. The carbon saving comes with the money saving, and in our experience that is what gets an action through a budget meeting.</p>
-      <table class="t"><thead><tr><th>ACTION (WORKED EXAMPLE)</th><th>SAVING</th><th>tCO2e AVOIDED</th><th>NET SAVING / t</th><th>CLASS</th><th></th></tr></thead><tbody>
-      ${rows.map(r=>`<tr><td>${r[1]}</td><td class="num">−$${fmt(r[2])} / ${r[4]}</td><td class="num">${r[3]<1?r[3].toFixed(r[3]<.1?3:2):r[3].toFixed(1)} / ${r[4]}</td><td class="num">$${(r[2]/r[3]/1000).toFixed(1)}k</td><td><span class="conf">${r[5]}</span></td><td><a href="#" data-tr="${r[0]}" style="color:${S.hex};font:500 11px var(--mono);text-decoration:none">TRACE ▶</a></td></tr>`).join('')}
+      <p class="pk" style="color:${S.hex}">${S.who}</p><h2 class="ptitle">${tr("Every action priced in dollars first and tonnes second")}</h2>
+      <p class="ptxt">${tr("The CIO reads the thread as cost. Each recommendation carries its saving, its carbon and its")} <b>${tr("net saving per tonne avoided")}</b>${tr(", and every action below pays for itself. The carbon saving comes with the money saving, and in our experience that is what gets an action through a budget meeting.")}</p>
+      <table class="t"><thead><tr><th>${tr("ACTION (WORKED EXAMPLE)")}</th><th>${tr("SAVING")}</th><th>${tr("tCO2e AVOIDED")}</th><th>${tr("NET SAVING / t")}</th><th>${tr("CLASS")}</th><th></th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td>${r[1]}</td><td class="num">−$${fmt(r[2])} / ${tr(r[4])}</td><td class="num">${r[3]<1?num(r[3],r[3]<.1?3:2):num(r[3],1)} / ${tr(r[4])}</td><td class="num">$${num(r[2]/r[3]/1000,1)}k</td><td><span class="conf">${r[5]}</span></td><td><a href="#" data-tr="${r[0]}" style="color:${S.hex};font:500 11px var(--mono);text-decoration:none">${tr("TRACE ▶")}</a></td></tr>`).join('')}
       </tbody></table>
-      <p class="ptxt" style="margin-top:12px">Ranked across a whole estate, this table usually opens with licence reclaim and refresh policy rather than cloud, because those are the areas nobody was measuring before.</p></div>`;
+      <p class="ptxt" style="margin-top:12px">${tr("Ranked across a whole estate, this table usually opens with licence reclaim and refresh policy rather than cloud, because those are the areas nobody was measuring before.")}</p></div>`;
     panel.querySelectorAll('[data-tr]').forEach(a=>a.onclick=e=>{e.preventDefault();startTrace(a.dataset.tr)});
   } else if(k==='cso'){
     renderCSO();
   } else {
-    const map={cloud:['Scope 3, cat 1','Purchased cloud services'],dc:['Scope 2 and Scope 1','Electricity (dual); gensets, refrigerants'],network:['Scope 3, cat 1','Carrier and CDN services'],endpoints:['Scope 2 (cat 7 optional)','Office electricity; optional home-working'],hardware:['Scope 3, cats 2 and 5','Capital goods; end-of-life via ITAD'],vendors:['Scope 3, cat 1','Purchased IT services, hybrid method'],saas:['Scope 3, cat 1','Purchased software services'],ai:['Scope 3, cat 1','Purchased AI services, estimate'],marketing:['Scope 3, cat 1','Purchased media services, modelled']};
+    const map={cloud:[tr("Scope 3, cat 1"),tr("Purchased cloud services")],dc:[tr("Scope 2 and Scope 1"),tr("Electricity (dual); gensets, refrigerants")],network:[tr("Scope 3, cat 1"),tr("Carrier and CDN services")],endpoints:[tr("Scope 2 (cat 7 optional)"),tr("Office electricity; optional home-working")],hardware:[tr("Scope 3, cats 2 and 5"),tr("Capital goods; end-of-life via ITAD")],vendors:[tr("Scope 3, cat 1"),tr("Purchased IT services, hybrid method")],saas:[tr("Scope 3, cat 1"),tr("Purchased software services")],ai:[tr("Scope 3, cat 1"),tr("Purchased AI services, estimate")],marketing:[tr("Scope 3, cat 1"),tr("Purchased media services, modelled")]};
     panel.innerHTML=`<div>
-      <p class="pk" style="color:${S.hex}">${S.who}</p><h2 class="ptitle">One calculation, filed in every framework that asks for it</h2>
-      <p class="ptxt">Compliance reads the thread as disclosure. Each strand lands on a GHG Protocol scope and category once, and the same assured number fills every framework below. Nobody keeps a second spreadsheet or re-keys figures, and the method and confidence class travel with every figure.</p>
+      <p class="pk" style="color:${S.hex}">${S.who}</p><h2 class="ptitle">${tr("One calculation, filed in every framework that asks for it")}</h2>
+      <p class="ptxt">${tr("Compliance reads the thread as disclosure. Each strand lands on a GHG Protocol scope and category once, and the same assured number fills every framework below. Nobody keeps a second spreadsheet or re-keys figures, and the method and confidence class travel with every figure.")}</p>
       <div style="margin:4px 0 12px"><span class="pill">GHG PROTOCOL SCOPE 1–3</span><span class="pill">ESRS E1</span><span class="pill">BRSR CORE</span><span class="pill">CALIFORNIA SB 253</span><span class="pill">IFRS S2</span><span class="pill">ISAE 3410</span><span class="pill">ISSA 5000</span></div>
-      <table class="t"><thead><tr><th>STRAND</th><th>GHG PROTOCOL</th><th>BOUNDARY</th><th>METHOD DISCLOSED</th><th>CLASS</th></tr></thead><tbody>
+      <table class="t"><thead><tr><th>${tr("STRAND")}</th><th>GHG PROTOCOL</th><th>${tr("BOUNDARY")}</th><th>${tr("METHOD DISCLOSED")}</th><th>${tr("CLASS")}</th></tr></thead><tbody>
       ${COLS.map(c=>`<tr><td>${c.t}</td><td class="num">${map[c.id][0]}</td><td>${map[c.id][1]}</td><td style="color:var(--muted)">${c.seats.cmp}</td><td><span class="conf">${c.conf}</span></td></tr>`).join('')}
       </tbody></table></div>`;
   }
@@ -354,10 +359,10 @@ function renderSeat(k){
 function renderCSO(){
   const S=SEATS.cso;
   panel.innerHTML=`<div class="pgrid"><div>
-   <p class="pk" style="color:${S.hex}">CSO, scenario planner</p><h2 class="ptitle">The CSO reads the thread as carbon</h2>
-   <p class="ptxt">The planner above is this seat. It starts from the same baseline the board signs off, strand by strand, so whatever plan you build there is the real number with your changes applied.</p>
-   <p style="margin-top:16px"><button class="chip" id="th-open-planner">Open the planner ↑</button></p>
-  </div><div><p class="pk">What the CSO gets from each strand</p><div class="seats">${COLS.map(c=>`<div class="seatline"><span class="who">${c.t.toUpperCase()}</span><span>${c.seats.cso}</span></div>`).join('')}</div></div></div>`;
+   <p class="pk" style="color:${S.hex}">${tr("CSO, scenario planner")}</p><h2 class="ptitle">${tr("The CSO reads the thread as carbon")}</h2>
+   <p class="ptxt">${tr("The planner above is this seat. It starts from the same baseline the board signs off, strand by strand, so whatever plan you build there is the real number with your changes applied.")}</p>
+   <p style="margin-top:16px"><button class="chip" id="th-open-planner">${tr("Open the planner ↑")}</button></p>
+  </div><div><p class="pk">${tr("What the CSO gets from each strand")}</p><div class="seats">${COLS.map(c=>`<div class="seatline"><span class="who">${c.t.toUpperCase()}</span><span>${c.seats.cso}</span></div>`).join('')}</div></div></div>`;
   byId('th-open-planner').onclick=()=>onOpenPlanner&&onOpenPlanner();
 }
 function renderTrace(tid){
@@ -365,10 +370,10 @@ function renderTrace(tid){
   const rows=PHASES.map(([id,lab])=>`<li data-ph="${id}"><span class="ph">${lab}</span><span>${T.steps[id]}</span></li>`).join('')+
     SEAT_ORDER.map(k=>`<li data-ph="${k}" class="seat"><span class="ph" style="color:${SEATS[k].hex}">${SEATS[k].who}</span><span>${T.steps[k]}</span></li>`).join('');
   panel.innerHTML=`<div class="pgrid"><div>
-    <p class="pk">Worked example from ${c.t}</p><h2 class="ptitle">${T.t}</h2>
-    <p class="ptxt">This is one record followed from the source system to every seat. The green pulse is the record, and each line on the right lights up as it clears a stage or a gate. You can recompute every figure from the line above it.</p>
-    <p class="ptxt"><b>Why it matters:</b> ${c.how}</p>
-    <p style="margin-top:16px"><button class="chip" id="replay">↻ Replay</button></p>
+    <p class="pk">${tr('Worked example from {source}',{source:c.t})}</p><h2 class="ptitle">${T.t}</h2>
+    <p class="ptxt">${tr("This is one record followed from the source system to every seat. The green pulse is the record, and each line on the right lights up as it clears a stage or a gate. You can recompute every figure from the line above it.")}</p>
+    <p class="ptxt"><b>${tr("Why it matters:")}</b> ${c.how}</p>
+    <p style="margin-top:16px"><button class="chip" id="replay">${tr("↻ Replay")}</button></p>
   </div><div><ul class="receipt" id="rcpt">${rows}</ul></div></div>`;
   byId('replay').onclick=()=>startTrace(tid);
 }

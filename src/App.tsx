@@ -10,6 +10,7 @@ import About from './pages/About';
 import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
 import Platform from './pages/Platform';
+import { tr, useLang } from './i18n';
 
 // Reset scroll on route change so client-side navigation opens each page at the top
 const ScrollToTop: React.FC = () => {
@@ -43,12 +44,21 @@ const PageWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
 function App() {
   useEffect(() => startSmoothScroll(), []);
+  const lang = useLang();
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = tr('SustainIT: Decarbonise your IT');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', tr('SustainIT measures, explains and reduces the carbon, cost and compliance footprint of your IT: cloud, data centres, endpoints, vendors, business applications and AI.'));
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  }, [lang]);
 
   return (
     <MotionConfig reducedMotion="user">
     <Router>
       <ScrollToTop />
-      <Routes>
+      {/* a fresh tree per language, so split and pinned text is rebuilt from the new strings */}
+      <Routes key={lang}>
         <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
         <Route path="/platform" element={<PageWrapper><Platform /></PageWrapper>} />
         <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />

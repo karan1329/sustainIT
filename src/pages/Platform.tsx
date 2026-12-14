@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import SourcesFanIn from '../components/platform/SourcesFanIn';
@@ -5,6 +6,7 @@ import PlanTo2030 from '../components/platform/PlanTo2030';
 import WorkloadMatrix from '../components/platform/WorkloadMatrix';
 import Thread from '../components/platform/thread/Thread';
 import Method from '../components/platform/Method';
+import LetsSustainIT from '../components/LetsSustainIT';
 import { scrollToElement } from '../lib/smoothScroll';
 
 const display = { fontFamily: 'Clash Grotesk, sans-serif' };
@@ -34,13 +36,13 @@ const Platform: React.FC = () => {
       <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-20 sm:pt-28 pb-24 sm:pb-32">
         <motion.div {...rise} className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#95959D]">Where the numbers come from</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#95959D]">{tr("Where the numbers come from")}</p>
             <h1 className="mt-4 text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-[#1C1C1C]" style={{ ...display, fontWeight: 500 }}>
-              We read the systems you already pay for.
+              {tr("We read the systems you already pay for.")}
             </h1>
           </div>
           <p className="text-[17px] leading-relaxed text-[#595959] max-w-xl">
-            Every large company now has an IT carbon number, but the numbers aren't reconciled, they can't be defended and they rarely lead to action. More than 35 live connectors read your cloud bills, purchase orders, device telemetry, vendor invoices and AI usage directly, and CSV or API ingestion covers the rest, each on its own refresh schedule.
+            {tr("Every large company now has an IT carbon number, but the numbers aren't reconciled, they can't be defended and they rarely lead to action. More than 35 live connectors read your cloud bills, purchase orders, device telemetry, vendor invoices and AI usage directly, and CSV or API ingestion covers the rest, each on its own refresh schedule.")}
           </p>
         </motion.div>
         <div className="mt-16 sm:mt-20">
@@ -55,15 +57,15 @@ const Platform: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 sm:py-32">
           <motion.div {...rise} className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#95959D]">Scenario planner</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#95959D]">{tr("Scenario planner")}</p>
               <h2 className="mt-4 text-4xl sm:text-5xl leading-[1.08] text-[#1C1C1C]" style={{ ...display, fontWeight: 500 }}>
-                See whether your plan gets you to 2030
+                {tr("See whether your plan gets you to 2030")}
               </h2>
               <p className="mt-5 text-[17px] leading-relaxed text-[#595959]">
-                The planner works from the same baseline the board signs off, strand by strand, so a scenario is the real number with your changes applied and nobody has to reconcile it later.
+                {tr("The planner works from the same baseline the board signs off, strand by strand, so a scenario is the real number with your changes applied and nobody has to reconcile it later.")}
               </p>
             </div>
-            <div role="tablist" aria-label="Planner view" className="inline-flex self-start lg:self-auto p-1 rounded-full bg-white border border-[#E4E4E4]">
+            <div role="tablist" aria-label={tr("Planner view")} className="inline-flex self-start lg:self-auto p-1 rounded-full bg-white border border-[#E4E4E4]">
               {TABS.map((t) => (
                 <button
                   key={t.id}
@@ -71,10 +73,10 @@ const Platform: React.FC = () => {
                   type="button"
                   aria-selected={tab === t.id}
                   onClick={() => setTab(t.id)}
-                  className={`relative rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors ${tab === t.id ? 'text-white' : 'text-[#676767] hover:text-[#1C1C1C]'}`}
+                  className={`relative rounded-full px-3.5 sm:px-5 py-2.5 text-[13px] sm:text-sm font-semibold leading-tight sm:whitespace-nowrap transition-colors ${tab === t.id ? 'text-white' : 'text-[#676767] hover:text-[#1C1C1C]'}`}
                 >
                   {tab === t.id && <motion.span layoutId="planner-tab" className="absolute inset-0 rounded-full bg-[#1C1C1C]" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
-                  <span className="relative">{t.label}</span>
+                  <span className="relative">{tr(t.label)}</span>
                 </button>
               ))}
             </div>
@@ -100,13 +102,13 @@ const Platform: React.FC = () => {
       <section className="max-w-[1680px] mx-auto px-6 lg:px-10 pt-24 sm:pt-32">
         <motion.div {...rise} className="max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#95959D]">How the number is built</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#95959D]">{tr("How the number is built")}</p>
             <h2 className="mt-4 text-4xl sm:text-5xl leading-[1.08] text-[#1C1C1C]" style={{ ...display, fontWeight: 500 }}>
-              Every tonne of your IT carbon, traced from the row it came from to the board pack
+              {tr("Every tonne of your IT carbon, traced from the row it came from to the board pack")}
             </h2>
           </div>
           <p className="text-[17px] leading-relaxed text-[#595959] max-w-xl">
-            We compute the number once and run it through five assurance gates before anyone sees it. Then it goes to the people who have to act on it, so the CIO reads it as cost, the CSO as carbon, compliance as a disclosure and the board as all three together. Click a source, a gate or a seat, or follow one of the worked examples from start to finish.
+            {tr("We compute the number once and run it through five assurance gates before anyone sees it. Then it goes to the people who have to act on it, so the CIO reads it as cost, the CSO as carbon, compliance as a disclosure and the board as all three together. Click a source, a gate or a seat, or follow one of the worked examples from start to finish.")}
           </p>
         </motion.div>
         <div className="mt-14 sm:mt-16">
@@ -115,18 +117,10 @@ const Platform: React.FC = () => {
       </section>
 
       {/* close */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-24 sm:py-32">
-        <motion.div {...rise} className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-          <h2 className="text-4xl sm:text-5xl leading-[1.08] max-w-2xl" style={{ ...display, fontWeight: 500 }}>
-            See it with an estate that looks like yours
-          </h2>
-          <button
-            type="button"
-            onClick={() => window.open('https://www.birchlogic.com/contact', '_blank')}
-            className="self-start md:self-auto rounded-full bg-[#28A462] hover:bg-[#228B54] text-white font-semibold px-7 py-3.5 transition-colors"
-          >
-            Book Demo
-          </button>
+      <section className="px-6 lg:px-8 py-24 sm:py-32 text-center">
+        <motion.div {...rise}>
+          <LetsSustainIT />
+          <p className="mt-6 text-[17px] text-[#595959]">{tr("See it with an estate that looks like yours.")}</p>
         </motion.div>
       </section>
     </div>

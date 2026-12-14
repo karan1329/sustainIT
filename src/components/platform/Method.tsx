@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import React from 'react';
 import { motion } from 'framer-motion';
 
@@ -31,13 +32,13 @@ const Method: React.FC = () => (
       className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-end"
     >
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#95959D]">How we calculate</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#95959D]">{tr("How we calculate")}</p>
         <h2 className="mt-4 text-4xl sm:text-5xl leading-[1.08] text-[#1C1C1C]" style={{ ...display, fontWeight: 500 }}>
-          Start with the data you have
+          {tr("Start with the data you have")}
         </h2>
       </div>
       <p className="text-[17px] leading-relaxed text-[#595959] max-w-xl">
-        Every device, server and service is measured at the best level its data allows, and the level travels with the number, so you can see how far to trust it and what to collect next.
+        {tr("Every device, server and service is measured at the best level its data allows, and the level travels with the number, so you can see how far to trust it and what to collect next.")}
       </p>
     </motion.div>
 
@@ -45,20 +46,20 @@ const Method: React.FC = () => (
       {LEVELS.map((l) => (
         <li key={l.id} className="grid grid-cols-[3rem_1fr_auto] md:grid-cols-[4rem_16rem_1fr_7rem] gap-x-4 gap-y-1 items-baseline border-t border-[#EDEDEB] py-5">
           <span className="text-lg text-[#28A462]" style={{ ...display, fontWeight: 500 }}>{l.id}</span>
-          <span className="text-[15px] font-semibold text-[#1C1C1C]">{l.name}</span>
-          <span className="order-4 md:order-none col-start-2 col-span-2 md:col-auto text-[14px] leading-relaxed text-[#676767]">{l.from}</span>
-          <span className="text-xl sm:text-2xl text-right tabular-nums text-[#1C1C1C] whitespace-nowrap" style={{ ...display, fontWeight: 500 }}>{l.range}</span>
+          <span className="text-[15px] font-semibold text-[#1C1C1C]">{tr(l.name)}</span>
+          <span className="order-4 md:order-none col-start-2 col-span-2 md:col-auto text-[14px] leading-relaxed text-[#676767]">{tr(l.from)}</span>
+          <span className="text-xl sm:text-2xl text-right tabular-nums text-[#1C1C1C] whitespace-nowrap" style={{ ...display, fontWeight: 500 }}>{tr(l.range)}</span>
         </li>
       ))}
     </ol>
 
     <ul className="mt-12 flex flex-wrap gap-3">
       {STANDARDS.map((s) => (
-        <li key={s} className="rounded-full bg-[#F4F4F3] px-4 py-2 text-[13px] font-medium text-[#3F3F46]">{s}</li>
+        <li key={s} className="rounded-full bg-[#F4F4F3] px-4 py-2 text-[13px] font-medium text-[#3F3F46]">{tr(s)}</li>
       ))}
     </ul>
     <p className="mt-6 text-xs text-[#95959D] max-w-2xl">
-      Birchlogic is an organisational member of Boavizta, whose open component model fills in where a manufacturer has not published a footprint.
+      {tr("Birchlogic is an organisational member of Boavizta, whose open component model fills in where a manufacturer has not published a footprint.")}
     </p>
   </section>
 );

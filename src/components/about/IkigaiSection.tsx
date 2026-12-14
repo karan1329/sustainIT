@@ -1,3 +1,5 @@
+import IkigaiDe from './IkigaiDe';
+import { tr, getLang } from '../../i18n';
 import React from 'react';
 import { motion } from 'framer-motion';
 import IkigaiDiagram from '../../assets/IkigaiDiagram.svg';
@@ -13,10 +15,10 @@ const IkigaiSection: React.FC = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl font-bold mb-4">Birchlogic's Ikigai</h2>
+          <h2 className="text-5xl font-bold mb-4">{tr("Birchlogic's Ikigai")}</h2>
           <p className="text-xl text-gray-400">
-            The Reason We Exist at the Crossroads of<br />
-            Cybersecurity × Sustainability
+            {tr("The Reason We Exist at the Crossroads of")}<br />
+            {tr("Cybersecurity × Sustainability")}
           </p>
         </motion.div>
 
@@ -26,7 +28,7 @@ const IkigaiSection: React.FC = () => {
           transition={{ duration: 1, delay: 0.2 }}
           className="mb-20 flex justify-center"
         >
-          <img src={IkigaiDiagram} alt='Birchlogic Ikigai diagram: cybersecurity and sustainability' className='w-full max-w-[56rem] h-auto' />
+          {getLang() === 'de' ? <IkigaiDe /> : <img src={IkigaiDiagram} alt={tr("Birchlogic Ikigai diagram: cybersecurity and sustainability")} className='w-full max-w-[56rem] h-auto' />}
         </motion.div>
 
         <motion.p
@@ -38,7 +40,7 @@ const IkigaiSection: React.FC = () => {
             fontFamily: 'Clash Grotesk'
           }}
         >
-          To safeguard the digital future while regenerating the planet, delivering secure, low-carbon technology that lets organisations grow responsibly.
+          {tr("To safeguard the digital future while regenerating the planet, delivering secure, low-carbon technology that lets organisations grow responsibly.")}
         </motion.p>
       </div>
     </div>

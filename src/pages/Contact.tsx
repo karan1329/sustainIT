@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import TurnstileWidget from '../components/TurnstileWidget';
@@ -39,7 +40,7 @@ const Contact: React.FC = () => {
     e.preventDefault();
     setTurnstileError(null);
     if (!turnstileToken) {
-      setTurnstileError("Please verify you are human.");
+      setTurnstileError(tr("Please verify you are human."));
       return;
     }
     setIsSubmitting(true);
@@ -48,7 +49,7 @@ const Contact: React.FC = () => {
       await contactService.submitContactForm(formData, turnstileToken);
       setSubmitStatus({
         type: "success",
-        message: "Thank you for your message. We'll get back to you soon."
+        message: tr("Thank you for your message. We'll get back to you soon.")
       });
       setFormData({
         firstName: "",
@@ -61,7 +62,7 @@ const Contact: React.FC = () => {
     } catch {
       setSubmitStatus({
         type: "error",
-        message: "Failed to submit the form. Please try again later."
+        message: tr("Failed to submit the form. Please try again later.")
       });
     } finally {
       setIsSubmitting(false);
@@ -79,7 +80,7 @@ const Contact: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             className="inline-block bg-[#28A462]/10 text-[#28A462] px-4 py-1 rounded-full text-sm font-medium mb-4"
           >
-            Contact Us
+            {tr("Contact Us")}
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -91,7 +92,7 @@ const Contact: React.FC = () => {
               fontWeight: 500
             }}
           >
-            Get in Touch
+            {tr("Get in Touch")}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -103,7 +104,7 @@ const Contact: React.FC = () => {
               fontWeight: 500
             }}
           >
-            Have questions about our solutions? We're here to help you build a more sustainable future. You can also write to <a href="mailto:hi@birchlogic.com" className="text-[#28A462] underline underline-offset-4">hi@birchlogic.com</a>.
+            {tr("Have questions about our solutions? We're here to help you build a more sustainable future. You can also write to")} <a href="mailto:hi@birchlogic.com" className="text-[#28A462] underline underline-offset-4">hi@birchlogic.com</a>.
           </motion.p>
         </div>
 
@@ -117,7 +118,7 @@ const Contact: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label htmlFor="firstName" className="block text-sm font-medium text-gray-300 mb-2">
-                  First Name *
+                  {tr("First Name *")}
                 </label>
                 <input
                   type="text"
@@ -127,12 +128,12 @@ const Contact: React.FC = () => {
                   value={formData.firstName}
                   onChange={handleInputChange}
                   className="w-full px-4 py-3 bg-[#141414] border border-gray-800 rounded-lg focus:outline-none focus:border-[#28A462] text-white"
-                  placeholder="Enter your first name"
+                  placeholder={tr("Enter your first name")}
                 />
               </div>
               <div>
                 <label htmlFor="lastName" className="block text-sm font-medium text-gray-300 mb-2">
-                  Last Name *
+                  {tr("Last Name *")}
                 </label>
                 <input
                   type="text"
@@ -142,14 +143,14 @@ const Contact: React.FC = () => {
                   value={formData.lastName}
                   onChange={handleInputChange}
                   className="w-full px-4 py-3 bg-[#141414] border border-gray-800 rounded-lg focus:outline-none focus:border-[#28A462] text-white"
-                  placeholder="Enter your last name"
+                  placeholder={tr("Enter your last name")}
                 />
               </div>
             </div>
 
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                Email Address *
+                {tr("Email Address *")}
               </label>
               <input
                 type="email"
@@ -159,13 +160,13 @@ const Contact: React.FC = () => {
                 value={formData.email}
                 onChange={handleInputChange}
                 className="w-full px-4 py-3 bg-[#141414] border border-gray-800 rounded-lg focus:outline-none focus:border-[#28A462] text-white"
-                placeholder="Enter your email address"
+                placeholder={tr("Enter your email address")}
               />
             </div>
 
             <div>
               <label htmlFor="company" className="block text-sm font-medium text-gray-300 mb-2">
-                Company Name *
+                {tr("Company Name *")}
               </label>
               <input
                 type="text"
@@ -175,13 +176,13 @@ const Contact: React.FC = () => {
                 value={formData.company}
                 onChange={handleInputChange}
                 className="w-full px-4 py-3 bg-[#141414] border border-gray-800 rounded-lg focus:outline-none focus:border-[#28A462] text-white"
-                placeholder="Enter your company name"
+                placeholder={tr("Enter your company name")}
               />
             </div>
 
             <div>
               <label htmlFor="subject" className="block text-sm font-medium text-gray-300 mb-2">
-                Subject *
+                {tr("Subject *")}
               </label>
               <input
                 type="text"
@@ -191,13 +192,13 @@ const Contact: React.FC = () => {
                 value={formData.subject}
                 onChange={handleInputChange}
                 className="w-full px-4 py-3 bg-[#141414] border border-gray-800 rounded-lg focus:outline-none focus:border-[#28A462] text-white"
-                placeholder="Enter the subject"
+                placeholder={tr("Enter the subject")}
               />
             </div>
 
             <div>
               <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
-                Message *
+                {tr("Message *")}
               </label>
               <textarea
                 id="message"
@@ -207,7 +208,7 @@ const Contact: React.FC = () => {
                 onChange={handleInputChange}
                 rows={6}
                 className="w-full px-4 py-3 bg-[#141414] border border-gray-800 rounded-lg focus:outline-none focus:border-[#28A462] text-white resize-none"
-                placeholder="Enter your message"
+                placeholder={tr("Enter your message")}
               />
             </div>
 
@@ -243,7 +244,7 @@ const Contact: React.FC = () => {
                   isSubmitting ? 'opacity-50 cursor-not-allowed' : ''
                 }`}
               >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+                {isSubmitting ? tr("Sending...") : tr("Send Message")}
               </button>
             </div>
           </form>

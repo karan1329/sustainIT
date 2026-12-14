@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -104,7 +105,7 @@ export default function LeadersCards() {
               lineHeight: '120%',
             }}
           >
-            {data.title}
+            {tr(data.title)}
           </h3>
           
           <p 
@@ -115,7 +116,7 @@ export default function LeadersCards() {
               lineHeight: '1.8em',
             }}
           >
-            {data.description}
+            {tr(data.description)}
           </p>
         </div>
       </div>
@@ -133,9 +134,9 @@ export default function LeadersCards() {
                 fontWeight: 500,
                 lineHeight: '120%',
             }}>
-              Built for CIOs, CTOs{' '}
-              <span className="block">& sustainability</span>
-              <span className="block">leaders</span>
+              {tr("Built for CIOs, CTOs")}{' '}
+              <span className="block">{tr("& sustainability")}</span>
+              <span className="block">{tr("leaders")}</span>
             </h2>
           </div>
 

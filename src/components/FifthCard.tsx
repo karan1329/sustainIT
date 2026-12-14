@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import Feature1 from '../assets/product/sku.webp';
@@ -31,7 +32,7 @@ export default function FifthCard() {
             lineHeight: '120%',
             letterSpacing: '0%'
           }}>
-            <span className='text-white'>This isn’t just software. It’s a shift.</span>
+            <span className='text-white'>{tr("This isn’t just software. It’s a shift.")}</span>
           </h2>
         </div>
 
@@ -49,8 +50,8 @@ export default function FifthCard() {
               fontWeight: 500,
               lineHeight: '120%',
               letterSpacing: '0%'
-            }}>Custom SKU Builder</h4>
-            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Manufacturer footprints where they exist and Boavizta's open component model where they don't, with the range kept. It handles the odd things too, like a depot vending machine.</p>
+            }}>{tr("Custom SKU Builder")}</h4>
+            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">{tr("Manufacturer footprints where they exist and Boavizta's open component model where they don't, with the range kept. It handles the odd things too, like a depot vending machine.")}</p>
           </div>
 
           {/* Card 2 - Real-time Monitoring */}
@@ -65,8 +66,8 @@ export default function FifthCard() {
               fontWeight: 500,
               lineHeight: '120%',
               letterSpacing: '0%'
-            }}>Instant Exports</h4>
-            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Board pack, monthly IT carbon report, BRSR annex and CSRD datapoints, each laid out for the person who reads it.</p>
+            }}>{tr("Instant Exports")}</h4>
+            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">{tr("Board pack, monthly IT carbon report, BRSR annex and CSRD datapoints, each laid out for the person who reads it.")}</p>
           </div>
 
           {/* Card 3 - Cost Optimization */}
@@ -81,8 +82,8 @@ export default function FifthCard() {
               fontWeight: 500,
               lineHeight: '120%',
               letterSpacing: '0%'
-            }}>What-if Scenarios</h4>
-            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Test a plan before committing to it, such as moving workloads to a cleaner region or keeping laptops a year longer, and see whether it reaches the target.</p>
+            }}>{tr("What-if Scenarios")}</h4>
+            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">{tr("Test a plan before committing to it, such as moving workloads to a cleaner region or keeping laptops a year longer, and see whether it reaches the target.")}</p>
           </div>
 
           {/* Card 4 - Compliance Reporting */}
@@ -92,8 +93,8 @@ export default function FifthCard() {
                 <img loading="lazy" decoding="async" src={Feature4} alt="Integrations and connectors screen" className=" w-auto" />
               </div>
               </div>
-              <h4 className="text-md font-bold mb-3 text-white pl-4 pr-4">35+ Live Connectors</h4>
-            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">AWS connects through a cross-account role, Intune through admin consent, and anything without an API comes in as a file. Access is read-only.</p>
+              <h4 className="text-md font-bold mb-3 text-white pl-4 pr-4">{tr("35+ Live Connectors")}</h4>
+            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">{tr("AWS connects through a cross-account role, Intune through admin consent, and anything without an API comes in as a file. Access is read-only.")}</p>
           </div>
 
           {/* Card 5 - Cloud Integration */}
@@ -108,8 +109,8 @@ export default function FifthCard() {
               fontWeight: 500,
               lineHeight: '120%',
               letterSpacing: '0%'
-            }}>AI, Counted Properly</h4>
-            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Tokens, cost and carbon by model and provider, plus what token metering misses, like idle GPUs and the hardware underneath.</p>
+            }}>{tr("AI, Counted Properly")}</h4>
+            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">{tr("Tokens, cost and carbon by model and provider, plus what token metering misses, like idle GPUs and the hardware underneath.")}</p>
           </div>
 
           {/* Card 6 - AI-Powered Insights */}
@@ -124,8 +125,8 @@ export default function FifthCard() {
               fontWeight: 500,
               lineHeight: '120%',
               letterSpacing: '0%'
-            }}>GreenThread Lineage</h4>
-            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">Every figure traces back to its source, through the dataset and the factor that produced it.</p>
+            }}>{tr("GreenThread Lineage")}</h4>
+            <p className="text-[#95959D] text-sm pl-4 pr-4 pb-4">{tr("Every figure traces back to its source, through the dataset and the factor that produced it.")}</p>
           </div>
 
         </div>

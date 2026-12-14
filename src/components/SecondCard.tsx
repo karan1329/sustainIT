@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import React from 'react';
 import LineReveal from './LineReveal';
 
@@ -15,36 +16,36 @@ const SecondCard: React.FC = () => {
           {/* The frontier */}
           <div className="flex flex-col gap-6 md:gap-8">
             <LineReveal as="h2" className={heading} style={display}>
-              Enterprise IT is the new carbon frontier
+              {tr("Enterprise IT is the new carbon frontier")}
             </LineReveal>
             <LineReveal className={body} style={display} delay={0.15}>
-              Data centres, AI workloads and a laptop refresh every three years now add up to one of the fastest-growing lines in a company's footprint. Your auditor, your biggest customers and your parent company are starting to ask about it. Decarbonising IT is no longer optional. Proving it isn't either.
+              {tr("Data centres, AI workloads and a laptop refresh every three years now add up to one of the fastest-growing lines in a company's footprint. Your auditor, your biggest customers and your parent company are starting to ask about it. Decarbonising IT is no longer optional. Proving it isn't either.")}
             </LineReveal>
           </div>
 
           {/* The problem */}
           <div className="flex flex-col gap-6 md:gap-8">
             <LineReveal as="h2" className={heading} style={display}>
-              Carbon goals are easy to set. Hard to deliver. Harder to defend.
+              {tr("Carbon goals are easy to set. Hard to deliver. Harder to defend.")}
             </LineReveal>
             <LineReveal className={body} style={display} delay={0.15}>
-              Most IT teams already have a carbon number. Usually they have three: one from the cloud console, one from the FinOps tool and one from a spend-based estimate. None of them agree, and none would survive an audit. Without a number you trust, you can't tell what to cut first, or show that anything you cut made a difference.
+              {tr("Most IT teams already have a carbon number. Usually they have three: one from the cloud console, one from the FinOps tool and one from a spend-based estimate. None of them agree, and none would survive an audit. Without a number you trust, you can't tell what to cut first, or show that anything you cut made a difference.")}
             </LineReveal>
           </div>
 
           {/* The answer */}
           <div className="flex flex-col gap-6 md:gap-8">
             <LineReveal as="h2" className={heading} style={{ ...display, color: '#28A462' }}>
-              We believe IT can do better.
+              {tr("We believe IT can do better.")}
             </LineReveal>
             <LineReveal className={body} style={display} delay={0.15}>
-              Measure every tonne from the record that created it. Cut it with actions ranked by carbon and cost. Prove it with a receipt your auditor can follow.
+              {tr("Measure every tonne from the record that created it. Cut it with actions ranked by carbon and cost. Prove it with a receipt your auditor can follow.")}
             </LineReveal>
           </div>
 
           {/* The close */}
           <LineReveal as="p" className={heading} style={display}>
-            Decarbonise your IT. And prove every tonne of it.
+            {tr("Decarbonise your IT. And prove every tonne of it.")}
           </LineReveal>
         </div>
       </div>

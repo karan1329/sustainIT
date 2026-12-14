@@ -1,12 +1,13 @@
+import { tr } from '../i18n';
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SplitType from 'split-type';
-import Image1 from '../assets/product/visibility.webp';
-import Image2 from '../assets/product/baseline.webp';
+import Image1 from '../assets/product/snapshot.webp';
+import Image2 from '../assets/product/quality.webp';
 import Image3 from '../assets/product/audit.webp';
-import Image4 from '../assets/product/recommendations.webp';
-import Image5 from '../assets/product/targets.webp';
+import Image4 from '../assets/product/chart.webp';
+import Image5 from '../assets/product/esrs.webp';
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
@@ -123,16 +124,16 @@ const ThirdCard: React.FC = () => {
                    lineHeight: '140%', 
                    letterSpacing: '0%' 
                  }}>
-                   <span className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl">We start with visibility</span>
+                   <span className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl">{tr("We start with visibility")}</span>
                    <br />
-                   <span className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl">and move toward action.</span>
+                   <span className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl">{tr("and move toward action.")}</span>
                  </div>
                </div>
                
                {/* Right Section */}
                <div className="flex-1 flex flex-col justify-center lg:pl-8">
                  <p className="stagger-description text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed">
-                   SustainIT is built for CIOs, IT architects, sustainability leaders, and cloud teams who want to do more than guess.
+                   {tr("SustainIT is built for CIOs, IT architects, sustainability leaders, and cloud teams who want to do more than guess.")}
                  </p>
                </div>
              </div>
@@ -146,7 +147,7 @@ const ThirdCard: React.FC = () => {
             <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0">
               {/* Left Side - Image */}
               <div className="flex justify-center lg:justify-end">
-                <img loading="lazy" decoding="async" src={Image1} alt="Unified IT visibility dashboard" className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
+                <img loading="lazy" decoding="async" src={Image1} alt={tr("IT Snapshot: spend, emissions, readiness and waste")} className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
               </div>
               
               {/* Right Side - Content */}
@@ -156,20 +157,20 @@ const ThirdCard: React.FC = () => {
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
-                }}>Unified IT Visibility</h1>
+                }}>{tr("Unified IT Visibility")}</h1>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed mb-6" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
-                }}>One view, so the board, IT and finance read the same figure.</p>
+                }}>{tr("One view, so the board, IT and finance read the same figure.")}</p>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-md lg:text-lg leading-relaxed" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  Cloud, data centres, endpoints, IT vendors, business applications and AI sit side by side, with trends and variance at each source's own refresh rate. More than 35 live connectors bring the data in, and CSV or API ingestion covers the rest.</p>
+                  {tr("Cloud, data centres, endpoints, IT vendors, business applications and AI sit side by side, with trends and variance at each source's own refresh rate. More than 35 live connectors bring the data in, and CSV or API ingestion covers the rest.")}</p>
               </div>
             </div>
           </div>
@@ -183,7 +184,7 @@ const ThirdCard: React.FC = () => {
             <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0">
               {/* Left Side - Image */}
               <div className="flex justify-center lg:justify-end">
-                <img loading="lazy" decoding="async" src={Image2} alt="Intelligence layer building emission baselines" className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
+                <img loading="lazy" decoding="async" src={Image2} alt={tr("Data quality score by module")} className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
               </div>
               
               {/* Right Side - Content */}
@@ -193,21 +194,21 @@ const ThirdCard: React.FC = () => {
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
-                }}>Start with the data you have</h1>
+                }}>{tr("Start with the data you have")}</h1>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed mb-6" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  Each device, server and service is measured at the best level its data allows.</p>
+                  {tr("Each device, server and service is measured at the best level its data allows.")}</p>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-md lg:text-lg leading-relaxed" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  That runs from live telemetry down to spend, in five grades from F1 to F5, and the grade sets the uncertainty on the number. Where a manufacturer has published a footprint we use it, and where it hasn't we model it with Boavizta's open component model and keep the range.
+                  {tr("That runs from live telemetry down to spend, in five grades from F1 to F5, and the grade sets the uncertainty on the number. Where a manufacturer has published a footprint we use it, and where it hasn't we model it with Boavizta's open component model and keep the range.")}
                 </p>
               </div>
             </div>
@@ -222,7 +223,7 @@ const ThirdCard: React.FC = () => {
             <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0">
               {/* Left Side - Image */}
               <div className="flex justify-center lg:justify-end">
-                <img loading="lazy" decoding="async" src={Image3} alt="Audit trail for every metric" className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
+                <img loading="lazy" decoding="async" src={Image3} alt={tr("Audit trail for every metric")} className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
               </div>
               
               {/* Right Side - Content */}
@@ -232,21 +233,21 @@ const ThirdCard: React.FC = () => {
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
-                }}>Data Auditability & Compliance</h1>
+                }}>{tr("Data Auditability & Compliance")}</h1>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed mb-6" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  Each figure keeps its source, method and confidence score.</p>
+                  {tr("Each figure keeps its source, method and confidence score.")}</p>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-md lg:text-lg leading-relaxed" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  GreenThread lineage links carbon across workloads, devices, applications and vendors, back to the source row. When a regulator, investor or auditor asks how you got a figure, you open it and show them.
+                  {tr("GreenThread lineage links carbon across workloads, devices, applications and vendors, back to the source row. When a regulator, investor or auditor asks how you got a figure, you open it and show them.")}
                 </p>
               </div>
             </div>
@@ -261,7 +262,7 @@ const ThirdCard: React.FC = () => {
             <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0">
               {/* Left Side - Image */}
               <div className="flex justify-center lg:justify-end">
-                <img loading="lazy" decoding="async" src={Image4} alt="Recommendation engine playbooks" className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
+                <img loading="lazy" decoding="async" src={Image4} alt={tr("Impact against effort chart of open actions")} className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
               </div>
               
               {/* Right Side - Content */}
@@ -271,14 +272,14 @@ const ThirdCard: React.FC = () => {
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
-                }}>Recommendation Engine</h1>
+                }}>{tr("Recommendation Engine")}</h1>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed mb-6" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  Open actions ranked by carbon saved, effort and money.
+                  {tr("Open actions ranked by carbon saved, effort and money.")}
                 </p>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-md lg:text-lg leading-relaxed" style={{ 
                   fontFamily: 'Manrope', 
@@ -286,7 +287,7 @@ const ThirdCard: React.FC = () => {
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  A library of 24 tested rules does the ranking, the quick wins stand out on an impact against effort chart, and each action is followed until the saving shows up in your numbers.
+                  {tr("A library of 24 tested rules does the ranking, the quick wins stand out on an impact against effort chart, and each action is followed until the saving shows up in your numbers.")}
                 </p>
               </div>
             </div>
@@ -301,7 +302,7 @@ const ThirdCard: React.FC = () => {
             <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0">
               {/* Left Side - Image */}
               <div className="flex justify-center lg:justify-end">
-                <img loading="lazy" decoding="async" src={Image5} alt="IT carbon data flowing into ESG frameworks" className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
+                <img loading="lazy" decoding="async" src={Image5} alt={tr("ESRS map of disclosure requirements")} className="w-full max-w-md sm:max-w-xl lg:max-w-2xl h-auto" />
               </div>
               
               {/* Right Side - Content */}
@@ -311,14 +312,14 @@ const ThirdCard: React.FC = () => {
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
-                }}>Fits into your broader ESG goals</h1>
+                }}>{tr("Fits into your broader ESG goals")}</h1>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-lg lg:text-xl leading-relaxed mb-6" style={{ 
                   fontFamily: 'Manrope', 
                   fontWeight: 500, 
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  IT progress, framed by your enterprise targets.
+                  {tr("IT progress, framed by your enterprise targets.")}
                 </p>
                 <p className="text-gray-400 text-center lg:text-left text-base sm:text-md lg:text-lg leading-relaxed" style={{ 
                   fontFamily: 'Manrope', 
@@ -326,7 +327,7 @@ const ThirdCard: React.FC = () => {
                   lineHeight: '140%', 
                   letterSpacing: '0%' 
                 }}>
-                  Each figure is filed against the line it feeds, whether that is BRSR Core, CSRD and ESRS, IFRS S2, CDP or GRI, with progress tracked against your SBTi target and an evidence pack for the auditor. You pick a compliance profile at the start and the frameworks follow from it.
+                  {tr("Each figure is filed against the line it feeds, whether that is BRSR Core, CSRD and ESRS, IFRS S2, CDP or GRI, with progress tracked against your SBTi target and an evidence pack for the auditor. You pick a compliance profile at the start and the frameworks follow from it.")}
                 </p>
               </div>
             </div>
@@ -344,8 +345,8 @@ const ThirdCard: React.FC = () => {
                    lineHeight: '140%', 
                    letterSpacing: '0%' 
                  }}>
-                   <span className="text-white" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '140%', letterSpacing: '0%' }}>No fluff. </span>
-                   <span className="text-[#28A462]">No greenwashing.</span>
+                   <span className="text-white" style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '140%', letterSpacing: '0%' }}>{tr("No fluff.")} </span>
+                   <span className="text-[#28A462]">{tr("No greenwashing.")}</span>
                 </h1>
                 <p className="text-white text-center text-base sm:text-lg lg:text-xl leading-relaxed" style={{ 
                    fontFamily: 'Manrope', 
@@ -353,7 +354,7 @@ const ThirdCard: React.FC = () => {
                    lineHeight: '140%', 
                    letterSpacing: '0%' 
                  }}>
-                  Just real decisions backed by real data.
+                  {tr("Just real decisions backed by real data.")}
                 </p>
                 <div className="flex items-center justify-center gap-2 text-center text-base sm:text-lg lg:text-[1.5rem]" style={{ 
                    fontFamily: 'Manrope', 
@@ -361,10 +362,10 @@ const ThirdCard: React.FC = () => {
                    lineHeight: '140%', 
                    letterSpacing: '0%' 
                  }}>
-                  <span className="text-[#28A462]">auditable,</span>
-                  <span className="text-[#28A462]">transparent</span>
-                  <span className="text-white">and</span>
-                  <span className="text-[#28A462]">actionable.</span>
+                  <span className="text-[#28A462]">{tr("auditable,")}</span>
+                  <span className="text-[#28A462]">{tr("transparent")}</span>
+                  <span className="text-white">{tr("and")}</span>
+                  <span className="text-[#28A462]">{tr("actionable.")}</span>
                 </div>
               </div>
            </div>

@@ -1,3 +1,4 @@
+import { tr, getLang } from '../i18n';
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -42,6 +43,27 @@ const partnerLogos = [
   { src: client_lambdavision, scale: 0.734, name: 'LambdaVision' },
 ];
 
+// the intro plays once per visit
+let introPlayed = false;
+
+const ROTATION = [
+  {
+    lang: 'en',
+    intro: 'SustainIT measures, explains and reduces the carbon, cost and compliance footprint of your IT: cloud, data centres, endpoints, vendors, business applications and AI.',
+    features: ['See every estate in one view', 'Prove every figure', 'Act on what saves most'],
+  },
+  {
+    lang: 'de',
+    intro: 'SustainIT misst, erklärt und senkt den CO₂-, Kosten- und Compliance-Fußabdruck Ihrer IT: Cloud, Rechenzentren, Endgeräte, Lieferanten, Geschäftsanwendungen und KI.',
+    features: ['Alle Bereiche in einer Ansicht', 'Jede Zahl belegen', 'Zuerst handeln, wo es am meisten bringt'],
+  },
+  {
+    lang: 'nl',
+    intro: 'SustainIT meet, verklaart en verlaagt de CO₂-, kosten- en compliancevoetafdruk van uw IT: cloud, datacenters, endpoints, leveranciers, bedrijfsapplicaties en AI.',
+    features: ['Elk onderdeel in één overzicht', 'Elk cijfer onderbouwd', 'Eerst doen wat het meeste oplevert'],
+  },
+];
+
 const Hero: React.FC = () => {
   const navigate = useNavigate();
   // The 3D background only renders while the hero is on screen; off-screen it would keep the GPU busy and make scrolling stutter
@@ -66,10 +88,18 @@ const Hero: React.FC = () => {
   });
 
   // Loader state
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!introPlayed);
   const [showDecarbonize, setShowDecarbonize] = useState(false);
 
-  const features = ['See every estate in one view', 'Prove every figure', 'Act on what saves most'];
+  // rotate only once the intro is out of the way, so the reader's own language is seen first
+  useEffect(() => {
+    if (loading) return;
+    const id = setInterval(() => setTurn((t) => (t + 1) % ROTATION.length), 3500);
+    return () => clearInterval(id);
+  }, [loading]);
+
+  // the intro and feature list take turns in three languages, starting with the reader's own
+  const [turn, setTurn] = useState(() => Math.max(0, ROTATION.findIndex((r) => r.lang === getLang())));
 
   // Loader effect
   useEffect(() => {
@@ -81,6 +111,7 @@ const Hero: React.FC = () => {
     // Hide loader after 5 seconds
     const loaderTimer = setTimeout(() => {
       setLoading(false);
+      introPlayed = true;
     }, 5000);
 
     return () => {
@@ -159,19 +190,7 @@ const Hero: React.FC = () => {
             
             {/* Decarbonize Text - Character by Character */}
             <div className="absolute flex">
-              {[
-                { char: "D", color: "text-white" },
-                { char: "e", color: "text-white" },
-                { char: "c", color: "text-white" },
-                { char: "a", color: "text-white" },
-                { char: "r", color: "text-white" },
-                { char: "b", color: "text-white" },
-                { char: "o", color: "text-white" },
-                { char: "n", color: "text-white" },
-                { char: "i", color: "text-white" },
-                { char: "s", color: "text-white" },
-                { char: "e", color: "text-white" }
-              ].map((item, index) => (
+              {(getLang() === 'de' ? 'Dekarbonisieren' : 'Decarbonise').split('').map((char) => ({ char, color: 'text-white' })).map((item, index) => (
                 <motion.span
                   key={`decarbonize-${index}`}
                   initial={{ opacity: 0, y: 20 }}
@@ -230,16 +249,16 @@ const Hero: React.FC = () => {
                 className="block text-[clamp(1.75rem,4.1vw,5.25rem)] leading-none"
                 style={{ fontWeight: 400 }}
               >
-                Built to
+                {getLang() === 'de' ? 'Gebaut zum' : 'Built to'}
               </motion.span>{' '}
               <motion.span
                 initial={{ opacity: 0, x: -50 }}
                 animate={inView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.8, delay: 0.6 }}
-                className="block text-[clamp(3rem,13.4vw,17rem)] leading-[0.95] tracking-[-0.01em] -ml-[0.05em]"
+                className={`block leading-[0.95] tracking-[-0.01em] -ml-[0.05em] ${getLang() === 'de' ? 'text-[clamp(2rem,9.6vw,12.5rem)]' : 'text-[clamp(3rem,13.4vw,17rem)]'}`}
                 style={{ fontWeight: 500 }}
               >
-                Decarbonise
+                {getLang() === 'de' ? 'Dekarbonisieren' : 'Decarbonise'}
               </motion.span>{' '}
               <motion.span
                 initial={{ opacity: 0, x: 50 }}
@@ -248,7 +267,7 @@ const Hero: React.FC = () => {
                 className="block self-end text-[clamp(1.75rem,4.1vw,5.25rem)] leading-none"
                 style={{ fontWeight: 400 }}
               >
-                Enterprise IT.
+                {getLang() === 'de' ? 'Ihrer Unternehmens-IT.' : 'Enterprise IT.'}
               </motion.span>
             </h1>
 
@@ -267,30 +286,24 @@ const Hero: React.FC = () => {
                       lineHeight: '140%', 
                       letterSpacing: '0%' 
                     }}>
+                  {/* all three share one cell, so the block keeps the height of the longest */}
+                  <div className="grid">
+                    {ROTATION.map((r, i) => (
+                      <div key={r.lang} lang={r.lang} aria-hidden={i !== turn} className={`[grid-area:1/1] space-y-2 sm:space-y-3 transition-all duration-700 ${i === turn ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'}`}>
                   <p className="max-w-xl text-sm sm:text-base 2xl:text-lg [@media(min-width:2560px)]:text-xl [@media(min-width:3840px)]:text-2xl leading-relaxed text-gray-300 pb-2" style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 400 }}>
-                    SustainIT measures, explains and reduces the carbon, cost and compliance footprint of your IT: cloud, data centres, endpoints, vendors, business applications and AI.
+                    {r.intro}
                   </p>
-                  <div className="space-y-2 sm:space-y-3 2xl:space-y-4 [@media(min-width:2560px)]:space-y-5 [@media(min-width:3840px)]:space-y-6">
-                    {features.map((feature, index) => (
+<div className="space-y-2 sm:space-y-3 2xl:space-y-4 [@media(min-width:2560px)]:space-y-5 [@media(min-width:3840px)]:space-y-6">
+                    {r.features.map((feature) => (
                       <div
-                        key={index}
+                        key={feature}
                         className="flex items-center space-x-2 sm:space-x-3 2xl:space-x-4 [@media(min-width:2560px)]:space-x-5 [@media(min-width:3840px)]:space-x-6"
                       >
                         <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 2xl:w-3 2xl:h-3 [@media(min-width:2560px)]:w-4 [@media(min-width:2560px)]:h-4 [@media(min-width:3840px)]:w-5 [@media(min-width:3840px)]:h-5 border border-white rounded-full flex-shrink-0"></div>
-                        <motion.p
-                          key={feature}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: 10 }}
-                          transition={{ 
-                            duration: 0.3, 
-                            delay: index * 0.1,
-                            ease: "easeOut"
-                          }}
-                          className="text-sm sm:text-base md:text-[16px] 2xl:text-lg [@media(min-width:2560px)]:text-xl [@media(min-width:3840px)]:text-2xl font-medium text-gray-300"
-                        >
-                          {feature}
-                        </motion.p>
+                        <p className="text-sm sm:text-base md:text-[16px] 2xl:text-lg [@media(min-width:2560px)]:text-xl [@media(min-width:3840px)]:text-2xl font-medium text-gray-300">{feature}</p>
+                      </div>
+                    ))}
+                  </div>
                       </div>
                     ))}
                   </div>
@@ -347,7 +360,7 @@ const Hero: React.FC = () => {
                     letterSpacing: '0.05em'
                   }}
                 >
-                  Get Started
+                  {tr("Get Started")}
                 </span>
                 
                 {/* Arrow - positioned inside the white circle */}

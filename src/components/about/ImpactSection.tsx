@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -21,8 +22,8 @@ const ImpactSection: React.FC = () => {
             lineHeight:'160%'
           }}
         >
-          We didn't just build SustainIT because we cared about carbon.{' '}
-          <span className="text-[#28A462] font-bold">We built it because we saw waste everywhere.</span>
+          {tr("We didn't just build SustainIT because we cared about carbon.")}{' '}
+          <span className="text-[#28A462] font-bold">{tr("We built it because we saw waste everywhere.")}</span>
         </motion.h2>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
@@ -39,7 +40,7 @@ const ImpactSection: React.FC = () => {
           >
             <img src={sustainit_logo} alt="SustainIT Logo" className="w-full max-w-[30rem] h-auto" />
             <Link to="/contact" className="flex items-center text-white hover:text-[#28A462] transition-colors">
-              <span className="mr-2 text-lg">See the impact on your estate</span>
+              <span className="mr-2 text-lg">{tr("See the impact on your estate")}</span>
               <img src={arrow_icon} alt="" aria-hidden="true" className="w-12 h-12" />
             </Link>
           </motion.div>
@@ -63,11 +64,11 @@ const ImpactSection: React.FC = () => {
                   fontFamily: 'Clash Grotesk',
                   fontWeight: 500,
                   lineHeight:'160%'
-                }}>Servers running at 10% capacity.</h3>
+                }}>{tr("Servers running at 10% capacity.")}</h3>
                 <p className="text-gray-600 text-sm" style={{
                   fontFamily: 'Manrope',
                   fontWeight: 500
-                }}>Cloud bills racking up for workloads no one touched.</p>
+                }}>{tr("Cloud bills racking up for workloads no one touched.")}</p>
               </motion.div>
 
               {/* Expertise Card */}
@@ -84,14 +85,14 @@ const ImpactSection: React.FC = () => {
                   fontFamily: 'Clash Grotesk',
                   fontWeight: 500,
                   lineHeight:'160%'
-                }}>Experts in:</h3>
+                }}>{tr("Experts in:")}</h3>
                 <p className="text-xl font-bold text-black" style={{
                   fontFamily: 'Clash Grotesk',
                   fontWeight: 500,
                   lineHeight:'160%'
                 }}>
-                  Architecture,<br />
-                  Cybersecurity,<br />
+                  {tr("Architecture,")}<br />
+                  {tr("Cybersecurity,")}<br />
                   FinOps
                 </p>
               </motion.div>
@@ -104,8 +105,8 @@ const ImpactSection: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.8 }}
               className="text-sm text-gray-600"
             >
-              But the more we looked, the more we realized:<br />
-              <span className="text-black">Inefficiency isn't just bad for business. It's bad for the planet.</span>
+              {tr("But the more we looked, the more we realized:")}<br />
+              <span className="text-black">{tr("Inefficiency isn't just bad for business. It's bad for the planet.")}</span>
             </motion.p>
           </div>
         </div>

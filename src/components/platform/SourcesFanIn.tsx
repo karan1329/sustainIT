@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import logoDark from '../../assets/sustainit-logo-dark.svg';
@@ -53,7 +54,7 @@ const SourcesFanIn: React.FC = () => {
               ref={(el) => { rowRefs.current[i] = el; }}
               className="flex justify-end gap-3 min-w-0 whitespace-nowrap"
               style={{ marginRight: ROW_OFFSET[i] }}
-              aria-label={`${row.strand}: ${row.pills.map((p) => p[1]).join(', ')}`}
+              aria-label={`${tr(row.strand)}: ${row.pills.map((p) => tr(p[1])).join(', ')}`}
               role="group"
             >
               {GHOSTS.map((w) => (
@@ -69,7 +70,7 @@ const SourcesFanIn: React.FC = () => {
                     style={{ opacity: FADE[arr.length - 1 - j] ?? 0.2 }}
                   >
                     {src && <img src={src} alt="" className="block w-auto" style={{ height: LOGO_HEIGHT[key!] ?? 16 }} />}
-                    {logoOnly && src ? <span className="sr-only">{label}</span> : label}
+                    {logoOnly && src ? <span className="sr-only">{label}</span> : tr(label)}
                   </span>
                 );
               })}

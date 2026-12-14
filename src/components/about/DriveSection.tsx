@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import React from 'react';
 import { motion } from 'framer-motion';
 import whatdrives from '../../assets/whatdrive.webp';
@@ -16,7 +17,7 @@ const DriveSection: React.FC = () => {
           >
             <img 
               src={whatdrives} 
-              alt="Hands holding a green sphere with flowers" 
+              alt={tr("Hands holding a green sphere with flowers")} 
               className="w-full h-auto rounded-2xl"
             />
           </motion.div>
@@ -34,7 +35,7 @@ const DriveSection: React.FC = () => {
                 lineHeight: '120%'
               }}
             >
-              What drives us
+              {tr("What drives us")}
             </motion.h2>
 
             <motion.div
@@ -44,11 +45,11 @@ const DriveSection: React.FC = () => {
               className="space-y-6"
             >
               <p className="text-xl text-gray-600" style={{ fontFamily: 'Manrope' }}>
-                We believe technology should serve more than performance. It should serve people. It should serve the planet. And it should do so without slowing down innovation.
+                {tr("We believe technology should serve more than performance. It should serve people. It should serve the planet. And it should do so without slowing down innovation.")}
               </p>
 
               <p className="text-xl text-gray-600" style={{ fontFamily: 'Manrope' }}>
-                That's why every product we build, whether for enterprise teams or everyday users - follows one simple principle:
+                {tr("That's why every product we build, whether for enterprise teams or everyday users - follows one simple principle:")}
               </p>
 
               <p 
@@ -58,7 +59,7 @@ const DriveSection: React.FC = () => {
                   fontWeight: 500
                 }}
               >
-                Make the digital world more sustainable, one decision at a time.
+                {tr("Make the digital world more sustainable, one decision at a time.")}
               </p>
             </motion.div>
           </div>

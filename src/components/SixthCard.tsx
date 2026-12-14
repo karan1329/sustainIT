@@ -1,10 +1,9 @@
+import { tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import arrow from '../assets/arrow-right.png'
+import LetsSustainIT from './LetsSustainIT';
 import Matter from 'matter-js'
 
 export default function SixthCard() {
-  const navigate = useNavigate()
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasContainerRef = useRef<HTMLDivElement>(null)
   const tagsRef = useRef<HTMLDivElement>(null)
@@ -232,8 +231,8 @@ export default function SixthCard() {
             fontWeight: '500',
             lineHeight: '1.1'
           }}>
-            We partner with teams<br />
-            who care
+            {tr("We partner with teams")}<br />
+            {tr("who care")}
           </h1>
           
           {/* Description */}
@@ -243,16 +242,11 @@ export default function SixthCard() {
             lineHeight: '140%',
             letterSpacing: '0%'
           }}>
-            Whether you're a sustainability lead, a FinOps pro, a cloud architect, or someone just starting to care, 
-            you're already part of this movement.
+            {tr("Whether you're a sustainability lead, a FinOps pro, a cloud architect, or someone just starting to care, you're already part of this movement.")}
           </p>
           
           {/* CTA Button */}
-          <button onClick={() => navigate('/contact')} className='inline-flex items-center text-black px-8 py-4 rounded-full text-lg font-medium transition-colors duration-200 mb-20 gap-1'>
-            <span style={{ fontFamily: 'Clash Grotesk', fontWeight: 500, lineHeight: '140%', letterSpacing: '0%' }}>Let's </span>
-            <span style={{ fontFamily: 'Clash Grotesk', fontWeight: 600, lineHeight: '140%', letterSpacing: '0%' }}>SustainIT.</span>
-            <img src={arrow} alt="" aria-hidden="true" className='w-8 h-8' />
-          </button>
+          <LetsSustainIT className="mb-20" />
         </div>
       </div>
       
@@ -291,7 +285,7 @@ export default function SixthCard() {
                   opacity: 1,
                 }}
               >
-                {tag.text}
+                {tr(tag.text)}
               </div>
             )
           })}

@@ -1,3 +1,4 @@
+import { locale } from '../../i18n';
 // Illustrative estate and scenario model, the same figures as The Thread demo.
 
 export type StrandId = 'cloud' | 'dc' | 'network' | 'endpoints' | 'hardware' | 'vendors' | 'saas' | 'ai' | 'marketing';
@@ -79,4 +80,4 @@ export function largestSafeCut() {
   return best;
 }
 
-export const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
+export const fmt = (n: number) => Math.round(n).toLocaleString(locale());

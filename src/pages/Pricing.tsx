@@ -1,62 +1,62 @@
+import { tr } from '../i18n';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 
-const faqs: { question: string; answer: React.ReactNode }[] = [
+const getFaqs = (): { question: string; answer: React.ReactNode }[] => [
   {
-    question: 'What is IT Sustainability?',
+    question: tr("What is IT Sustainability?"),
     answer:
-      'IT Sustainability is about reducing the environmental, financial, and operational waste of your digital infrastructure, without compromising performance. From cloud workloads to laptops to AI, we help you run your entire IT ecosystem efficiently, responsibly, and transparently.',
+      tr("IT Sustainability is about reducing the environmental, financial, and operational waste of your digital infrastructure, without compromising performance. From cloud workloads to laptops to AI, we help you run your entire IT ecosystem efficiently, responsibly, and transparently."),
   },
   {
-    question: 'What makes your approach to IT sustainability and AI different?',
+    question: tr("What makes your approach to IT sustainability and AI different?"),
     answer: (
       <>
         <p>
-          Most platforms stop at reporting numbers, and we go further. We combine granular technical visibility (from
-          cloud to endpoints to AI models) with remediation you can act on:
+          {tr("Most platforms stop at reporting numbers, and we go further. We combine granular technical visibility (from cloud to endpoints to AI models) with remediation you can act on:")}
         </p>
         <ul className="list-disc pl-6 my-3 space-y-1">
-          <li>Optimise idle workloads</li>
-          <li>Quantify AI efficiency (e.g. CO₂e per 1,000 inferences)</li>
-          <li>Reduce both cloud cost and carbon impact</li>
-          <li>Align with standards like GHG Protocol, CSRD, and ISO 14064</li>
+          <li>{tr("Optimise idle workloads")}</li>
+          <li>{tr("Quantify AI efficiency (e.g. CO₂e per 1,000 inferences)")}</li>
+          <li>{tr("Reduce both cloud cost and carbon impact")}</li>
+          <li>{tr("Align with standards like GHG Protocol, CSRD, and ISO 14064")}</li>
         </ul>
         <p>
-          We treat sustainability like engineering: measurable, iterative, and built into your systems, not a
-          last-minute compliance checklist.
+          {tr("We treat sustainability like engineering: measurable, iterative, and built into your systems, not a last-minute compliance checklist.")}
         </p>
       </>
     ),
   },
   {
-    question: "We already get cloud carbon for free. What do you count that our FinOps tool doesn't?",
+    question: tr("We already get cloud carbon for free. What do you count that our FinOps tool doesn't?"),
     answer:
-      "The hardware you own, your suppliers' footprints and your AI use. We take in the cloud providers' numbers and add what they leave out.",
+      tr("The hardware you own, your suppliers' footprints and your AI use. We take in the cloud providers' numbers and add what they leave out."),
   },
   {
-    question: 'How accurate is the number?',
+    question: tr("How accurate is the number?"),
     answer:
-      'It depends on the data you hold, and we say so on every figure. Direct device telemetry carries about ±5%, a calibrated software model ±27%, test-bench profiles ±40% and category averages ±64%. A spend-based estimate can be out by as much as nine times, so we use it last.',
+      tr("It depends on the data you hold, and we say so on every figure. Direct device telemetry carries about ±5%, a calibrated software model ±27%, test-bench profiles ±40% and category averages ±64%. A spend-based estimate can be out by as much as nine times, so we use it last."),
   },
   {
-    question: 'Is SustainIT just for ESG teams?',
+    question: tr("Is SustainIT just for ESG teams?"),
     answer:
-      "Not at all. It's built for CTOs, CIOs, DevOps, and Finance leaders who want a live, unified view of how their IT infrastructure performs across cost, carbon, and compliance.",
+      tr("Not at all. It's built for CTOs, CIOs, DevOps, and Finance leaders who want a live, unified view of how their IT infrastructure performs across cost, carbon, and compliance."),
   },
   {
-    question: 'What exactly is Sustainable AI?',
+    question: tr("What exactly is Sustainable AI?"),
     answer:
-      "It's our specialized service that helps businesses build efficient, responsible AI systems. We audit your AI workloads (training, inference, infrastructure), benchmark them against real sustainability metrics, and identify optimizations to cut emissions, cost, and compute waste.",
+      tr("It's our specialized service that helps businesses build efficient, responsible AI systems. We audit your AI workloads (training, inference, infrastructure), benchmark them against real sustainability metrics, and identify optimizations to cut emissions, cost, and compute waste."),
   },
   {
-    question: 'Do you only work with companies already deep into ESG or compliance?',
+    question: tr("Do you only work with companies already deep into ESG or compliance?"),
     answer:
-      'We work with startups taking their first ESG step all the way to public companies reporting under CSRD or SEC guidelines. Our job is to make sustainability and cybersecurity practical and accessible, no matter where you are on the journey.',
+      tr("We work with startups taking their first ESG step all the way to public companies reporting under CSRD or SEC guidelines. Our job is to make sustainability and cybersecurity practical and accessible, no matter where you are on the journey."),
   },
 ];
 
 const Pricing: React.FC = () => {
+  const faqs = getFaqs();
   const navigate = useNavigate();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -82,7 +82,7 @@ const Pricing: React.FC = () => {
               fontWeight: 500
             }}
           >
-            Start on your own estate
+            {tr("Start on your own estate")}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -94,7 +94,7 @@ const Pricing: React.FC = () => {
               fontWeight: 500
             }}
           >
-            We begin with a baseline of your own IT estate, delivered with your team. Pricing then depends on your organisation's size, requirements and goals.
+            {tr("We begin with a baseline of your own IT estate, delivered with your team. Pricing then depends on your organisation's size, requirements and goals.")}
           </motion.p>
         </div>
 
@@ -107,35 +107,35 @@ const Pricing: React.FC = () => {
         >
           <div className="bg-[#1C1C1C] border-2 border-[#28A462] rounded-[32px] p-10 text-center">
             <h3 className="text-[32px] font-semibold mb-4" style={{ fontFamily: 'Clash Grotesk' }}>
-              Get Your Custom Quote
+              {tr("Get Your Custom Quote")}
             </h3>
             <p className="text-gray-400 mb-8 text-lg" style={{ fontFamily: 'Manrope' }}>
-              Schedule a consultation with our experts to discuss your needs and get a personalized solution that fits your organization.
+              {tr("Schedule a consultation with our experts to discuss your needs and get a personalized solution that fits your organization.")}
             </p>
             <ul className="text-left mb-10 space-y-4">
               <li className="flex items-center text-lg">
                 <svg aria-hidden="true" className="w-6 h-6 mr-3 shrink-0 text-[#28A462]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                 </svg>
-                Tailored sustainability solutions
+                {tr("Tailored sustainability solutions")}
               </li>
               <li className="flex items-center text-lg">
                 <svg aria-hidden="true" className="w-6 h-6 mr-3 shrink-0 text-[#28A462]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                 </svg>
-                Flexible pricing models
+                {tr("Flexible pricing models")}
               </li>
               <li className="flex items-center text-lg">
                 <svg aria-hidden="true" className="w-6 h-6 mr-3 shrink-0 text-[#28A462]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                 </svg>
-                Dedicated support team
+                {tr("Dedicated support team")}
               </li>
               <li className="flex items-center text-lg">
                 <svg aria-hidden="true" className="w-6 h-6 mr-3 shrink-0 text-[#28A462]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                 </svg>
-                Comprehensive onboarding
+                {tr("Comprehensive onboarding")}
               </li>
             </ul>
             <button
@@ -143,10 +143,10 @@ const Pricing: React.FC = () => {
               style={{ fontFamily: 'Clash Grotesk' }}
               onClick={() => navigate('/contact')}
             >
-              Contact Sales
+              {tr("Contact Sales")}
             </button>
             <p className="mt-4 text-gray-500 text-sm">
-              Our team typically responds within 24 hours
+              {tr("Our team typically responds within 24 hours")}
             </p>
           </div>
         </motion.div>
@@ -159,7 +159,7 @@ const Pricing: React.FC = () => {
             className="text-3xl font-bold text-center mb-12"
             style={{ fontFamily: 'Clash Grotesk' }}
           >
-            Frequently Asked Questions
+            {tr("Frequently Asked Questions")}
           </motion.h2>
           <div className="max-w-3xl mx-auto">
             {faqs.map((faq, index) => {

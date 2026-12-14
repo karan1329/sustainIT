@@ -1,3 +1,4 @@
+import { tr, getLang } from '../../i18n';
 import React from 'react';
 import { motion } from 'framer-motion';
 import background from '../../assets/background.webp';
@@ -25,6 +26,10 @@ const HeroSection: React.FC = () => {
               transition={{ duration: 0.8 }}
               className="text-5xl sm:text-6xl md:text-7xl font-normal leading-tight text-left max-w-5xl pt-20"
             >
+              {getLang() === 'de' ? (
+              <>Die Lücke zwischen IT und Nachhaltigkeit ist keine <span className="font-bold">Funktionslücke</span>. Sie ist eine <span className="font-bold">Wertelücke</span>.</>
+            ) : (
+              <>
               The gap between IT and{' '}
               <span className="block">
                 Sustainability isn't a{' '}
@@ -45,6 +50,8 @@ const HeroSection: React.FC = () => {
                 </span>
                 {' '}gap.
               </span>
+              </>
+            )}
             </motion.h1>
           </div>
         </div>
@@ -57,8 +64,7 @@ const HeroSection: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-xl sm:text-2xl text-gray-300 max-w-3xl text-left"
           >
-            Birchlogic exists to close that gap by building systems that think, act, 
-            and evolve for the planet.
+            {tr('Birchlogic exists to close that gap by building systems that think, act, and evolve for the planet.')}
           </motion.p>
           <img src={aboutctaicon} alt="Birchlogic" className="w-16" />
         </div>

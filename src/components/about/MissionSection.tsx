@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import React from 'react';
 import { motion } from 'framer-motion';
 import whereheaded from '../../assets/whereheaded.webp';
@@ -17,7 +18,7 @@ const MissionSection: React.FC = () => {
             lineHeight:'160%'
           }}  
         >
-          Where We're Headed
+          {tr("Where We're Headed")}
         </motion.h2>
 
         <motion.div
@@ -31,16 +32,14 @@ const MissionSection: React.FC = () => {
             fontFamily:'Clash Grotesk',
             fontWeight:500,
           }}>
-            Birchlogic is still early in its journey but our mission is bold:
+            {tr("Birchlogic is still early in its journey but our mission is bold:")}
           </h3>
           <p className="text-xl text-gray-300 max-w-4xl"
             style={{
               fontFamily:'Manrope',
               fontWeight:500,
             }}>
-            To help everyone from enterprises to individuals understand and reduce their digital footprint.
-            From emissions-aware cloud decisions to energy-intelligent AI, from greener procurement to traceable compliance we're
-            building the operating system for sustainable IT.
+            {tr("To help everyone from enterprises to individuals understand and reduce their digital footprint. From emissions-aware cloud decisions to energy-intelligent AI, from greener procurement to traceable compliance we're building the operating system for sustainable IT.")}
           </p>
         </motion.div>
 
@@ -54,7 +53,7 @@ const MissionSection: React.FC = () => {
           >
             <img 
               src={whereheaded} 
-              alt="Green geometric shapes with organic elements" 
+              alt={tr("Green geometric shapes with organic elements")} 
               className="w-full h-auto"
             />
           </motion.div>
@@ -71,14 +70,11 @@ const MissionSection: React.FC = () => {
             }}
           >
             <p className="text-xl text-white">
-              Birchlogic is proud to have founded India's first
-              Sustainable IT Centre of Excellence, in collaboration with
-              the Green Computing Foundation. We are also an organisational member of Boavizta, whose open component model we build on.
+              {tr("Birchlogic is proud to have founded India's first Sustainable IT Centre of Excellence, in collaboration with the Green Computing Foundation. We are also an organisational member of Boavizta, whose open component model we build on.")}
             </p>
 
             <p className="text-xl text-white">
-              Because the planet doesn't need more data. It needs
-              decisions that make a difference.
+              {tr("Because the planet doesn't need more data. It needs decisions that make a difference.")}
             </p>
           </motion.div>
         </div>
